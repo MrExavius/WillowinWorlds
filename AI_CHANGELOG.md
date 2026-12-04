@@ -1,5 +1,14 @@
 # AI Change Log
 
+## 2026-12-04 — Add AdMob app-ads.txt and correct the Nature Seed privacy and deletion pages
+
+- Scope: Nature Seed Google Play release copy on branch `35`. Local changes only: no push, deployment, pull request or external account change. The `app-ads.txt` line already exists in commit `3f5fb89`; the other edits below are partly in commit `d329857`.
+- Changed: Added `site/app-ads.txt` with the one AdMob line for `pub-7283075751815828`. Updated the Nature Seed parts of `site/privacy.html` (Android table row, advertising, children's privacy, SDK storage, third-party services, retention) and `site/delete-account.html` (no account or cloud save, progress deleted by clearing app data or uninstalling, advertising ID handling, planned Google Play Games sign-in and cloud save, contact address). Updated the Nature Seed entry in `site/app-registry.js`. Both pages show December 4, 2026 and JSON-LD `dateModified` 2026-12-04. Bumped the `app-registry.js` cache-bust query to `20261204-2` on the English pages. Added 47 source strings to `tools/locales/*.json` for all 41 locales; the CJK and Korean wording uses characters already in the committed font subsets.
+- Compatibility/config: No dependency, CSP, font, hosting or workflow change. Translations were written in this pass without translation API calls; `node tools/localize-site.mjs` rendered every locale locally.
+- Validation: `node tools/localize-site.mjs --check` — PASS (41 locales × 25 pages, 2,836 strings). `node tools/quality-check.mjs` — PASS (link check, font contract, localization, SEO and AI-discovery for 1,051 pages, security). `node tools/build-minified.mjs` — PASS. `git diff --check` — PASS. Browser and visual checks were NOT RUN.
+- Risks/follow-up: The 41 translations of the new strings have had no native-speaker review; priority locales need one. Store labels (`Live on Web · Android planned`, beta summary) and the Delete Account confirmation checkbox text were left unchanged. Google Play Games sign-in and cloud save are described as planned for a later update, per the owner.
+- Rollback: Revert the Nature Seed text in `site/privacy.html`, `site/delete-account.html` and `site/app-registry.js`, the cache-bust query, `site/app-ads.txt` and the `tools/locales/*.json` entries, then run `node tools/localize-site.mjs`.
+
 ## 2026-12-04 - Introduce local Commissioner typography and preserve the previous homepage composition
 
 - Scope: Apply the owner's typography brief across the existing site. Restore the homepage's preceding spacing/card layout and change its fonts only; preserve artwork, page structure, controls and existing product facts. No commit, push, deployment, paid services or translation API calls.
