@@ -8,6 +8,7 @@
 - Validation: `node tools/localize-site.mjs --check` — PASS (41 locales × 25 pages, 2,836 strings). `node tools/quality-check.mjs` — PASS (link check, font contract, localization, SEO and AI-discovery for 1,051 pages, security). `node tools/build-minified.mjs` — PASS. `git diff --check` — PASS. Browser and visual checks were NOT RUN.
 - Risks/follow-up: The 41 translations of the new strings have had no native-speaker review; priority locales need one. Store labels (`Live on Web · Android planned`, beta summary) and the Delete Account confirmation checkbox text were left unchanged. Google Play Games sign-in and cloud save are described as planned for a later update, per the owner.
 - Rollback: Revert the Nature Seed text in `site/privacy.html`, `site/delete-account.html` and `site/app-registry.js`, the cache-bust query, `site/app-ads.txt` and the `tools/locales/*.json` entries, then run `node tools/localize-site.mjs`.
+- Nature Seed claims corrected in `site/licenses.html` (AdMob status, Google Play Games sign-in and cloud save), `site/privacy-center.html` (in-game privacy button, account deletion example) and `site/terms.html` (Android build status); new English sentences translated into `tools/locales/*.json` by `node tools/localize-site.mjs --translate`.
 
 ## 2026-12-04 - Introduce local Commissioner typography and preserve the previous homepage composition
 
