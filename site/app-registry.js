@@ -81,14 +81,14 @@
       pageUrl: "games/nature-seed.html",
       accent: "nature",
       features: Object.freeze({
-        accounts: "Web: none · Android: Google Sign-In / Google Play Games",
-        cloudSave: "Web: local browser save · Android: Google Play Games cloud save",
-        advertising: "Web: none · Android: Google AdMob with Google UMP consent",
-        iap: "Web: free, no purchases · Android: optional purchases (such as ad removal) via Google Play Billing",
-        accountDeletion: "Available for Android account & cloud saves via in-game controls or this site"
+        accounts: "None now · Google Play Games sign-in planned for a later update",
+        cloudSave: "None now · progress stays on the device · Google Play Games cloud save planned for a later update",
+        advertising: "Web: none · Android: Google AdMob, non-personalized ads only, child-directed for every user; advertising ID not used",
+        iap: "Web: free, no purchases · Android: one optional \"remove ads\" purchase via Google Play Billing; unlock stored on the device",
+        accountDeletion: "Not needed: no account or cloud save. Clear the app's data or uninstall the app to delete progress"
       }),
-      privacySummary: "The free web release saves your level progress locally in your browser with no ads, accounts or purchases. The planned Android Google Play build adds Google Sign-In and Google Play Games cloud saves, optional Google Play Billing purchases, and Google AdMob with Google UMP consent.",
-      deletionSummary: "For the Android build (com.willowinworlds.natureseed), you can delete cloud saves and linked game data through Google Play Games settings or by sending a deletion request on this page.",
+      privacySummary: "The free web release saves your level progress locally in your browser with no ads, accounts or purchases. The Android build has no account, sign-in or cloud save; progress and settings stay on the device. It shows Google AdMob ads, non-personalized only and child-directed for every user, with a Google UMP consent request. It does not use or transmit the advertising ID. One optional \"remove ads\" purchase goes through Google Play Billing. Google Play Games sign-in and cloud save are planned for a later update.",
+      deletionSummary: "Nature Seed has no account or cloud save. Clear the app's data or uninstall the app to delete your progress. To reset or delete your advertising ID, use Android Settings → Google → Ads; Nature Seed does not use it. Privacy questions: willowinworlds@gmail.com.",
       betaSummary: "Android Google Play closed test is planned next; the free 100-level web version is already playable now."
     }),
     Object.freeze({
