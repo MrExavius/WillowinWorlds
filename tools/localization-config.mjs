@@ -1,6 +1,6 @@
 export const siteOrigin = "https://willowinworlds.com";
 export const contactEmail = "willowinworlds@gmail.com";
-export const localizationLastModified = "2026-11-15";
+export const localizationLastModified = "2026-12-04";
 
 export const locales = Object.freeze([
   Object.freeze({
@@ -497,6 +497,20 @@ export const labPages = Object.freeze([
 // Intro line of the "In development" section of llms.txt, in English and (translated) in every localized guide.
 export const labIntro = "Lab prototypes with their own page in every site language. None is released yet; scope and status may change.";
 
+export const trustPages = Object.freeze([
+  Object.freeze({ file: "privacy.html", path: "privacy.html", kind: "trust", priority: "0.5", changefreq: "monthly" }),
+  Object.freeze({ file: "delete-account.html", path: "delete-account.html", kind: "trust", priority: "0.5", changefreq: "monthly" }),
+  Object.freeze({ file: "privacy-center.html", path: "privacy-center.html", kind: "trust", priority: "0.5", changefreq: "monthly" }),
+  Object.freeze({ file: "terms.html", path: "terms.html", kind: "trust", priority: "0.5", changefreq: "monthly" }),
+  Object.freeze({ file: "support.html", path: "support.html", kind: "trust", priority: "0.6", changefreq: "monthly" }),
+  Object.freeze({ file: "licenses.html", path: "licenses.html", kind: "trust", priority: "0.35", changefreq: "yearly" }),
+  Object.freeze({ file: "changelog.html", path: "changelog.html", kind: "trust", priority: "0.6", changefreq: "weekly" }),
+  Object.freeze({ file: "beta.html", path: "beta.html", kind: "trust", priority: "0.55", changefreq: "monthly" }),
+  Object.freeze({ file: "security.html", path: "security.html", kind: "trust", priority: "0.4", changefreq: "yearly" })
+]);
+
+export const englishOnlyPages = Object.freeze([]);
+
 export const localizedPages = Object.freeze([
   Object.freeze({ file: "index.html", path: "", kind: "home", priority: "1.0", changefreq: "weekly" }),
   Object.freeze({ file: "games/nature-seed.html", path: "games/nature-seed.html", kind: "game", priority: "0.85", changefreq: "weekly" }),
@@ -505,7 +519,7 @@ export const localizedPages = Object.freeze([
   Object.freeze({ file: "games/ball-is-god.html", path: "games/ball-is-god.html", kind: "game", priority: "0.85", changefreq: "weekly" }),
   ...labPages,
   Object.freeze({ file: "press-kit.html", path: "press-kit.html", kind: "press", priority: "0.65", changefreq: "monthly" }),
-  Object.freeze({ file: "privacy.html", path: "privacy.html", kind: "policy", priority: "0.25", changefreq: "yearly" }),
+  ...trustPages,
   Object.freeze({ file: "legal.html", path: "legal.html", kind: "policy", priority: "0.25", changefreq: "yearly" }),
   Object.freeze({ file: "asset-usage.html", path: "asset-usage.html", kind: "policy", priority: "0.25", changefreq: "yearly" })
 ]);

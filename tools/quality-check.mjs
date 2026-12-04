@@ -3,6 +3,8 @@ import { spawnSync } from "node:child_process";
 const commands = [
   ["node", ["--check", "site/scripts.js"]],
   ["node", ["--check", "site/game-theme.js"]],
+  ["node", ["--check", "site/app-registry.js"]],
+  ["node", ["--check", "site/trust-center.js"]],
   ["node", ["--check", "site/404.js"]],
   ["node", ["--check", "tools/update-sitemap-lastmod.mjs"]],
   ["node", ["--check", "tools/devlog-data.mjs"]],
@@ -15,6 +17,7 @@ const commands = [
   ["node", ["--check", "tools/link-check.mjs"]],
   ["node", ["--check", "tools/visual-check.mjs"]],
   ["node", ["tools/link-check.mjs"]],
+  ["node", ["tools/font-check.mjs"]],
   ["node", ["tools/localize-site.mjs", "--check"]],
   ["node", ["tools/sync-devlogs.mjs", "--check"]],
   ["node", ["tools/seo-check.mjs"]],

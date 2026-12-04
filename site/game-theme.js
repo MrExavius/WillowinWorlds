@@ -12,6 +12,7 @@
   const prefersLight = window.matchMedia("(prefers-color-scheme: light)");
   const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   const lowData = Boolean(connection && (connection.saveData || /(^slow-2g$|^2g$|^3g$)/i.test(connection.effectiveType || "")));
+  let savedTheme = readStoredTheme();
 
   if (lowData) {
     body.classList.add("low-data");
@@ -27,6 +28,7 @@
   }
 
   function writeStoredTheme(theme) {
+    savedTheme = theme;
     try {
       localStorage.setItem("willow-theme", theme);
     } catch (error) {
@@ -78,8 +80,7 @@
   }
 
   function resolveInitialTheme() {
-    const storedTheme = readStoredTheme();
-    if (storedTheme) return storedTheme;
+    if (savedTheme) return savedTheme;
     if (prefersDark.matches) return "dark";
     if (prefersLight.matches) return "light";
     return timeBasedThemeFallback() || "dark";
@@ -103,9 +104,9 @@
     });
   });
 
-  if (!readStoredTheme() && typeof prefersDark.addEventListener === "function") {
+  if (!savedTheme && typeof prefersDark.addEventListener === "function") {
     prefersDark.addEventListener("change", event => {
-      if (readStoredTheme()) return;
+      if (savedTheme || readStoredTheme()) return;
       setTheme(event.matches ? "dark" : "light", false);
     });
   }

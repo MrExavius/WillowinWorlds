@@ -25,7 +25,7 @@
   <meta name="twitter:description" content="A Zuma-style jungle marble shooter: a crowned lemur king fires colored marbles at a moving chain and you match three or more. Early prototype.">
   <meta name="twitter:image" content="https://willowinworlds.com/assets/og/lyamur-og-v2.jpg">
   <meta name="twitter:image:alt" content="Lyamur card with an In development label: lush jungle foliage and a crowned lemur king holding a blue marble.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; connect-src 'none'; form-action 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'self'; trusted-types 'none'; require-trusted-types-for 'script'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; connect-src 'none'; form-action 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; media-src 'none'; worker-src 'none'; manifest-src 'self'; trusted-types 'none'; require-trusted-types-for 'script'; upgrade-insecure-requests">
   <title>Lyamur: jungle marble shooter in development | WillowinWorlds</title>
   <link rel="canonical" href="https://willowinworlds.com/games/lyamur.html">
   <link rel="icon" href="../favicon.ico" sizes="any">
@@ -90,31 +90,34 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="WillowinWorlds Devlog RSS" href="../rss.xml">
   <link rel="preload" href="../assets/upcoming/lyamur/hero-1280.webp" as="image" type="image/webp" imagesrcset="../assets/upcoming/lyamur/hero-720.webp 720w, ../assets/upcoming/lyamur/hero-1280.webp 1280w" imagesizes="(max-width: 920px) calc((100vw - 40px) * 1.78), 960px" fetchpriority="high">
-  <link rel="stylesheet" href="../css/base.css?v=20261114-4">
+  <link rel="stylesheet" href="../css/base.css?v=20261204-3">
   <link rel="stylesheet" href="../css/game-components.css">
-  <link rel="stylesheet" href="../css/game-shell.css?v=20261113-3">
+  <link rel="stylesheet" href="../css/game-shell.css?v=20261204-2">
   <link rel="stylesheet" href="../css/game-content.css?v=20261114-4">
   <link rel="stylesheet" href="../css/site-sections.css?v=20261115-1">
   <link rel="stylesheet" href="../css/keyframes.css">
   <link rel="stylesheet" href="../css/responsive-desktop.css">
   <link rel="stylesheet" href="../css/responsive-tablet.css?v=20261113-1">
-  <link rel="stylesheet" href="../css/responsive-mobile.css?v=20261114-4">
+  <link rel="stylesheet" href="../css/responsive-mobile.css?v=20261204-2">
   <link rel="stylesheet" href="../css/responsive-preferences.css">
   <link rel="stylesheet" href="../motion.css">
-  <link rel="stylesheet" href="../css/upcoming-game.css?v=20261114-4">
+  <link rel="stylesheet" href="../css/upcoming-game.css?v=20261204-2">
   <link rel="stylesheet" href="../css/upcoming-lyamur.css?v=20261114-4">
+  <link rel="preload" href="../assets/fonts/commissioner-400-latin-f59a8fc89f.woff2" as="font" type="font/woff2" crossorigin data-font-preload>
+  <link rel="stylesheet" href="../css/fonts.css?v=20261204-3">
+  <link rel="stylesheet" href="../css/typography.css?v=20261204-3">
 </head>
 <body class="game-detail-page upcoming-game-page" data-theme="dark" data-game="lyamur">
   <script src="../theme-init.js?v=20261113-2"></script>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="game-detail-topbar">
-    <a class="game-detail-brand" href="../index.html">
+    <a class="game-detail-brand" href="../">
       <img src="../assets/upcoming/lyamur/icon-192.webp" width="192" height="192" alt="" decoding="async">
       <span><strong>Lyamur</strong><small>WillowinWorlds game page</small></span>
       <span class="visually-hidden">Back to WillowinWorlds</span>
     </a>
     <nav class="game-detail-nav" aria-label="Game page navigation">
-      <a href="../index.html">Studio home</a>
+      <a href="../">Studio home</a>
       <a href="#features">Features</a>
       <a href="#faq">FAQ</a>
       <a href="../press-kit.html">Press kit</a>
@@ -157,7 +160,7 @@
           <p class="ug-status-note">A single test level has the full shoot-and-match loop. The campaign, level map and bosses from the design document are not built yet.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#vote">Follow development</a>
-            <a class="btn btn-ghost" href="../index.html#in-development">All games in development</a>
+            <a class="btn btn-ghost" href="../#in-development">All games in development</a>
           </div>
         </div>
         <figure class="ug-hero-media lm-hero-media">
@@ -240,7 +243,7 @@
         <div class="ug-faq">
           <article class="detail-card"><h3>What kind of game is Lyamur?</h3><p>A Zuma-style marble shooter in a bright jungle. A crowned lemur king shoots colored marbles at a moving chain. You match three or more and use special abilities to stop it.</p></article>
           <article class="detail-card"><h3>Is Lyamur out yet, and which platforms is it for?</h3><p>Not yet. Lyamur is an early prototype with one test level, no public build and no release date. The design document aims at mobile and PC.</p></article>
-          <article class="detail-card"><h3>Who makes Lyamur, and how can I follow it?</h3><p>Lyamur is made by WillowinWorlds, an independent game studio (see its <a href="../index.html#games">main games</a>). Follow WillowinWorlds on the social channels linked on this page, or email <a href="mailto:willowinworlds@gmail.com?subject=Lyamur">willowinworlds@gmail.com</a> to ask for updates on Lyamur.</p></article>
+          <article class="detail-card"><h3>Who makes Lyamur, and how can I follow it?</h3><p>Lyamur is made by WillowinWorlds, an independent game studio (see its <a href="../#games">main games</a>). Follow WillowinWorlds on the social channels linked on this page, or email <a href="mailto:willowinworlds@gmail.com?subject=Lyamur">willowinworlds@gmail.com</a> to ask for updates on Lyamur.</p></article>
         </div>
       </section>
       <section class="soft-card game-page-section ug-vote" id="vote" aria-labelledby="voteTitle">
@@ -261,7 +264,7 @@
         <li><a class="lab-related-link" href="burger-stack.html"><strong>Burger Stack</strong><span>Another casual arcade prototype: tap to stack burger layers and serve the order.</span></a></li>
         <li><a class="lab-related-link" href="sandwich-stack.html"><strong>Sandwich Stack</strong><span>Another casual arcade prototype: tap to place sandwich layers and keep the stack standing.</span></a></li>
       </ul>
-      <a class="lab-related-all" href="../index.html#in-development">All games in development</a>
+      <a class="lab-related-all" href="../#in-development">All games in development</a>
     </div>
   </nav>
   <footer class="game-footer">
@@ -271,7 +274,7 @@
         <span>A jungle marble shooter where a crowned lemur king fires colored marbles at a moving chain.</span>
       </div>
       <nav class="game-footer-nav" aria-label="Lyamur footer navigation">
-        <a href="../index.html#in-development">Games in development</a>
+        <a href="../#in-development">Games in development</a>
         <a href="../press-kit.html">Press kit</a>
         <a href="../privacy.html">Privacy</a>
         <a href="../legal.html">Legal</a>
@@ -287,6 +290,6 @@
       </div>
     </div>
   </footer>
-  <script src="../game-theme.js?v=20261114-4"></script>
+  <script src="../game-theme.js?v=20261204-1"></script>
 </body>
 </html>

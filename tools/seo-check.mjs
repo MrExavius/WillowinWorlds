@@ -10,6 +10,7 @@ import {
 import {
   alternateLinks,
   contactEmail,
+  englishOnlyPages,
   labPages,
   localizedPages,
   locales,
@@ -28,8 +29,20 @@ const pages = Object.freeze([
     source,
     game: source.kind === "game" || source.kind === "game-upcoming",
     upcoming: source.kind === "game-upcoming",
-    policy: source.kind === "policy"
+    policy: source.kind === "policy",
+    englishOnly: false
   }))),
+  ...englishOnlyPages.map(source => ({
+    file: source.file,
+    sourceFile: source.file,
+    canonical: pageUrl(sourceLocale, source),
+    locale: sourceLocale,
+    source,
+    game: false,
+    upcoming: false,
+    policy: false,
+    englishOnly: true
+  })),
   { file: "404.html", locale: sourceLocale, indexable: false }
 ]);
 
@@ -131,6 +144,15 @@ for (const page of pages) {
   const robots = attr(meta(html, "name", "robots") || "", "content").toLowerCase();
   const canonicalTags = (html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi) || []);
   const h1Count = (html.match(/<h1\b/gi) || []).length;
+
+  for (const anchor of html.match(/<a\b[^>]*>/gi) || []) {
+    const href = attr(anchor, "href");
+    if (!/index\.html(?:[?#]|$)/i.test(href)) continue;
+    const target = new URL(href, `${siteOrigin}/${page.file}`);
+    if (target.origin === siteOrigin && target.pathname.endsWith("/index.html")) {
+      fail(page.file, `home link must use its canonical directory URL: ${href}`);
+    }
+  }
 
   if (attr(html.match(/<html\b[^>]*>/i)?.[0] || "", "lang") !== page.locale.htmlLang) {
     fail(page.file, `html lang must be ${page.locale.htmlLang}`);
@@ -244,6 +266,11 @@ for (const page of pages.filter(page => page.indexable !== false)) {
   const block = (sitemap.match(/<url>[\s\S]*?<\/url>/g) || [])
     .find(candidate => candidate.includes(`<loc>${page.canonical}</loc>`));
   const alternateTags = block?.match(/<xhtml:link\b[^>]*\/>/g) || [];
+  if (page.englishOnly) {
+    if (alternateTags.length) fail("sitemap.xml", `${page.canonical} is English-only and must not declare multilingual hreflang alternates`);
+    if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(block || "")) fail("sitemap.xml", `${page.canonical} needs a YYYY-MM-DD lastmod`);
+    continue;
+  }
   const expectedAlternates = alternateLinks(page.source);
   for (const expected of expectedAlternates) {
     const match = alternateTags.find(tag => attr(tag, "hreflang") === expected.hreflang);

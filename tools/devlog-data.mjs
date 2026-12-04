@@ -289,7 +289,15 @@ ${devlogs}
 - [Devlog RSS feed](${siteOrigin}/rss.xml): Latest dated production notes for the four flagship games.
 - [XML sitemap](${siteOrigin}/sitemap.xml): Canonical indexable pages and their current modification dates.
 - [Language index](${siteOrigin}/languages.json): Machine-readable map of every localized site and its llms.txt guide.
-- [Privacy policy](${siteOrigin}/privacy.html): How the website handles local preferences, contact drafts and email inquiries.
+- [Privacy policy](${siteOrigin}/privacy.html): Universal privacy policy covering the website, mobile games, Google AdMob and UMP consent, cookies and children's privacy (supports \`?app=<id>\`).
+- [Delete account](${siteOrigin}/delete-account.html): Step-by-step account and cloud-save deletion instructions and request builder for Google Play and studio games.
+- [Privacy center](${siteOrigin}/privacy-center.html): Browser storage controls, mobile consent instructions and personal data request portal.
+- [Terms of service & EULA](${siteOrigin}/terms.html): Software license, acceptable use, in-app purchase terms and store refund guidance.
+- [Player support & FAQ](${siteOrigin}/support.html): Bug reports, inappropriate ad reports, player feedback, purchase help and searchable FAQ.
+- [Third-party licenses](${siteOrigin}/licenses.html): Engine, mobile SDK and static website component notices.
+- [Changelog](${siteOrigin}/changelog.html): Unified release notes and dated development milestones across WillowinWorlds games.
+- [Beta testing](${siteOrigin}/beta.html): Current test availability and closed-test registration for upcoming mobile builds.
+- [Security policy](${siteOrigin}/security.html): Static site security baseline, scope and responsible vulnerability disclosure (see also \`/.well-known/security.txt\`).
 - [Legal notice](${siteOrigin}/legal.html): Ownership of studio branding, game names, characters and public assets, and how to request licensed use.
 
 ## Official channels

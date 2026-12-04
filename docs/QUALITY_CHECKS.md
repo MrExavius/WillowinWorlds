@@ -2,14 +2,27 @@
 
 Local checks:
 
+- Minimum for source changes: render locales, run `node tools/quality-check.mjs`, then `node tools/build-minified.mjs`. Add a short browser check for changed interactions; the full screenshot matrix is optional unless layout changes require it.
 - `node tools/localize-site.mjs` (render the 41 localized `site/<locale>/` directories locally from `tools/locales/*.json` without calling translation APIs; required after a clean checkout for local preview and before running checks)
 - `node tools/quality-check.mjs` (includes `node tools/localize-site.mjs --check`, which fails if `tools/locales/*.json` or rendered pages are out of sync with the English sources)
 - `node tools/link-check.mjs`
+- `node tools/font-check.mjs` (local WOFF2 hashes/notices, actual letter/mark coverage for all languages, Commissioner axes and font preload/CSP contracts; included in the quality check)
 - `node tools/visual-check.mjs`
 - `node tools/css-coverage-audit.mjs`
 - `node tools/seo-check.mjs`
 - `node tools/build-minified.mjs`
 - `node tools/update-sitemap-lastmod.mjs`
+
+Links and form drafts:
+
+- Home links use `./` from root-level pages and `../` from game pages, including localized copies. The home entry in `site/app-registry.js` uses `./` too. The language switcher links to canonical home directories, and `seo-check.mjs` rejects internal links to `index.html`.
+- `link-check.mjs` checks same-page `#id` links, including percent-encoded IDs. Empty `#`, text-fragment directives and CSS document fragment references keep their browser semantics.
+- Form drafts save pending edits on `pagehide`. Clearing a draft cancels its pending save; clearing browser data also clears the current request form so it cannot save the deleted draft again.
+- Trust Hub email links stay within the existing 1,900-character budget, truncate on Unicode code-point boundaries and retain the full message for Copy.
+
+Typography:
+
+- The shared type roles, conditional fonts, script fallbacks and explicit font-subset maintenance commands are documented in [TYPOGRAPHY.md](TYPOGRAPHY.md). Font generation uses existing local FontTools/Brotli only when explicitly invoked; normal builds and checks do not download fonts or call translation services.
 
 Deployment model:
 

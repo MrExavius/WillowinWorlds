@@ -1,5 +1,6 @@
     (() => {
       const body = document.body;
+      const sceneFontFamily = getComputedStyle(body).fontFamily;
       const canvas = document.getElementById("lostStarsCanvas");
       const ctx = canvas.getContext("2d", { alpha: true });
       const scoreValue = document.getElementById("scoreValue");
@@ -965,9 +966,9 @@
         ctx.fillRect(0, 0, state.width, state.height);
         ctx.fillStyle = "#f5fbff";
         ctx.textAlign = "center";
-        ctx.font = "900 " + Math.max(34, Math.min(64, state.width * 0.055)) + "px system-ui, sans-serif";
+        ctx.font = "900 " + Math.max(34, Math.min(64, state.width * 0.055)) + "px " + sceneFontFamily;
         ctx.fillText(state.mode === "paused" ? "Paused" : "Game Over", state.width * 0.5, state.height * 0.48);
-        ctx.font = "800 16px system-ui, sans-serif";
+        ctx.font = "800 16px " + sceneFontFamily;
         ctx.fillStyle = "#b9d0df";
         const detail = state.mode === "gameover" ? "Score " + state.score + " / session best " + state.best : "Press Space or Start to continue";
         ctx.fillText(detail, state.width * 0.5, state.height * 0.48 + 38);

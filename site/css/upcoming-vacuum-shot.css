@@ -3,10 +3,10 @@
    front and the recoil pushes the vacuum forward in a puff of petals.
    Motion language: a swirling inward pull, then a soft release. Everything animated is transform/opacity only
    and lives under prefers-reduced-motion: no-preference; the base rules are the finished static composition.
-   Look: pastel watercolour garden, paper and stitching, serif headings, leaf shapes. */
+   Look: pastel watercolour garden, paper and stitching, flared headings, leaf shapes. */
 
 body[data-game="vacuum-shot"] {
-  --vs-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --vs-serif: var(--font-heading);
   --vs-leaf: 0 72% 0 72% / 0 72% 0 72%;
   --vs-slot: 4s;
   --vs-cycle: 12s;

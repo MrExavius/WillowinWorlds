@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta http-equiv="content-language" content="en">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="How the WillowinWorlds website handles theme preferences, same-tab contact drafts and email inquiries without analytics scripts or tracking cookies.">
+  <meta name="description" content="How WillowinWorlds handles data across willowinworlds.com and its games, including Google AdMob, UMP consent, cookies and children's privacy.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="max-image-preview:large">
-  <meta name="theme-color" content="#031735">
+  <meta name="theme-color" content="#07162d" id="metaThemeColor" data-theme-dark="#07162d" data-theme-light="#eafcff">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WillowinWorlds">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="WillowinWorlds Privacy Notice">
-  <meta property="og:description" content="How the WillowinWorlds website handles local preferences, contact drafts and email inquiries without third-party tracking.">
+  <meta property="og:title" content="Privacy Policy | WillowinWorlds">
+  <meta property="og:description" content="How WillowinWorlds handles data across willowinworlds.com and its games, including Google AdMob, UMP consent, cookies and children's privacy.">
   <meta property="og:image" content="https://willowinworlds.com/assets/og/studio-og-v2.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -21,24 +21,26 @@
   <meta property="og:url" content="https://willowinworlds.com/privacy.html">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@willowinworlds">
-  <meta name="twitter:title" content="WillowinWorlds Privacy Notice">
-  <meta name="twitter:description" content="How the WillowinWorlds website handles local preferences, contact drafts and email inquiries without third-party tracking.">
+  <meta name="twitter:title" content="Privacy Policy | WillowinWorlds">
+  <meta name="twitter:description" content="How WillowinWorlds handles data across willowinworlds.com and its games, including Google AdMob, UMP consent, cookies and children's privacy.">
   <meta name="twitter:image" content="https://willowinworlds.com/assets/og/studio-og-v2.jpg">
   <meta name="twitter:image:alt" content="WillowinWorlds logo, name and slogan 'Small games. Living worlds.' above four flagship game icons">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; connect-src 'none'; form-action 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'self'; trusted-types 'none'; require-trusted-types-for 'script'; upgrade-insecure-requests">
-  <title>WillowinWorlds Privacy Notice | Website Data &amp; Contact</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; connect-src 'none'; form-action 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; media-src 'none'; worker-src 'none'; manifest-src 'self'; trusted-types 'none'; require-trusted-types-for 'script'; upgrade-insecure-requests">
+  <title>Privacy Policy | WillowinWorlds Games &amp; Site</title>
   <link rel="canonical" href="https://willowinworlds.com/privacy.html">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="assets/responsive/willowinworld-logo-64.webp" type="image/webp" sizes="64x64">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/base.css?v=20261114-4">
-  <link rel="stylesheet" href="css/game-components.css">
-  <link rel="stylesheet" href="css/game-content.css?v=20261114-4">
+  <link rel="stylesheet" href="css/base.css?v=20261204-3">
+  <link rel="stylesheet" href="css/game-shell.css?v=20261204-2">
   <link rel="stylesheet" href="css/responsive-desktop.css">
   <link rel="stylesheet" href="css/responsive-tablet.css?v=20261113-1">
-  <link rel="stylesheet" href="css/responsive-mobile.css?v=20261114-4">
+  <link rel="stylesheet" href="css/responsive-mobile.css?v=20261204-2">
   <link rel="stylesheet" href="css/responsive-preferences.css">
+  <link rel="stylesheet" href="css/studio-ocean.css?v=20261204-2">
+  <link rel="stylesheet" href="css/keyframes.css?v=20261204-2">
+  <link rel="stylesheet" href="css/trust-center.css?v=20261204-2">
   <link rel="stylesheet" href="motion.css">
   <script type="application/ld+json">
 {
@@ -48,9 +50,10 @@
       "@type": "WebPage",
       "@id": "https://willowinworlds.com/privacy.html#webpage",
       "url": "https://willowinworlds.com/privacy.html",
-      "name": "WillowinWorlds Privacy Notice",
-      "description": "How the WillowinWorlds website handles theme preferences, same-tab contact drafts and email inquiries without analytics scripts or tracking cookies.",
+      "name": "WillowinWorlds Privacy Policy",
+      "description": "How WillowinWorlds handles data across willowinworlds.com and its games, including Google AdMob, UMP consent, cookies and children's privacy.",
       "inLanguage": "en",
+      "dateModified": "2026-12-03",
       "isPartOf": {
         "@id": "https://willowinworlds.com/#website"
       },
@@ -70,7 +73,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Privacy",
+          "name": "Privacy Policy",
           "item": "https://willowinworlds.com/privacy.html"
         }
       ]
@@ -78,31 +81,405 @@
   ]
 }
 </script>
+  <link rel="preload" href="assets/fonts/commissioner-400-latin-f59a8fc89f.woff2" as="font" type="font/woff2" crossorigin data-font-preload>
+  <link rel="stylesheet" href="css/fonts.css?v=20261204-3">
+  <link rel="stylesheet" href="css/typography.css?v=20261204-3">
 </head>
-<body data-theme="dark">
-  <!-- locale-switcher:start -->
-  <nav class="language-switcher language-switcher--standalone" aria-label="Language"><details><summary aria-label="Choose language"><span aria-hidden="true">EN</span></summary><div class="language-options"><a href="privacy.html" lang="en" hreflang="en" aria-current="page"><span class="language-option-label" dir="auto">English</span><span class="language-option-code" aria-hidden="true">en</span></a><a href="ar/privacy.html" lang="ar" hreflang="ar"><span class="language-option-label" dir="auto">العربية</span><span class="language-option-code" aria-hidden="true">ar</span></a><a href="hy/privacy.html" lang="hy" hreflang="hy"><span class="language-option-label" dir="auto">Հայերեն</span><span class="language-option-code" aria-hidden="true">hy</span></a><a href="bn/privacy.html" lang="bn" hreflang="bn"><span class="language-option-label" dir="auto">বাংলা</span><span class="language-option-code" aria-hidden="true">bn</span></a><a href="bg/privacy.html" lang="bg" hreflang="bg"><span class="language-option-label" dir="auto">Български</span><span class="language-option-code" aria-hidden="true">bg</span></a><a href="zh-hans/privacy.html" lang="zh-Hans" hreflang="zh-Hans"><span class="language-option-label" dir="auto">简体中文</span><span class="language-option-code" aria-hidden="true">zh-Hans</span></a><a href="zh-hant/privacy.html" lang="zh-Hant" hreflang="zh-Hant"><span class="language-option-label" dir="auto">繁體中文</span><span class="language-option-code" aria-hidden="true">zh-Hant</span></a><a href="cs/privacy.html" lang="cs" hreflang="cs"><span class="language-option-label" dir="auto">Čeština</span><span class="language-option-code" aria-hidden="true">cs</span></a><a href="da/privacy.html" lang="da" hreflang="da"><span class="language-option-label" dir="auto">Dansk</span><span class="language-option-code" aria-hidden="true">da</span></a><a href="nl/privacy.html" lang="nl" hreflang="nl"><span class="language-option-label" dir="auto">Nederlands</span><span class="language-option-code" aria-hidden="true">nl</span></a><a href="fil/privacy.html" lang="fil" hreflang="tl"><span class="language-option-label" dir="auto">Filipino</span><span class="language-option-code" aria-hidden="true">tl</span></a><a href="fi/privacy.html" lang="fi" hreflang="fi"><span class="language-option-label" dir="auto">Suomi</span><span class="language-option-code" aria-hidden="true">fi</span></a><a href="fr/privacy.html" lang="fr" hreflang="fr"><span class="language-option-label" dir="auto">Français</span><span class="language-option-code" aria-hidden="true">fr</span></a><a href="de/privacy.html" lang="de" hreflang="de"><span class="language-option-label" dir="auto">Deutsch</span><span class="language-option-code" aria-hidden="true">de</span></a><a href="el/privacy.html" lang="el" hreflang="el"><span class="language-option-label" dir="auto">Ελληνικά</span><span class="language-option-code" aria-hidden="true">el</span></a><a href="he/privacy.html" lang="he" hreflang="he"><span class="language-option-label" dir="auto">עברית</span><span class="language-option-code" aria-hidden="true">he</span></a><a href="hi/privacy.html" lang="hi" hreflang="hi"><span class="language-option-label" dir="auto">हिन्दी</span><span class="language-option-code" aria-hidden="true">hi</span></a><a href="hu/privacy.html" lang="hu" hreflang="hu"><span class="language-option-label" dir="auto">Magyar</span><span class="language-option-code" aria-hidden="true">hu</span></a><a href="id/privacy.html" lang="id" hreflang="id"><span class="language-option-label" dir="auto">Bahasa Indonesia</span><span class="language-option-code" aria-hidden="true">id</span></a><a href="it/privacy.html" lang="it" hreflang="it"><span class="language-option-label" dir="auto">Italiano</span><span class="language-option-code" aria-hidden="true">it</span></a><a href="ja/privacy.html" lang="ja" hreflang="ja"><span class="language-option-label" dir="auto">日本語</span><span class="language-option-code" aria-hidden="true">ja</span></a><a href="ko/privacy.html" lang="ko" hreflang="ko"><span class="language-option-label" dir="auto">한국어</span><span class="language-option-code" aria-hidden="true">ko</span></a><a href="ms/privacy.html" lang="ms" hreflang="ms"><span class="language-option-label" dir="auto">Bahasa Melayu</span><span class="language-option-code" aria-hidden="true">ms</span></a><a href="no/privacy.html" lang="no" hreflang="no"><span class="language-option-label" dir="auto">Norsk</span><span class="language-option-code" aria-hidden="true">no</span></a><a href="fa/privacy.html" lang="fa" hreflang="fa"><span class="language-option-label" dir="auto">فارسی</span><span class="language-option-code" aria-hidden="true">fa</span></a><a href="pl/privacy.html" lang="pl" hreflang="pl"><span class="language-option-label" dir="auto">Polski</span><span class="language-option-code" aria-hidden="true">pl</span></a><a href="pt/privacy.html" lang="pt-BR" hreflang="pt-BR"><span class="language-option-label" dir="auto">Português (Brasil)</span><span class="language-option-code" aria-hidden="true">pt-BR</span></a><a href="pt-pt/privacy.html" lang="pt-PT" hreflang="pt-PT"><span class="language-option-label" dir="auto">Português (Portugal)</span><span class="language-option-code" aria-hidden="true">pt-PT</span></a><a href="kk/privacy.html" lang="kk" hreflang="kk"><span class="language-option-label" dir="auto">Қазақша</span><span class="language-option-code" aria-hidden="true">kk</span></a><a href="ro/privacy.html" lang="ro" hreflang="ro"><span class="language-option-label" dir="auto">Română</span><span class="language-option-code" aria-hidden="true">ro</span></a><a href="ru/privacy.html" lang="ru" hreflang="ru"><span class="language-option-label" dir="auto">Русский</span><span class="language-option-code" aria-hidden="true">ru</span></a><a href="es/privacy.html" lang="es-ES" hreflang="es-ES"><span class="language-option-label" dir="auto">Español (España)</span><span class="language-option-code" aria-hidden="true">es-ES</span></a><a href="es-419/privacy.html" lang="es-419" hreflang="es"><span class="language-option-label" dir="auto">Español (Latinoamérica)</span><span class="language-option-code" aria-hidden="true">es</span></a><a href="sw/privacy.html" lang="sw" hreflang="sw"><span class="language-option-label" dir="auto">Kiswahili</span><span class="language-option-code" aria-hidden="true">sw</span></a><a href="sv/privacy.html" lang="sv" hreflang="sv"><span class="language-option-label" dir="auto">Svenska</span><span class="language-option-code" aria-hidden="true">sv</span></a><a href="tt/privacy.html" lang="tt" hreflang="tt"><span class="language-option-label" dir="auto">Татарча</span><span class="language-option-code" aria-hidden="true">tt</span></a><a href="th/privacy.html" lang="th" hreflang="th"><span class="language-option-label" dir="auto">ไทย</span><span class="language-option-code" aria-hidden="true">th</span></a><a href="tr/privacy.html" lang="tr" hreflang="tr"><span class="language-option-label" dir="auto">Türkçe</span><span class="language-option-code" aria-hidden="true">tr</span></a><a href="uk/privacy.html" lang="uk" hreflang="uk"><span class="language-option-label" dir="auto">Українська</span><span class="language-option-code" aria-hidden="true">uk</span></a><a href="ur/privacy.html" lang="ur" hreflang="ur"><span class="language-option-label" dir="auto">اردو</span><span class="language-option-code" aria-hidden="true">ur</span></a><a href="uz/privacy.html" lang="uz" hreflang="uz"><span class="language-option-label" dir="auto">O‘zbekcha</span><span class="language-option-code" aria-hidden="true">uz</span></a><a href="vi/privacy.html" lang="vi" hreflang="vi"><span class="language-option-label" dir="auto">Tiếng Việt</span><span class="language-option-code" aria-hidden="true">vi</span></a></div></details></nav>
+<body class="trust-page studio-ocean-page" data-theme="dark" data-trust-page="policy">
+  <script src="theme-init.js?v=20261113-2"></script>
+  <a class="skip-link" href="#trust-main">Skip to privacy policy</a>
+
+  <header class="game-detail-topbar trust-topbar press-kit-topbar">
+    <a class="game-detail-brand" href="./">
+      <img src="assets/willowinworld-logo.webp" srcset="assets/responsive/willowinworld-logo-256.webp 256w, assets/responsive/willowinworld-logo-512.webp 512w, assets/willowinworld-logo.webp 1024w" sizes="(max-width: 760px) 44px, 52px" data-logo-theme data-logo-light="assets/willowinworld-logo-day.webp" data-logo-dark="assets/willowinworld-logo.webp" data-logo-light-srcset="assets/responsive/willowinworld-logo-day-256.webp 256w, assets/responsive/willowinworld-logo-day-512.webp 512w, assets/willowinworld-logo-day.webp 1024w" data-logo-dark-srcset="assets/responsive/willowinworld-logo-256.webp 256w, assets/responsive/willowinworld-logo-512.webp 512w, assets/willowinworld-logo.webp 1024w" width="1024" height="1024" alt="" decoding="async">
+      <span><strong translate="no">WillowinWorlds</strong><small>Player Help &amp; Policies</small></span>
+    </a>
+    <nav class="game-detail-nav" aria-label="Studio navigation">
+      <a href="./">Studio home</a>
+      <a href="press-kit.html">Press kit</a>
+      <a href="legal.html">Legal notice</a>
+    </nav>
+    <button class="game-motion-toggle" type="button" data-motion-toggle aria-pressed="false" title="Pause animations">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="motion-icon-pause" d="M9 5v14M15 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="motion-icon-play" d="M8 5v14l11-7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span class="visually-hidden">Pause animations</span>
+    </button>
+    <button class="icon-btn game-theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.3 8.3 0 1111.2 3a6.6 6.6 0 009.8 9.8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+          <!-- locale-switcher:start -->
+  <nav class="language-switcher" aria-label="Language"><details><summary aria-label="Choose language"><span aria-hidden="true">EN</span></summary><div class="language-options"><a href="privacy.html" lang="en" hreflang="en" aria-current="page"><span class="language-option-label" dir="auto">English</span><span class="language-option-code" aria-hidden="true">en</span></a><a href="ar/privacy.html" lang="ar" hreflang="ar"><span class="language-option-label" dir="auto">العربية</span><span class="language-option-code" aria-hidden="true">ar</span></a><a href="hy/privacy.html" lang="hy" hreflang="hy"><span class="language-option-label" dir="auto">Հայերեն</span><span class="language-option-code" aria-hidden="true">hy</span></a><a href="bn/privacy.html" lang="bn" hreflang="bn"><span class="language-option-label" dir="auto">বাংলা</span><span class="language-option-code" aria-hidden="true">bn</span></a><a href="bg/privacy.html" lang="bg" hreflang="bg"><span class="language-option-label" dir="auto">Български</span><span class="language-option-code" aria-hidden="true">bg</span></a><a href="zh-hans/privacy.html" lang="zh-Hans" hreflang="zh-Hans"><span class="language-option-label" dir="auto">简体中文</span><span class="language-option-code" aria-hidden="true">zh-Hans</span></a><a href="zh-hant/privacy.html" lang="zh-Hant" hreflang="zh-Hant"><span class="language-option-label" dir="auto">繁體中文</span><span class="language-option-code" aria-hidden="true">zh-Hant</span></a><a href="cs/privacy.html" lang="cs" hreflang="cs"><span class="language-option-label" dir="auto">Čeština</span><span class="language-option-code" aria-hidden="true">cs</span></a><a href="da/privacy.html" lang="da" hreflang="da"><span class="language-option-label" dir="auto">Dansk</span><span class="language-option-code" aria-hidden="true">da</span></a><a href="nl/privacy.html" lang="nl" hreflang="nl"><span class="language-option-label" dir="auto">Nederlands</span><span class="language-option-code" aria-hidden="true">nl</span></a><a href="fil/privacy.html" lang="fil" hreflang="tl"><span class="language-option-label" dir="auto">Filipino</span><span class="language-option-code" aria-hidden="true">tl</span></a><a href="fi/privacy.html" lang="fi" hreflang="fi"><span class="language-option-label" dir="auto">Suomi</span><span class="language-option-code" aria-hidden="true">fi</span></a><a href="fr/privacy.html" lang="fr" hreflang="fr"><span class="language-option-label" dir="auto">Français</span><span class="language-option-code" aria-hidden="true">fr</span></a><a href="de/privacy.html" lang="de" hreflang="de"><span class="language-option-label" dir="auto">Deutsch</span><span class="language-option-code" aria-hidden="true">de</span></a><a href="el/privacy.html" lang="el" hreflang="el"><span class="language-option-label" dir="auto">Ελληνικά</span><span class="language-option-code" aria-hidden="true">el</span></a><a href="he/privacy.html" lang="he" hreflang="he"><span class="language-option-label" dir="auto">עברית</span><span class="language-option-code" aria-hidden="true">he</span></a><a href="hi/privacy.html" lang="hi" hreflang="hi"><span class="language-option-label" dir="auto">हिन्दी</span><span class="language-option-code" aria-hidden="true">hi</span></a><a href="hu/privacy.html" lang="hu" hreflang="hu"><span class="language-option-label" dir="auto">Magyar</span><span class="language-option-code" aria-hidden="true">hu</span></a><a href="id/privacy.html" lang="id" hreflang="id"><span class="language-option-label" dir="auto">Bahasa Indonesia</span><span class="language-option-code" aria-hidden="true">id</span></a><a href="it/privacy.html" lang="it" hreflang="it"><span class="language-option-label" dir="auto">Italiano</span><span class="language-option-code" aria-hidden="true">it</span></a><a href="ja/privacy.html" lang="ja" hreflang="ja"><span class="language-option-label" dir="auto">日本語</span><span class="language-option-code" aria-hidden="true">ja</span></a><a href="ko/privacy.html" lang="ko" hreflang="ko"><span class="language-option-label" dir="auto">한국어</span><span class="language-option-code" aria-hidden="true">ko</span></a><a href="ms/privacy.html" lang="ms" hreflang="ms"><span class="language-option-label" dir="auto">Bahasa Melayu</span><span class="language-option-code" aria-hidden="true">ms</span></a><a href="no/privacy.html" lang="no" hreflang="no"><span class="language-option-label" dir="auto">Norsk</span><span class="language-option-code" aria-hidden="true">no</span></a><a href="fa/privacy.html" lang="fa" hreflang="fa"><span class="language-option-label" dir="auto">فارسی</span><span class="language-option-code" aria-hidden="true">fa</span></a><a href="pl/privacy.html" lang="pl" hreflang="pl"><span class="language-option-label" dir="auto">Polski</span><span class="language-option-code" aria-hidden="true">pl</span></a><a href="pt/privacy.html" lang="pt-BR" hreflang="pt-BR"><span class="language-option-label" dir="auto">Português (Brasil)</span><span class="language-option-code" aria-hidden="true">pt-BR</span></a><a href="pt-pt/privacy.html" lang="pt-PT" hreflang="pt-PT"><span class="language-option-label" dir="auto">Português (Portugal)</span><span class="language-option-code" aria-hidden="true">pt-PT</span></a><a href="kk/privacy.html" lang="kk" hreflang="kk"><span class="language-option-label" dir="auto">Қазақша</span><span class="language-option-code" aria-hidden="true">kk</span></a><a href="ro/privacy.html" lang="ro" hreflang="ro"><span class="language-option-label" dir="auto">Română</span><span class="language-option-code" aria-hidden="true">ro</span></a><a href="ru/privacy.html" lang="ru" hreflang="ru"><span class="language-option-label" dir="auto">Русский</span><span class="language-option-code" aria-hidden="true">ru</span></a><a href="es/privacy.html" lang="es-ES" hreflang="es-ES"><span class="language-option-label" dir="auto">Español (España)</span><span class="language-option-code" aria-hidden="true">es-ES</span></a><a href="es-419/privacy.html" lang="es-419" hreflang="es"><span class="language-option-label" dir="auto">Español (Latinoamérica)</span><span class="language-option-code" aria-hidden="true">es</span></a><a href="sw/privacy.html" lang="sw" hreflang="sw"><span class="language-option-label" dir="auto">Kiswahili</span><span class="language-option-code" aria-hidden="true">sw</span></a><a href="sv/privacy.html" lang="sv" hreflang="sv"><span class="language-option-label" dir="auto">Svenska</span><span class="language-option-code" aria-hidden="true">sv</span></a><a href="tt/privacy.html" lang="tt" hreflang="tt"><span class="language-option-label" dir="auto">Татарча</span><span class="language-option-code" aria-hidden="true">tt</span></a><a href="th/privacy.html" lang="th" hreflang="th"><span class="language-option-label" dir="auto">ไทย</span><span class="language-option-code" aria-hidden="true">th</span></a><a href="tr/privacy.html" lang="tr" hreflang="tr"><span class="language-option-label" dir="auto">Türkçe</span><span class="language-option-code" aria-hidden="true">tr</span></a><a href="uk/privacy.html" lang="uk" hreflang="uk"><span class="language-option-label" dir="auto">Українська</span><span class="language-option-code" aria-hidden="true">uk</span></a><a href="ur/privacy.html" lang="ur" hreflang="ur"><span class="language-option-label" dir="auto">اردو</span><span class="language-option-code" aria-hidden="true">ur</span></a><a href="uz/privacy.html" lang="uz" hreflang="uz"><span class="language-option-label" dir="auto">O‘zbekcha</span><span class="language-option-code" aria-hidden="true">uz</span></a><a href="vi/privacy.html" lang="vi" hreflang="vi"><span class="language-option-label" dir="auto">Tiếng Việt</span><span class="language-option-code" aria-hidden="true">vi</span></a></div></details></nav>
   <!-- locale-switcher:end -->
-  <main class="section doc-page">
-    <div class="container game-page-grid">
-      <section class="soft-card game-page-section">
-        <div class="eyebrow">Privacy</div>
-        <h1>WillowinWorlds privacy notice.</h1>
-        <p>This website is a static public site for WillowinWorlds games and press materials. It does not use analytics scripts, advertising pixels, third-party embeds, account systems or tracking cookies.</p>
-        <div class="detail-grid">
-          <article class="detail-card"><h2>Contact email</h2><p>If you email WillowinWorlds, your message, email address and any links you provide are used only to reply to your inquiry.</p></article>
-          <article class="detail-card"><h2>Local theme</h2><p>The site may store your day or night theme choice in your browser so the switch remembers it.</p></article>
-          <article class="detail-card"><h2>Same-tab contact draft</h2><p>While you fill in the homepage contact form, its name, email, inquiry type and message fields are kept in session storage so a reload does not erase your work. The draft stays on your device, can be cleared in the form and is removed when the browser tab session ends.</p></article>
-          <article class="detail-card"><h2>No third-party tracking</h2><p>The public site keeps third-party requests to a minimum, so little outside code runs in your browser.</p><p>Links to social platforms open third-party sites with their own privacy policies; this site does not load social media widgets.</p></article>
-        </div>
-        <div class="game-actions">
-          <a class="btn btn-primary" href="index.html">Back to WillowinWorlds</a>
-          <a class="btn btn-ghost" href="legal.html">Legal</a>
-          <a class="btn btn-ghost" href="press-kit.html">Press kit</a>
-          <a class="btn btn-ghost" href="mailto:willowinworlds@gmail.com?subject=Privacy%20question">Privacy contact</a>
+  </header>
+
+  <div class="trust-hub-strip">
+    <nav class="trust-container trust-hub-nav" aria-label="Policies and support pages">
+      <a href="privacy.html" aria-current="page" data-keep-app>Privacy Policy</a>
+      <a href="delete-account.html" data-keep-app>Delete Account</a>
+      <a href="privacy-center.html" data-keep-app>Privacy Center</a>
+      <a href="terms.html" data-keep-app>Terms &amp; EULA</a>
+      <a href="support.html" data-keep-app>Support &amp; FAQ</a>
+      <a href="licenses.html" data-keep-app>Licenses</a>
+      <a href="changelog.html" data-keep-app>Changelog</a>
+      <a href="beta.html" data-keep-app>Beta Testing</a>
+      <a href="security.html" data-keep-app>Security</a>
+    </nav>
+  </div>
+
+  <main class="trust-main studio-ocean-shell" id="trust-main">
+    <div class="press-ocean-backdrop ambient-only" aria-hidden="true">
+      <span class="press-ocean-sun"></span>
+      <span class="press-ocean-current press-ocean-current-one"></span>
+      <span class="press-ocean-current press-ocean-current-two"></span>
+      <span class="press-ocean-ray press-ocean-ray-one"></span>
+      <span class="press-ocean-ray press-ocean-ray-two"></span>
+      <span class="press-ocean-seaweed press-ocean-seaweed-one"><i></i><b></b></span>
+      <span class="press-ocean-seaweed press-ocean-seaweed-two"><i></i><b></b></span>
+      <span class="press-ocean-seaweed press-ocean-seaweed-three"><i></i><b></b></span>
+      <span class="press-ocean-seaweed press-ocean-seaweed-four"><i></i><b></b></span>
+      <span class="press-ocean-wave press-ocean-wave-one"></span>
+      <span class="press-ocean-wave press-ocean-wave-two"></span>
+      <span class="press-ocean-fish press-ocean-fish-one"></span>
+      <span class="press-ocean-fish press-ocean-fish-two"></span>
+      <span class="press-ocean-fish press-ocean-fish-three"></span>
+      <span class="press-ocean-fish press-ocean-fish-four"></span>
+      <span class="press-ocean-bubble press-ocean-bubble-one"></span>
+      <span class="press-ocean-bubble press-ocean-bubble-two"></span>
+      <span class="press-ocean-bubble press-ocean-bubble-three"></span>
+      <span class="press-ocean-bubble press-ocean-bubble-four"></span>
+      <span class="press-ocean-bubble press-ocean-bubble-five"></span>
+      <span class="press-ocean-bubble press-ocean-bubble-six"></span>
+      <span class="press-ocean-bubble press-ocean-bubble-seven"></span>
+      <span class="press-ocean-bubble press-ocean-bubble-eight"></span>
+      <span class="press-ocean-bubble press-ocean-bubble-nine"></span>
+      <span class="press-ocean-bubble press-ocean-bubble-ten"></span>
+    </div>
+    <div class="container trust-container">
+      <section class="trust-hero" aria-labelledby="pageTitle">
+        <ol class="trust-breadcrumb" aria-label="Breadcrumb">
+          <li><a href="./">Studio home</a></li>
+          <li aria-current="page">Privacy Policy</li>
+        </ol>
+        <div class="eyebrow">Privacy, Ads, Cookies &amp; Children</div>
+        <h1 id="pageTitle">WillowinWorlds Privacy Policy</h1>
+        <p class="trust-hero-lead">Here is what data WillowinWorlds collects, and what we leave alone, across willowinworlds.com and every game we make. Pick a game below or open a link with ?app=natureseed to see what that specific build uses.</p>
+        <div class="trust-hero-actions"><a class="btn btn-primary" href="privacy-center.html" data-keep-app>Privacy Center</a><a class="btn btn-ghost" href="delete-account.html" data-keep-app>Delete Account</a></div>
+        <div class="trust-meta-row">
+          <span><strong>Developer:</strong> WillowinWorlds</span>
+          <span><strong>Last updated:</strong> <time data-format-date datetime="2026-12-03">December 3, 2026</time></span>
+          <span><strong>Privacy email:</strong> <a href="mailto:willowinworlds@gmail.com?subject=Privacy%20Policy%20Inquiry">willowinworlds@gmail.com</a></span>
         </div>
       </section>
+
+      <section class="trust-app-bar" data-trust-app-bar aria-label="Choose a game">
+        <div class="trust-app-bar-top"><div class="trust-app-select-wrap">
+            <label for="appScopeSelect">All games &amp; prototypes</label>
+            <select class="trust-select" id="appScopeSelect" data-app-select>
+              <option value="all">All WillowinWorlds Games &amp; Website</option>
+              <option value="natureseed">Nature Seed</option>
+              <option value="candyshop">Candy Shop</option>
+              <option value="paintblasters">Paint Blasters</option>
+              <option value="ballisgod">Ball is God?!</option>
+            </select>
+          </div></div>
+        <details class="trust-app-details">
+          <summary><img class="trust-app-icon" data-app-icon src="assets/responsive/willowinworld-logo-256.webp" width="56" height="56" alt="WillowinWorlds icon" decoding="async"><span class="trust-app-title-row">
+              <strong data-app-name>All WillowinWorlds Games &amp; Website</strong>
+              <span class="trust-pill trust-pill--live" data-app-status>Studio overview</span>
+            </span></summary>
+          <div class="trust-app-bar-intro">
+            <p class="trust-app-bar-label">Choose a game</p>
+            <div class="trust-app-chips" role="group" aria-label="Quick game switcher">
+              <button class="trust-app-chip" type="button" data-app-chip="all" aria-pressed="true">All games</button>
+              <button class="trust-app-chip" type="button" data-app-chip="natureseed" aria-pressed="false" translate="no">Nature Seed</button>
+              <button class="trust-app-chip" type="button" data-app-chip="candyshop" aria-pressed="false" translate="no">Candy Shop</button>
+              <button class="trust-app-chip" type="button" data-app-chip="paintblasters" aria-pressed="false" translate="no">Paint Blasters</button>
+              <button class="trust-app-chip" type="button" data-app-chip="ballisgod" aria-pressed="false" translate="no">Ball is God?!</button>
+            </div>
+          </div>
+          <div class="trust-app-context">
+
+          <div class="trust-app-identity">
+
+            <span class="trust-app-package" data-app-package dir="ltr" translate="no">willowinworlds.com</span>
+            <p class="trust-app-summary" data-app-summary>The public website runs without analytics, tracking cookies or accounts. Mobile games only use platform services such as Google Play Games, Google Play Billing, Google AdMob and Google UMP where listed for that game.</p>
+          </div>
+          <div class="trust-app-actions">
+            <a class="btn btn-small btn-ghost" data-app-page-link href="./">Open Studio home</a>
+            <a class="btn btn-small btn-primary" href="delete-account.html" data-keep-app>Delete Account</a>
+          </div>
+        </div>
+          <dl class="trust-capability-list" data-app-capabilities>
+          <div><dt>Platforms</dt><dd>Web, Android (planned), iOS (planned)</dd></div>
+          <div><dt>Accounts</dt><dd>Per game (Google Sign-In / Google Play Games on mobile where enabled)</dd></div>
+          <div><dt>Cloud save</dt><dd>Per game (on planned mobile builds where listed)</dd></div>
+          <div><dt>Advertising</dt><dd>None on willowinworlds.com; Google AdMob with Google UMP on ad-supported mobile builds</dd></div>
+          <div><dt>In-app purchases</dt><dd>Optional store purchases on mobile builds where listed</dd></div>
+          <div><dt>Account deletion</dt><dd>Available for every game that uses accounts or cloud saves</dd></div>
+        </dl>
+        </details>
+        <p class="visually-hidden" role="status" aria-live="polite" data-app-announce></p>
+      </section>
+
+      <details class="trust-toc-mobile">
+        <summary>On this page</summary>
+        <nav aria-label="Privacy policy sections">
+          <a href="#scope">1. Who we are &amp; what this covers</a>
+          <a href="#website-data">2. What happens on willowinworlds.com</a>
+          <a href="#game-data">3. Data in WillowinWorlds games</a>
+          <a href="#advertising">4. Ads &amp; Google UMP consent</a>
+          <a href="#cookies">5. Cookies &amp; local storage</a>
+          <a href="#children">6. Children's privacy</a>
+          <a href="#sharing">7. Third-party services</a>
+          <a href="#retention">8. Retention &amp; security</a>
+          <a href="#rights">9. Your rights &amp; deleting data</a>
+          <a href="#changes">10. Updates &amp; contact</a>
+        </nav>
+      </details>
+
+      <div class="trust-workspace">
+        <aside class="trust-toc" aria-label="On this page">
+          <p class="trust-toc-title">On this page</p>
+          <nav>
+            <a href="#scope">1. Who we are &amp; what this covers</a>
+            <a href="#website-data">2. What happens on willowinworlds.com</a>
+            <a href="#game-data">3. Data in WillowinWorlds games</a>
+            <a href="#advertising">4. Ads &amp; Google UMP consent</a>
+            <a href="#cookies">5. Cookies &amp; local storage</a>
+            <a href="#children">6. Children's privacy</a>
+            <a href="#sharing">7. Third-party services</a>
+            <a href="#retention">8. Retention &amp; security</a>
+            <a href="#rights">9. Your rights &amp; deleting data</a>
+            <a href="#changes">10. Updates &amp; contact</a>
+          </nav>
+        </aside>
+
+        <div class="trust-content">
+          <section class="trust-section" id="scope">
+            <h2>1. Who We Are and What This Policy Covers</h2>
+            <p>This policy covers willowinworlds.com and every game published by WillowinWorlds, including Nature Seed (com.willowinworlds.natureseed) and upcoming titles such as Candy Shop, Paint Blasters and Ball is God?!.</p>
+            <p>WillowinWorlds is an independent game studio. We are responsible for personal information you send directly to us, such as support emails or deletion requests. Storefronts and hosting sites like Google Play, App Store, itch.io, Game Jolt and indiexpo run under their own privacy policies.</p>
+          </section>
+
+          <section class="trust-section" id="website-data">
+            <h2>2. What Happens on willowinworlds.com</h2>
+            <p>Our website is a plain static site. We do not run analytics scripts, ad pixels, behavioral trackers, embedded social widgets or website accounts.</p>
+            <div class="trust-ruled-list">
+              <div class="trust-ruled-row">
+                <h3>Theme choice</h3>
+                <div>
+                  <p>Switching between dark and light themes stores willow-theme in your browser's localStorage so the site remembers your pick. You can clear it anytime in the Privacy Center.</p>
+                  <p><a href="privacy-center.html#browser-controls" data-keep-app>Open browser data controls</a></p>
+                </div>
+              </div>
+              <div class="trust-ruled-row">
+                <h3>Form drafts in your current tab</h3>
+                <div><p>While you fill out a contact, support, privacy or beta form, the text stays in sessionStorage inside that tab so a page reload does not wipe your message. Nothing leaves your device automatically, and closing the tab clears the draft.</p></div>
+              </div>
+              <div class="trust-ruled-row">
+                <h3>Emails you choose to send</h3>
+                <div>
+                  <p>Forms on this site open a ready-to-send draft in your email app (or copy the text to your clipboard) addressed to willowinworlds@gmail.com. Nothing is sent until you hit Send yourself. We use your message only to answer you or carry out your request.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="trust-section" id="game-data">
+            <h2>3. Data in WillowinWorlds Games</h2>
+            <p>Web releases and mobile store builds work differently, so we list them separately below.</p>
+            <div class="trust-table-wrap">
+              <table class="trust-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Game / Build</th>
+                    <th scope="col">Accounts &amp; Cloud Save</th>
+                    <th scope="col">Ads &amp; Consent</th>
+                    <th scope="col">In-App Purchases</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Nature Seed (Web release)</th>
+                    <td>No account needed. Unlocked levels and stars save locally in your browser.</td>
+                    <td>No ads or ad SDKs on itch.io, Game Jolt or indiexpo.</td>
+                    <td>None. Free to play.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Nature Seed (Android — com.willowinworlds.natureseed)</th>
+                    <td>Google Sign-In / Google Play Games player ID and cloud saves across devices.</td>
+                    <td>Google AdMob with in-app Google UMP consent.</td>
+                    <td>Optional purchases (such as ad removal) through Google Play Billing.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Candy Shop, Paint Blasters, Ball is God?! &amp; lab games</th>
+                    <td>Still in development. No public player accounts exist yet.</td>
+                    <td>Exact ad and consent details will be added here before store launch.</td>
+                    <td>Exact store purchase details will be added here before store launch.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>What account-enabled mobile builds process</h3>
+            <ul class="trust-list">
+              <li><strong>Account and cloud saves:</strong> Signing in with Google Sign-In or Google Play Games gives the game a platform player ID and optional display name so your unlocked levels, stars, settings and purchase entitlements carry across devices.</li>
+              <li><strong>Purchase receipts:</strong> Optional in-app purchases are handled by Google Play or the App Store. WillowinWorlds only receives a receipt token to unlock what you bought (such as ad removal). We never see your card number or bank details.</li>
+              <li><strong>Technical diagnostics:</strong> Your phone's operating system, the Unity runtime and platform SDKs may process technical details like device model, OS version, app version, language, approximate region from IP address and crash logs to keep the game running cleanly and block fraud.</li>
+            </ul>
+          </section>
+
+          <section class="trust-section" id="advertising">
+            <h2>4. Advertising and Google UMP Consent</h2>
+            <p>Ad-supported mobile builds (such as the planned Android release of Nature Seed) use Google AdMob so the main game stays free to install.</p>
+            <ul class="trust-list">
+              <li><strong>In-app consent via Google UMP:</strong> Wherever consent is required by law (including the EEA, UK, Switzerland and applicable U.S. states), the game shows the Google UMP consent dialog before requesting personalized ads. Reading this web page does not replace that in-app choice.</li>
+              <li><strong>Personalized vs. non-personalized ads:</strong> Depending on your choice and phone settings, Google AdMob may use your device's Advertising ID (AAID on Android, IDFA on iOS when allowed), approximate IP-based region and ad interaction signals to show ads, cap frequency and stop ad fraud. If you decline personalized ads, the game requests non-personalized ads only.</li>
+              <li><strong>Changing your mind anytime:</strong> You can reopen ad consent inside the game's Settings menu (where available), reset or delete your Advertising ID in your phone settings (Android: Settings → Google → Ads; iOS: Settings → Privacy &amp; Security → Tracking), or buy ad removal where offered.</li>
+              <li><strong>Flagging a bad ad:</strong> If an ad inside a game looks broken, misleading or inappropriate, tell us through the ad report form on our Support page.</li>
+            </ul>
+            <p><a href="support.html#report-ad" data-keep-app>Go to Report an Ad</a></p>
+          </section>
+
+          <section class="trust-section" id="cookies">
+            <h2>5. Cookies and Local Storage</h2>
+            <p>willowinworlds.com sets zero advertising, analytics or cross-site tracking cookies.</p>
+            <div class="trust-table-wrap">
+              <table class="trust-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Storage item</th>
+                    <th scope="col">Where it lives</th>
+                    <th scope="col">What it does</th>
+                    <th scope="col">How long it stays</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" dir="ltr" translate="no">willow-theme</th>
+                    <td>Website (localStorage)</td>
+                    <td>Remembers your dark or light theme pick.</td>
+                    <td>Until you clear it.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" dir="ltr" translate="no">willow-*-draft*</th>
+                    <td>Website (sessionStorage)</td>
+                    <td>Keeps unsent form text if you reload the tab.</td>
+                    <td>Until you close the tab or click Clear draft.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Browser game saves</th>
+                    <td>Web portals (itch.io, Game Jolt, indiexpo)</td>
+                    <td>Stores unlocked levels and stars on your device.</td>
+                    <td>Until you clear browser site data.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Mobile SDK storage</th>
+                    <td>Mobile apps (Android / iOS)</td>
+                    <td>Holds Google UMP consent choice, Google AdMob frequency caps, Google Play Games session and local saves.</td>
+                    <td>Controlled by in-app settings, OS controls or uninstalling the game.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="trust-section" id="children">
+            <h2>6. Children's Privacy</h2>
+            <p>WillowinWorlds games are made for a general audience and are not directed primarily at children under 13 (or the higher digital consent age in your country, such as 16 in parts of the EEA).</p>
+            <p>We do not knowingly collect personal information from children without a parent or guardian's permission. On mobile builds with ads, we rely on platform age signals, store controls and Google UMP so restricted accounts do not receive personalized behavioral ads.</p>
+            <div class="trust-callout">
+              <strong>Note for parents and guardians</strong>
+              <p>If a child has emailed us or shared personal details through one of our games, write to willowinworlds@gmail.com or use our Privacy Center and we will delete the information promptly.</p>
+            </div>
+          </section>
+
+          <section class="trust-section" id="sharing">
+            <h2>7. Third-Party Services</h2>
+            <p>We do not sell your personal information. Depending on which build you play, these platform partners handle specific features under their own policies:</p>
+            <ul class="trust-list">
+              <li><strong>Google Play Services, Google Play Games &amp; Google Play Billing:</strong> Sign-in, cloud saves, achievements and in-app purchases. <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a></li>
+              <li><strong>Google AdMob &amp; Google UMP:</strong> Mobile ads, consent dialogs and ad fraud checks. <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">How Google uses partner app data</a></li>
+              <li><strong>Unity Technologies:</strong> Game engine runtime powering our games. <a href="https://unity.com/legal/privacy-policy" rel="noopener noreferrer">Unity Privacy Policy</a></li>
+              <li><strong>Web portals &amp; social networks:</strong> Playing on itch.io, Game Jolt or indiexpo, or opening our social pages, follows each platform's own privacy policy.</li>
+            </ul>
+          </section>
+
+          <section class="trust-section" id="retention">
+            <h2>8. Retention, Security and Transfers</h2>
+            <p>We keep support emails and privacy requests only as long as needed to resolve them, stop abuse or meet legal duties. Cloud saves stay active while you play until you reset progress or request deletion (completed within 30 days).</p>
+            <p>Traffic to platform SDKs (Google Play Games, Google Play Billing, Google AdMob) is encrypted in transit over HTTPS/TLS. Our website runs a strict Content Security Policy with zero third-party scripts. Because providers like Google run global servers, technical data may be processed outside your country under their transfer safeguards.</p>
+            <p><a href="security.html" data-keep-app>Read our Security Policy</a></p>
+          </section>
+
+          <section class="trust-section" id="rights">
+            <h2>9. Your Privacy Rights and Deleting Data</h2>
+            <p>Depending on where you live (including under GDPR, UK GDPR, CCPA and similar laws), you can ask to see what personal data we hold about you, correct it, delete it or withdraw consent.</p>
+            <div class="trust-related-links">
+              <a class="trust-link-card" href="delete-account.html" data-keep-app>
+                <strong>Delete Account &amp; Cloud Data</strong>
+                <span>Step-by-step account deletion instructions and request form.</span>
+              </a>
+              <a class="trust-link-card" href="privacy-center.html#data-request" data-keep-app>
+                <strong>Request Your Data</strong>
+                <span>Ask for a copy, correction, deletion or consent change.</span>
+              </a>
+              <a class="trust-link-card" href="privacy-center.html#browser-controls" data-keep-app>
+                <strong>Clear Browser Storage</strong>
+                <span>Check and remove saved theme and form drafts in one click.</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="trust-section" id="changes">
+            <h2>10. Changes and Contact</h2>
+            <p>We update this page whenever we launch a new game, release a mobile build or change SDKs. Check the date at the top for the latest version. Major updates for active mobile players will also be noted inside the game or on our Changelog.</p>
+            <p><strong>Privacy contact:</strong> <a href="mailto:willowinworlds@gmail.com?subject=Privacy%20Inquiry">willowinworlds@gmail.com</a></p>
+          </section>
+        </div>
+      </div>
     </div>
   </main>
+
+  <footer class="trust-footer">
+    <div class="trust-container">
+      <div class="trust-footer-grid">
+        <div>
+          <strong translate="no">WillowinWorlds</strong>
+          <p class="trust-footer-note">One place for privacy, game rules and player help across all WillowinWorlds games.</p>
+        </div>
+        <div class="trust-footer-col">
+          <p class="trust-footer-heading">Legal &amp; Privacy</p>
+          <a href="privacy.html" data-keep-app>Privacy Policy</a>
+          <a href="delete-account.html" data-keep-app>Delete Account</a>
+          <a href="privacy-center.html" data-keep-app>Privacy Center</a>
+          <a href="terms.html" data-keep-app>Terms &amp; EULA</a>
+          <a href="licenses.html" data-keep-app>Licenses</a>
+        </div>
+        <div class="trust-footer-col">
+          <p class="trust-footer-heading">Player Support</p>
+          <a href="support.html" data-keep-app>Support &amp; FAQ</a>
+          <a href="support.html#report-bug" data-keep-app>Report a Bug</a>
+          <a href="support.html#report-ad" data-keep-app>Report an Ad</a>
+          <a href="changelog.html" data-keep-app>Changelog</a>
+          <a href="beta.html" data-keep-app>Beta Testing</a>
+        </div>
+        <div class="trust-footer-col">
+          <p class="trust-footer-heading">Studio &amp; Trust</p>
+          <a href="./">Studio Home</a>
+          <a href="press-kit.html">Press Kit</a>
+          <a href="legal.html">Legal Notice</a>
+          <a href="asset-usage.html">Asset Usage</a>
+          <a href="security.html" data-keep-app>Security</a>
+        </div>
+      </div>
+      <div class="trust-footer-bottom">
+        <span>© 2026 WillowinWorlds. All rights reserved.</span>
+        <span>Contact: <a href="mailto:willowinworlds@gmail.com">willowinworlds@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="game-theme.js?v=20261204-1"></script>
+  <script src="app-registry.js?v=20261204-1"></script>
+  <script src="trust-center.js?v=20261204-2"></script>
 </body>
 </html>

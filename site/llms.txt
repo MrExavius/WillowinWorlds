@@ -42,7 +42,15 @@ Lab prototypes with their own page in every site language. None is released yet;
 - [Devlog RSS feed](https://willowinworlds.com/rss.xml): Latest dated production notes for the four flagship games.
 - [XML sitemap](https://willowinworlds.com/sitemap.xml): Canonical indexable pages and their current modification dates.
 - [Language index](https://willowinworlds.com/languages.json): Machine-readable map of every localized site and its llms.txt guide.
-- [Privacy policy](https://willowinworlds.com/privacy.html): How the website handles local preferences, contact drafts and email inquiries.
+- [Privacy policy](https://willowinworlds.com/privacy.html): Universal privacy policy covering the website, mobile games, Google AdMob and UMP consent, cookies and children's privacy (supports `?app=<id>`).
+- [Delete account](https://willowinworlds.com/delete-account.html): Step-by-step account and cloud-save deletion instructions and request builder for Google Play and studio games.
+- [Privacy center](https://willowinworlds.com/privacy-center.html): Browser storage controls, mobile consent instructions and personal data request portal.
+- [Terms of service & EULA](https://willowinworlds.com/terms.html): Software license, acceptable use, in-app purchase terms and store refund guidance.
+- [Player support & FAQ](https://willowinworlds.com/support.html): Bug reports, inappropriate ad reports, player feedback, purchase help and searchable FAQ.
+- [Third-party licenses](https://willowinworlds.com/licenses.html): Engine, mobile SDK and static website component notices.
+- [Changelog](https://willowinworlds.com/changelog.html): Unified release notes and dated development milestones across WillowinWorlds games.
+- [Beta testing](https://willowinworlds.com/beta.html): Current test availability and closed-test registration for upcoming mobile builds.
+- [Security policy](https://willowinworlds.com/security.html): Static site security baseline, scope and responsible vulnerability disclosure (see also `/.well-known/security.txt`).
 - [Legal notice](https://willowinworlds.com/legal.html): Ownership of studio branding, game names, characters and public assets, and how to request licensed use.
 
 ## Official channels

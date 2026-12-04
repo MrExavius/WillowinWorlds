@@ -84,6 +84,7 @@
   min-height: 74px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto auto auto;
+  grid-template-areas: "brand nav motion theme language";
   align-items: center;
   gap: 18px;
   padding: 12px max(20px, calc((100vw - var(--max)) / 2));
@@ -94,6 +95,16 @@
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   box-shadow: 0 18px 50px var(--game-shadow);
+}
+
+.game-detail-topbar > .game-detail-brand { grid-area: brand; }
+.game-detail-topbar > .game-detail-nav { grid-area: nav; }
+.game-detail-topbar > .game-motion-toggle { grid-area: motion; }
+.game-detail-topbar > .game-theme-toggle { grid-area: theme; }
+.game-detail-topbar > .language-switcher { grid-area: language; }
+
+.document-page .doc-page {
+  padding-block: 32px 64px;
 }
 
 .game-detail-brand {
@@ -225,7 +236,7 @@
   white-space: nowrap;
 }
 
-/* The press kit topbar has its own palette for the theme toggle (css/press-kit.css); the pause control matches it. */
+/* The ocean topbar palette is shared with the press kit and player help pages. */
 .press-kit-topbar .game-motion-toggle {
   color: #d6e8f4;
   border-color: rgba(151, 201, 232, 0.22);
@@ -239,14 +250,14 @@
   background: rgba(113, 231, 255, 0.12);
 }
 
-.press-kit-ocean-page[data-theme="light"] .press-kit-topbar .game-motion-toggle {
+.studio-ocean-page[data-theme="light"] .press-kit-topbar .game-motion-toggle {
   color: #31586c;
   border-color: rgba(38, 126, 155, 0.17);
   background: rgba(255, 255, 247, 0.66);
 }
 
-.press-kit-ocean-page[data-theme="light"] .press-kit-topbar .game-motion-toggle:hover,
-.press-kit-ocean-page[data-theme="light"] .press-kit-topbar .game-motion-toggle:focus-visible {
+.studio-ocean-page[data-theme="light"] .press-kit-topbar .game-motion-toggle:hover,
+.studio-ocean-page[data-theme="light"] .press-kit-topbar .game-motion-toggle:focus-visible {
   color: #102843;
   border-color: rgba(33, 191, 214, 0.44);
   background: rgba(113, 231, 255, 0.16);
@@ -259,17 +270,24 @@
   }
 }
 
-/* Six press kit links, the brand and three controls no longer fit on one row below about 1040 px: wrap the links like the tablet layout. */
+/* Keep navigation below the brand and controls when a single row no longer fits. */
 @media (max-width: 1040px) {
-  header.press-kit-topbar {
+  header.game-detail-topbar {
     grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "brand motion theme language" "nav nav nav nav";
   }
 
-  .press-kit-topbar .game-detail-nav {
+  .game-detail-topbar .game-detail-nav {
     grid-column: 1 / -1;
     order: 3;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
     padding-bottom: 2px;
+  }
+
+  .game-detail-topbar .game-detail-nav a {
+    flex-shrink: 0;
   }
 }
 

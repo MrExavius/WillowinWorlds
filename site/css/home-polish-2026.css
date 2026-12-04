@@ -1,9 +1,9 @@
-/* 2026 homepage refinement. The original WillowinWorlds sky, waves and canvas stay untouched. */
+/* Match the published willowinworlds.com homepage layout; use the shared brand font. */
 body.home-polish-2026 {
   --max: 1240px;
   --radius-xl: 28px;
   --radius-lg: 22px;
-  --font: "Avenir Next", "Segoe UI Variable Display", "SF Pro Display", ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font: var(--font-body);
 }
 
 body.home-polish-2026 .site-header {

@@ -64,7 +64,7 @@
   const mascotImage = new Image();
   const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
   const colorSchemeLightQuery = window.matchMedia("(prefers-color-scheme: light)");
-  const savedTheme = (() => {
+  let savedTheme = (() => {
     try {
       const theme = localStorage.getItem("willow-theme");
       return theme === "dark" || theme === "light" ? theme : null;
@@ -343,6 +343,7 @@
 
   function persistContactDraft() {
     window.clearTimeout(contactDraftTimer);
+    contactDraftTimer = 0;
     const formData = new FormData(contactForm);
     const draft = {
       name: String(formData.get("name") || "").slice(0, 80),
@@ -383,6 +384,7 @@
 
   function resetContactDraft() {
     window.clearTimeout(contactDraftTimer);
+    contactDraftTimer = 0;
     contactForm.reset();
     try {
       sessionStorage.removeItem(contactDraftKey);
@@ -1090,7 +1092,7 @@
 
     if (cat.sleep) {
       ctx.fillStyle = cream;
-      ctx.font = "bold 28px sans-serif";
+      ctx.font = "bold 28px " + css("--font");
       ctx.fillText("z", 172, -214);
       ctx.fillText("z", 198, -252);
     }
@@ -1395,6 +1397,7 @@
     syncLogos(theme);
     if (metaThemeColor) metaThemeColor.content = theme === "dark" ? "#031735" : "#fcfff2";
     if (persist) {
+      savedTheme = theme;
       try {
         localStorage.setItem("willow-theme", theme);
       } catch (error) {
@@ -2206,10 +2209,11 @@
     });
     if (!savedTheme && typeof colorSchemeQuery.addEventListener === "function") {
       colorSchemeQuery.addEventListener("change", event => {
+        if (savedTheme) return;
         try {
           if (localStorage.getItem("willow-theme")) return;
         } catch (error) {
-          // Storage is unavailable, so there is no saved choice to protect.
+          // Follow the system theme until a manual choice is made in this page.
         }
         setTheme(event.matches ? "dark" : "light", false);
         if (state.paused) {
@@ -2256,6 +2260,9 @@
   window.addEventListener("touchmove", handlePointerMove, { passive: true });
   document.addEventListener("mouseleave", handlePointerLeave);
   window.addEventListener("blur", handlePointerLeave);
+  window.addEventListener("pagehide", () => {
+    if (contactDraftTimer) persistContactDraft();
+  });
   window.addEventListener("mouseout", event => {
     if (!event.relatedTarget && !event.toElement) handlePointerLeave();
   });

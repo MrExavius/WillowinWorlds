@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   alternateLinks,
   contactEmail,
+  englishOnlyPages,
   labIntro,
   labPages,
   localizationLastModified,
@@ -18,6 +19,7 @@ import {
   socialProfilesFor
 } from "./localization-config.mjs";
 import { gameDevlogSources, loadLatestDevlogs } from "./devlog-data.mjs";
+import { fontAccentPreloadForLocale, fontPreloadForLocale } from "./font-config.mjs";
 
 const siteRoot = fileURLToPath(new URL("../site/", import.meta.url));
 const translationRoot = fileURLToPath(new URL("./locales/", import.meta.url));
@@ -52,7 +54,7 @@ const metaTranslationKeys = new Set([
   "twitter:image:alt"
 ]);
 
-const translatableAttributes = new Set(["aria-label", "aria-description", "title", "placeholder", "alt"]);
+const translatableAttributes = new Set(["aria-label", "aria-description", "title", "placeholder", "alt", "data-error-message"]);
 // Text-only elements marked translate="no" (a game title split over several spans) are never translated.
 const noTranslateLeaf = /<([a-z][\w-]*)\b[^>]*\btranslate=["']no["'][^>]*>[^<]*<\/\1>/gi;
 const structuredDataSkippedKeys = new Set([
@@ -146,7 +148,61 @@ const protectedExactText = new Set([
   "Game Jolt",
   "indiexpo",
   "orlds",
-  "willowinworlds@gmail.com"
+  "willowinworlds@gmail.com",
+  "https://willowinworlds.com",
+  "willowinworlds.com",
+  "com.willowinworlds.natureseed",
+  "com.willowinworlds.candyshop",
+  "com.willowinworlds.paintblasters",
+  "com.willowinworlds.ballisgod",
+  "Google Play Games",
+  "Google Play Billing",
+  "Google Play",
+  "Google Sign-In",
+  "Google AdMob",
+  "Google UMP",
+  "AdMob",
+  "App Store",
+  "TestFlight",
+  "GitHub Pages",
+  "Android",
+  "iOS",
+  "WebGL",
+  "SECURITY.md",
+  "security.txt",
+  "/.well-known/security.txt",
+  "rss.xml",
+  "willow-theme",
+  "localStorage",
+  "sessionStorage",
+  "EULA",
+  "GDPR",
+  "CCPA",
+  "CPRA",
+  "COPPA",
+  "RFC 9116",
+  "HTTPS/TLS",
+  "AAID",
+  "IDFA",
+  "Apache-2.0",
+  "MIT",
+  "BSD",
+  "Zlib",
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "GPA.1234-5678-9012-34567",
+  "GPA.",
+  "?app=natureseed&topic=bug",
+  "?app=natureseed",
+  "?app=",
+  "name@example.com",
+  "tester@example.com",
+  "researcher@example.com",
+  "player@example.com",
+  "you@example.com",
+  "Samsung Galaxy S24",
+  "Pixel 8"
 ]);
 
 const manualTranslationOverrides = Object.freeze({
@@ -255,7 +311,13 @@ const manualTranslationOverrides = Object.freeze({
     "Nature Seed press and creator assets": "Материалы Nature Seed для прессы и авторов",
     "Candy Shop press and creator assets": "Материалы Candy Shop для прессы и авторов",
     "Paint Blasters press and creator assets": "Материалы Paint Blasters для прессы и авторов",
-    "Ball is God?! press and creator assets": "Материалы Ball is God?! для прессы и авторов"
+    "Ball is God?! press and creator assets": "Материалы Ball is God?! для прессы и авторов",
+    "Player Help & Policies": "Помощь игрокам и правила",
+    "Trust, Legal and Support pages": "Разделы правил, конфиденциальности и поддержки",
+    "Support & FAQ": "Поддержка и FAQ",
+    "Studio overview": "Обзор студии",
+    "Studio & Trust": "О студии и безопасности",
+    "Asset Usage": "Использование материалов"
   }),
   es: Object.freeze({
     "WillowinWorlds | Indie Mobile Puzzle & Arcade Game Studio": "WillowinWorlds | Estudio indie de juegos móviles de puzles y arcade",
@@ -411,6 +473,52 @@ const explicitRuntimeStrings = Object.freeze([
   "Legal notice",
   "Contact",
   "Email WillowinWorlds",
+  "All WillowinWorlds Games & Website",
+  "Flagship games",
+  "Lab prototypes (unreleased)",
+  "Lab · Vertical slice",
+  "Lab · Prototype",
+  "Lab · Early prototype",
+  "Platforms",
+  "Accounts",
+  "Cloud save",
+  "Advertising",
+  "In-app purchases",
+  "Account deletion",
+  "Open Studio home",
+  "Open {app} page",
+  "{app} icon",
+  "Showing details for {app}.",
+  "Showing {count} {unit} for {app}.",
+  "question",
+  "questions",
+  "component",
+  "components",
+  "update",
+  "updates",
+  "entry",
+  "entries",
+  "all games",
+  "Please confirm this checkbox before continuing.",
+  "This field is required.",
+  "Enter a valid email address such as name@example.com.",
+  "Fix the highlighted fields before preparing your email.",
+  "Draft stays in this browser tab only.",
+  "Draft is available until you leave this page.",
+  "Restored draft from this browser tab.",
+  "Draft cleared from this browser tab.",
+  "Form cleared.",
+  "Opening email draft to willowinworlds@gmail.com… Nothing is sent until you send it in your email app.",
+  "Opening email draft to willowinworlds@gmail.com… The message was shortened for email-link limits; use the Copy button for the full text.",
+  "Copied structured request for willowinworlds@gmail.com to your clipboard.",
+  "Clipboard access was blocked. Use the Prepare email button or email willowinworlds@gmail.com directly.",
+  "willow-theme (theme preference)",
+  "{key} (same-tab draft)",
+  "Currently stored in this browser: {items}.",
+  "No WillowinWorlds preferences or form drafts are currently stored in this browser.",
+  "Cleared 1 local browser item.",
+  "Cleared {count} local browser items.",
+  "Nothing was stored to clear.",
   ...gameDevlogSources.flatMap(game => [game.status, game.machineSummary, ...game.genres])
 ]);
 
@@ -567,6 +675,12 @@ async function collectRuntimeStrings() {
   if (start < 0 || end < 0) throw new Error("scripts.js: unable to locate game profile localization block");
   const block = source.slice(start, end);
   for (const match of block.matchAll(/"((?:\\.|[^"\\])*)"/g)) {
+    const value = JSON.parse(`"${match[1]}"`);
+    if (value && /\p{L}/u.test(value) && !protectedExactText.has(value)) result.add(value);
+  }
+  const registrySource = await readFile(join(siteRoot, "app-registry.js"), "utf8");
+  const registryFieldPattern = /\b(?:name|status|packageName|platforms|accounts|cloudSave|advertising|iap|accountDeletion|privacySummary|deletionSummary|betaSummary)\s*:\s*"((?:\\.|[^"\\])*)"/g;
+  for (const match of registrySource.matchAll(registryFieldPattern)) {
     const value = JSON.parse(`"${match[1]}"`);
     if (value && /\p{L}/u.test(value) && !protectedExactText.has(value)) result.add(value);
   }
@@ -907,7 +1021,8 @@ function renderLanguageSwitcher(locale, page, translations = {}, standalone = fa
     const current = target.code === locale.code ? ' aria-current="page"' : "";
     const currentFile = outputFile(locale, page);
     const targetFile = outputFile(target, page);
-    const href = relative(dirname(currentFile), targetFile).replaceAll("\\", "/");
+    const relativeHref = relative(dirname(currentFile), targetFile).replaceAll("\\", "/");
+    const href = page.kind === "home" ? (relativeHref.replace(/index\.html$/, "") || "./") : relativeHref;
     return `<a href="${href}" lang="${target.htmlLang}" hreflang="${target.hreflang}"${current}><span class="language-option-label" dir="auto">${target.label}</span><span class="language-option-code" aria-hidden="true">${target.hreflang}</span></a>`;
   }).join("");
   const navigationLabel = translations.Language || "Language";
@@ -970,6 +1085,12 @@ function addLocaleMetadata(html, locale, page, translations = {}) {
     .replace(/<meta\b[^>]*property=["']og:url["'][^>]*>/i, `<meta property="og:url" content="${pageUrl(locale, page)}">`)
     .replace(/<meta\b[^>]*property=["']og:locale["'][^>]*>/i, `<meta property="og:locale" content="${locale.ogLocale}">`);
 
+  const fontPath = `${isGamePage(page) ? "../" : ""}${fontPreloadForLocale(locale.code)}`;
+  output = output.replace(/(<link\b(?=[^>]*\bdata-font-preload\b)[^>]*\bhref=["'])[^"']+(["'][^>]*>)/i, `$1${fontPath}$2`);
+  const accentFont = fontAccentPreloadForLocale(locale.code, page.file);
+  output = output.replace(/\s*<link\b(?=[^>]*\bdata-font-accent-preload\b)[^>]*>/i, accentFont
+    ? `\n  <link rel="preload" href="${isGamePage(page) ? "../" : ""}${accentFont}" as="font" type="font/woff2" crossorigin data-font-accent-preload>`
+    : "");
   output = output.replace(/(<meta\b[^>]*charset=["'][^"']+["'][^>]*>)/i, `$1\n  <meta http-equiv="content-language" content="${locale.htmlLang}">`);
   const themeTogglePattern = /(<button\b[^>]*\bid=["']themeToggle["'][^>]*>[\s\S]*?<\/button>)/i;
   if (themeTogglePattern.test(output)) {
@@ -986,7 +1107,24 @@ const isGamePage = page => page.kind === "game" || page.kind === "game-upcoming"
 function rewriteSharedResourceUrls(html, page) {
   const depthPrefix = isGamePage(page) ? "../" : "../";
   const gameSourcePrefix = isGamePage(page) ? "../" : "";
-  const sharedRoots = ["assets/", "css/", "motion.css", "scripts.js", "game-theme.js", "favicon.ico", "manifest.webmanifest", "rss.xml", "theme-init.js", "404.css", "404.js", ".well-known/"];
+  const sharedRoots = [
+    "assets/",
+    "css/",
+    "motion.css",
+    "scripts.js",
+    "game-theme.js",
+    "app-registry.js",
+    "trust-center.js",
+    "favicon.ico",
+    "manifest.webmanifest",
+    "rss.xml",
+    "theme-init.js",
+    "404.css",
+    "404.js",
+    ".well-known/",
+    "SECURITY.md",
+    ...englishOnlyPages.map(entry => entry.file)
+  ];
 
   function rewriteOne(value) {
     if (!value || /^(?:https?:|mailto:|tel:|data:|blob:|#|\/)/i.test(value)) return value;
@@ -1085,8 +1223,10 @@ function escapeMarkdown(value) {
 
 function localizedPage(locale, file) {
   const page = localizedPages.find(candidate => candidate.file === file);
-  if (!page) throw new Error(`Unable to resolve localized page ${file}`);
-  return pageUrl(locale, page);
+  if (page) return pageUrl(locale, page);
+  const englishOnly = englishOnlyPages.find(candidate => candidate.file === file);
+  if (englishOnly) return pageUrl(sourceLocale, englishOnly);
+  throw new Error(`Unable to resolve localized page ${file}`);
 }
 
 function renderLocalizedLlms(locale, translations, updates) {
@@ -1135,7 +1275,15 @@ ${devlogs}
 - [${escapeMarkdown(t("Devlog RSS feed"))}](${siteOrigin}/rss.xml)
 - [${escapeMarkdown(t("XML sitemap"))}](${siteOrigin}/sitemap.xml)
 - [${escapeMarkdown(t("Language index"))}](${siteOrigin}/languages.json)
-- [${escapeMarkdown(t("Privacy policy"))}](${localizedPage(locale, "privacy.html")})
+- [${escapeMarkdown(t("Privacy Policy"))}](${localizedPage(locale, "privacy.html")})
+- [${escapeMarkdown(t("Delete Account"))}](${localizedPage(locale, "delete-account.html")})
+- [${escapeMarkdown(t("Privacy Center"))}](${localizedPage(locale, "privacy-center.html")})
+- [${escapeMarkdown(t("Terms & EULA"))}](${localizedPage(locale, "terms.html")})
+- [${escapeMarkdown(t("Support & FAQ"))}](${localizedPage(locale, "support.html")})
+- [${escapeMarkdown(t("Licenses"))}](${localizedPage(locale, "licenses.html")})
+- [${escapeMarkdown(t("Changelog"))}](${localizedPage(locale, "changelog.html")})
+- [${escapeMarkdown(t("Beta Testing"))}](${localizedPage(locale, "beta.html")})
+- [${escapeMarkdown(t("Security"))}](${localizedPage(locale, "security.html")})
 - [${escapeMarkdown(t("Legal notice"))}](${localizedPage(locale, "legal.html")})
 
 ## ${escapeMarkdown(t("Contact"))}
@@ -1169,15 +1317,36 @@ function renderRuntimeScript(locale, translations, runtimeStrings) {
     .map(source => [source, translations[source]]));
   const filterTranslations = Object.fromEntries(["Arcade", "Puzzle", "Physics", "Cozy"]
     .map(source => [source, translations[source] || source]));
+  const trustUnits = Object.fromEntries([
+    "question", "questions",
+    "component", "components",
+    "update", "updates",
+    "entry", "entries",
+    "all games"
+  ].map(source => [source, translations[source] || source]));
   const labels = {
     showing: translations["Showing {count}: {filter}"] || "Showing {count}: {filter}",
     hidden: translations["Hidden letters: {found}/{total}"] || "Hidden letters: {found}/{total}",
-    promoLetter: translations["Hidden promo letter {letter}"] || "Hidden promo letter {letter}"
+    promoLetter: translations["Hidden promo letter {letter}"] || "Hidden promo letter {letter}",
+    openPage: translations["Open {app} page"] || "Open {app} page",
+    appIcon: translations["{app} icon"] || "{app} icon",
+    showingDetails: translations["Showing details for {app}."] || "Showing details for {app}.",
+    showingCountFor: translations["Showing {count} {unit} for {app}."] || "Showing {count} {unit} for {app}.",
+    storedInBrowser: translations["Currently stored in this browser: {items}."] || "Currently stored in this browser: {items}.",
+    sameTabDraft: translations["{key} (same-tab draft)"] || "{key} (same-tab draft)",
+    clearedOne: translations["Cleared 1 local browser item."] || "Cleared 1 local browser item.",
+    clearedMany: translations["Cleared {count} local browser items."] || "Cleared {count} local browser items."
   };
   return `(() => {
   const dictionary = Object.freeze(${JSON.stringify(dictionary)});
   const filterTranslations = Object.freeze(${JSON.stringify(filterTranslations)});
-  const attributes = ["aria-label", "aria-description", "title", "placeholder"];
+  const trustUnits = Object.freeze(${JSON.stringify(trustUnits)});
+  const numberFormat = new Intl.NumberFormat(${JSON.stringify(locale.htmlLang)});
+  const formatCount = raw => {
+    const parsed = Number(String(raw).replace(/,/g, ""));
+    return Number.isFinite(parsed) ? numberFormat.format(parsed) : raw;
+  };
+  const attributes = ["aria-label", "aria-description", "title", "placeholder", "label", "alt"];
   const normalize = value => String(value || "").replace(/\\s+/g, " ").trim();
   function translate(value) {
     const normalized = normalize(value);
@@ -1192,6 +1361,36 @@ function renderRuntimeScript(locale, translations, runtimeStrings) {
       const localizedFilter = filterTranslations[filterKey] || match[2];
       return ${JSON.stringify(labels.showing)}.replace("{count}", match[1]).replace("{filter}", localizedFilter);
     }
+    match = normalized.match(/^Open\\s+(.+?)\\s+page$/i);
+    if (match) return ${JSON.stringify(labels.openPage)}.replace("{app}", dictionary[match[1]] || match[1]);
+    match = normalized.match(/^(.+?)\\s+icon$/i);
+    if (match) return ${JSON.stringify(labels.appIcon)}.replace("{app}", dictionary[match[1]] || match[1]);
+    match = normalized.match(/^Showing details for\\s+(.+?)\\.$/i);
+    if (match) return ${JSON.stringify(labels.showingDetails)}.replace("{app}", dictionary[match[1]] || match[1]);
+    match = normalized.match(/^Showing\\s+([0-9,]+)\\s+(questions?|components?|updates?|entries|entry)\\s+for\\s+(.+?)\\.$/i);
+    if (match) {
+      const unitKey = match[2].toLowerCase();
+      const localizedUnit = trustUnits[unitKey] || match[2];
+      const scopeRaw = match[3];
+      const localizedScope = trustUnits[scopeRaw.toLowerCase()] || dictionary[scopeRaw] || scopeRaw;
+      return ${JSON.stringify(labels.showingCountFor)}
+        .replace("{count}", formatCount(match[1]))
+        .replace("{unit}", localizedUnit)
+        .replace("{app}", localizedScope);
+    }
+    match = normalized.match(/^Currently stored in this browser:\\s*(.+)\\.$/i);
+    if (match) {
+      const localizedItems = match[1].split(/,\\s*/).map(item => {
+        if (dictionary[item]) return dictionary[item];
+        const draftMatch = item.match(/^(.+?)\\s+\\(same-tab draft\\)$/i);
+        if (draftMatch) return ${JSON.stringify(labels.sameTabDraft)}.replace("{key}", draftMatch[1]);
+        return item;
+      }).join(", ");
+      return ${JSON.stringify(labels.storedInBrowser)}.replace("{items}", localizedItems);
+    }
+    if (normalized === "Cleared 1 local browser item.") return ${JSON.stringify(labels.clearedOne)};
+    match = normalized.match(/^Cleared\\s+([0-9,]+)\\s+local browser items\\.$/i);
+    if (match) return ${JSON.stringify(labels.clearedMany)}.replace("{count}", formatCount(match[1]));
     return value;
   }
   function translateTextNode(node) {

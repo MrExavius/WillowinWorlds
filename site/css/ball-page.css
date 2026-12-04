@@ -1912,7 +1912,7 @@ body.ball-is-god-page[data-theme="light"] :is(.game-detail-nav a, .game-motion-t
 .ball-dialogue-copy p {
   align-self: center;
   margin: 9% 3% 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
   font-size: clamp(0.67rem, 0.95vw, 0.87rem);
   font-weight: 700;
   line-height: 1.34;
@@ -1998,7 +1998,7 @@ body.ball-is-god-page[data-theme="light"] :is(.game-detail-nav a, .game-motion-t
   border-radius: 999px;
   background: rgba(255, 248, 229, 0.64);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
   font-size: clamp(0.68rem, 0.94vw, 0.86rem);
   font-weight: 700;
   text-align: center;

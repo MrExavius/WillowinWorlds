@@ -17,6 +17,14 @@ const pages = [
   ["ball-is-god", "games/ball-is-god.html"],
   ["lost-stars-404", "404.html"],
   ["privacy", "privacy.html"],
+  ["delete-account", "delete-account.html"],
+  ["privacy-center", "privacy-center.html"],
+  ["terms", "terms.html"],
+  ["support", "support.html"],
+  ["licenses", "licenses.html"],
+  ["changelog", "changelog.html"],
+  ["beta", "beta.html"],
+  ["security", "security.html"],
   ["legal", "legal.html"],
   ["asset-usage", "asset-usage.html"]
 ];

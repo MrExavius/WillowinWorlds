@@ -48,39 +48,39 @@
   }
 
   .nature-game-hero {
-    padding: 34px 0 56px;
+    padding: 24px 0 48px;
   }
 
   .candy-game-hero {
-    padding: 34px 0 56px;
+    padding: 24px 0 48px;
   }
 
   .paint-game-hero {
-    padding: 34px 0 56px;
+    padding: 24px 0 48px;
   }
 
   .ball-game-hero {
-    padding: 34px 0 56px;
+    padding: 24px 0 48px;
   }
 
   .nature-hero-copy h1 {
-    font-size: clamp(3rem, 13.2vw, 3.85rem);
-    line-height: 0.9;
+    font-size: clamp(2.45rem, 11vw, 3.25rem);
+    line-height: 0.98;
   }
 
   .candy-hero-copy h1 {
-    font-size: clamp(2.9rem, 12.6vw, 3.8rem);
-    line-height: 0.9;
+    font-size: clamp(2.45rem, 11vw, 3.25rem);
+    line-height: 0.98;
   }
 
   .paint-hero-copy h1 {
-    font-size: clamp(2.9rem, 12.6vw, 3.8rem);
-    line-height: 0.9;
+    font-size: clamp(2.45rem, 11vw, 3.25rem);
+    line-height: 0.98;
   }
 
   .ball-hero-copy h1 {
-    font-size: clamp(2.85rem, 12.4vw, 3.72rem);
-    line-height: 0.9;
+    font-size: clamp(2.45rem, 11vw, 3.25rem);
+    line-height: 0.98;
   }
 
   .nature-hero-copy .hero-copy {

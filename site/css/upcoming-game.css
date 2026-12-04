@@ -57,8 +57,8 @@ body.upcoming-game-page.game-detail-page :is(.btn, .social-link, .game-detail-na
 
 /* Topbar: wraps instead of overflowing at narrow widths and large text sizes. */
 body.upcoming-game-page .game-detail-topbar {
-  position: static;
-  display: flex;
+  position: relative;
+  display: grid;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 18px;
@@ -93,7 +93,7 @@ body.upcoming-game-page .game-detail-brand small {
 
 body.upcoming-game-page .game-detail-nav {
   flex: 0 1 auto;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   order: 2;
   padding-bottom: 0;
 }
@@ -141,7 +141,7 @@ body.upcoming-game-page .game-theme-toggle:hover {
   }
 }
 
-/* Phones: one compact row (brand, pause, theme). The in-page and press-kit links are repeated in the footer, so the nav is collapsed instead of wrapping into extra rows above the H1. */
+/* Phones: keep the brand and controls compact above the scrollable navigation. */
 @media (max-width: 480px) {
   body.upcoming-game-page .game-detail-topbar {
     flex-wrap: nowrap;
@@ -168,7 +168,7 @@ body.upcoming-game-page .game-theme-toggle:hover {
   }
 
   body.upcoming-game-page .game-detail-nav {
-    display: none;
+    display: flex;
   }
 }
 

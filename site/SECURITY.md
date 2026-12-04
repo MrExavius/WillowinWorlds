@@ -28,7 +28,7 @@ must be issued privately by email or a server-side redemption system.
 
 ## CSP limits by design
 
-- `frame-src`, `child-src`, `media-src`, `connect-src`, `font-src` and `worker-src` are `'none'`. Embedded players or iframes, audio/video, web fonts and any `fetch`/XHR/WebSocket call are blocked.
+- `frame-src`, `child-src`, `media-src`, `connect-src` and `worker-src` are `'none'`. Embedded players or iframes, audio/video and any `fetch`/XHR/WebSocket call are blocked. `font-src 'self'` permits the bundled WOFF2 fonts; external font CDNs remain blocked.
 - `trusted-types 'none'` with `require-trusted-types-for 'script'` blocks HTML injection through DOM sinks.
 - Allowing any of these needs a CSP change in every HTML page (home, press kit, policy, game and all localized pages), a review of the new origin, and an update of `tools/security-check.mjs`.
 

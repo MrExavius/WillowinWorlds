@@ -9,7 +9,7 @@ import {
   renderDevlogRss,
   renderLlmsTxt
 } from "./devlog-data.mjs";
-import { labPages, localizedPages, outputFile, translatedLocales } from "./localization-config.mjs";
+import { englishOnlyPages, labPages, localizedPages, outputFile, translatedLocales, trustPages } from "./localization-config.mjs";
 
 const siteRoot = fileURLToPath(new URL("../site/", import.meta.url));
 const outRoot = fileURLToPath(new URL("../dist", import.meta.url));
@@ -28,6 +28,8 @@ const staticFiles = [
 
 const cssFiles = [
   "css/base.css",
+  "css/fonts.css",
+  "css/typography.css",
   "css/nature-scene.css",
   "css/home-card-base.css",
   "css/home-ball-card.css",
@@ -42,6 +44,7 @@ const cssFiles = [
   "css/paint-page.css",
   "css/ball-page.css",
   "css/press-kit.css",
+  "css/studio-ocean.css",
   "css/site-sections.css",
   "css/keyframes.css",
   "css/responsive-desktop.css",
@@ -59,6 +62,7 @@ const cssFiles = [
   "css/upcoming-scooter-mechanic-simulator.css",
   "css/upcoming-stack-tower.css",
   "css/upcoming-vacuum-shot.css",
+  "css/trust-center.css",
   "motion.css",
   "404.css"
 ];
@@ -66,7 +70,8 @@ const cssFiles = [
 const sourceFiles = [
   "index.html",
   "press-kit.html",
-  "privacy.html",
+  ...trustPages.map(page => page.file),
+  ...englishOnlyPages.map(page => page.file),
   "legal.html",
   "asset-usage.html",
   "404.html",
@@ -77,6 +82,8 @@ const sourceFiles = [
   ...cssFiles,
   "scripts.js",
   "game-theme.js",
+  "app-registry.js",
+  "trust-center.js",
   "theme-init.js",
   "404.js",
   "games/nature-seed.html",

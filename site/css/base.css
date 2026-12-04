@@ -52,7 +52,7 @@
   --line-tight: 1.08;
   --line-copy: 1.62;
   --ease: cubic-bezier(.2, .8, .2, 1);
-  --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font: var(--font-body, system-ui, sans-serif);
 }
 
 [data-theme="light"] {

@@ -34,7 +34,8 @@ function decodePathname(pathname) {
 
 function isSkippedUrl(url) {
   return !url
-    || url.startsWith("#")
+    || url === "#"
+    || url.startsWith("#:~:")
     || /^(?:mailto:|tel:|javascript:|data:|blob:)/i.test(url)
     || /^\{/.test(url);
 }
@@ -44,7 +45,7 @@ function splitFragment(url) {
   if (hashIndex < 0) return { beforeHash: url, fragment: "" };
   return {
     beforeHash: url.slice(0, hashIndex),
-    fragment: url.slice(hashIndex + 1)
+    fragment: decodePathname(url.slice(hashIndex + 1).split(":~:")[0])
   };
 }
 
@@ -98,6 +99,8 @@ function collectIds(html) {
 }
 
 function verifyLocalUrl(sourceName, attr, url, fromFile, htmlIdsByFile) {
+  // CSS fragment references resolve against the document using the stylesheet.
+  if (attr === "url()" && url.startsWith("#")) return;
   const resolved = resolveLocalUrl(url, fromFile);
   if (!resolved) return;
 

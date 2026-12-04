@@ -3,11 +3,13 @@ import { createHash } from "node:crypto";
 import { exit } from "node:process";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { contactEmail, labPages, siteOrigin } from "./localization-config.mjs";
+import { contactEmail, englishOnlyPages, labPages, siteOrigin, trustPages } from "./localization-config.mjs";
 
 const siteRoot = fileURLToPath(new URL("../site/", import.meta.url));
 const cssFileNames = [
   "css/base.css",
+  "css/fonts.css",
+  "css/typography.css",
   "css/nature-scene.css",
   "css/home-card-base.css",
   "css/home-ball-card.css",
@@ -22,6 +24,7 @@ const cssFileNames = [
   "css/paint-page.css",
   "css/ball-page.css",
   "css/press-kit.css",
+  "css/studio-ocean.css",
   "css/site-sections.css",
   "css/keyframes.css",
   "css/responsive-desktop.css",
@@ -38,9 +41,10 @@ const cssFileNames = [
   "css/upcoming-sandwich-stack.css",
   "css/upcoming-scooter-mechanic-simulator.css",
   "css/upcoming-stack-tower.css",
-  "css/upcoming-vacuum-shot.css"
+  "css/upcoming-vacuum-shot.css",
+  "css/trust-center.css"
 ];
-// Studio store and social profiles, and the share-intent hosts of the generated share row (vk.com), that pages may link to with <a href="https:...">. Never for src/action.
+// Studio store and social profiles, share-intent hosts, and official third-party policy/documentation hosts linked from legal/privacy pages with <a href="https:...">. Never for src/action.
 const allowedExternalHrefHosts = new Set([
   "willowinworlds.itch.io",
   "gamejolt.com",
@@ -54,7 +58,11 @@ const allowedExternalHrefHosts = new Set([
   "www.reddit.com",
   "vk.ru",
   "vk.com",
-  "t.me"
+  "t.me",
+  "policies.google.com",
+  "support.google.com",
+  "play.google.com",
+  "unity.com"
 ]);
 
 async function walkFiles(directory) {
@@ -78,6 +86,8 @@ const files = {
   lostStarsCss: await readFile(new URL("../site/404.css", import.meta.url), "utf8"),
   js: await readFile(new URL("../site/scripts.js", import.meta.url), "utf8"),
   gameThemeJs: await readFile(new URL("../site/game-theme.js", import.meta.url), "utf8"),
+  appRegistryJs: await readFile(new URL("../site/app-registry.js", import.meta.url), "utf8"),
+  trustCenterJs: await readFile(new URL("../site/trust-center.js", import.meta.url), "utf8"),
   themeInitJs: await readFile(new URL("../site/theme-init.js", import.meta.url), "utf8"),
   lostStarsJs: await readFile(new URL("../site/404.js", import.meta.url), "utf8"),
   headers: await readFile(new URL("../site/_headers", import.meta.url), "utf8"),
@@ -98,7 +108,8 @@ const htmlPages = {
   "games/ball-is-god.html": await readFile(new URL("../site/games/ball-is-god.html", import.meta.url), "utf8"),
   // English lab prototype pages get the same CSP, inline-script and external-URL rules.
   ...Object.fromEntries(await Promise.all(labPages.map(async page => [page.file, await readFile(new URL(`../site/${page.file}`, import.meta.url), "utf8")]))),
-  "privacy.html": await readFile(new URL("../site/privacy.html", import.meta.url), "utf8"),
+  // Trust, Legal & Support hub pages get the same CSP, inline-script and external-URL rules.
+  ...Object.fromEntries(await Promise.all([...trustPages, ...englishOnlyPages].map(async page => [page.file, await readFile(new URL(`../site/${page.file}`, import.meta.url), "utf8")]))),
   "legal.html": await readFile(new URL("../site/legal.html", import.meta.url), "utf8"),
   "asset-usage.html": await readFile(new URL("../site/asset-usage.html", import.meta.url), "utf8"),
   "404.html": await readFile(new URL("../site/404.html", import.meta.url), "utf8")
@@ -209,7 +220,7 @@ for (const [name, html] of Object.entries(htmlPages)) {
     }
   }
 }
-for (const [name, js] of Object.entries({ "scripts.js": files.js, "game-theme.js": files.gameThemeJs, "theme-init.js": files.themeInitJs, "404.js": files.lostStarsJs })) {
+for (const [name, js] of Object.entries({ "scripts.js": files.js, "game-theme.js": files.gameThemeJs, "app-registry.js": files.appRegistryJs, "trust-center.js": files.trustCenterJs, "theme-init.js": files.themeInitJs, "404.js": files.lostStarsJs })) {
   forbidMatch(name, js, /\b(?:innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval|Function)\b/);
   forbidMatch(name, js, /\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\b/);
   forbidMatch(name, js, /\b(?:api[_-]?key|private[_-]?key|secret[_-]?key|bearer\s+[a-z0-9._-]+)\b/i);
