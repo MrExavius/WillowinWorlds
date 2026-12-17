@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta http-equiv="content-language" content="en">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Play Nature Seed free in your browser. Draw a line with limited ink to bring Water Drop and Seed together across 100 levels. Also on Game Jolt and indiexpo.">
+  <meta name="description" content="Play Nature Seed free in your browser. Draw a path to connect Water Drop and Seed. See screenshots of all 100 levels before the first stroke.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="max-image-preview:large">
   <meta name="theme-color" content="#07162d" id="metaThemeColor" data-theme-dark="#07162d" data-theme-light="#f7fae8">
-  <meta property="og:title" content="Nature Seed - Free Draw-to-Solve Physics Puzzle Game">
-  <meta property="og:description" content="Play Nature Seed free in your browser. Draw a line with limited ink to bring Water Drop and Seed together across 100 levels. Also on Game Jolt and indiexpo.">
+  <meta property="og:title" content="Nature Seed | Play 100 Free Physics Puzzles Online">
+  <meta property="og:description" content="Play Nature Seed free in your browser. Draw a path to connect Water Drop and Seed. See screenshots of all 100 levels before the first stroke.">
   <meta property="og:image" content="https://willowinworlds.com/assets/og/nature-seed-og-v2.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -21,12 +21,12 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@willowinworlds">
-  <meta name="twitter:title" content="Nature Seed - Free Draw-to-Solve Physics Puzzle Game">
-  <meta name="twitter:description" content="Play Nature Seed free in your browser. Draw a line with limited ink to bring Water Drop and Seed together across 100 levels. Also on Game Jolt and indiexpo.">
+  <meta name="twitter:title" content="Nature Seed | Play 100 Free Physics Puzzles Online">
+  <meta name="twitter:description" content="Play Nature Seed free in your browser. Draw a path to connect Water Drop and Seed. See screenshots of all 100 levels before the first stroke.">
   <meta name="twitter:image" content="https://willowinworlds.com/assets/og/nature-seed-og-v2.jpg">
   <meta name="twitter:image:alt" content="Nature Seed title card: a smiling blue Water Drop and green Seed in a watercolor forest. Draw a path. Bring them together.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; connect-src 'none'; form-action 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; media-src 'none'; worker-src 'none'; manifest-src 'self'; trusted-types 'none'; require-trusted-types-for 'script'; upgrade-insecure-requests">
-  <title>Nature Seed | Free Draw-to-Solve Puzzle Game in Your Browser</title>
+  <title>Nature Seed | Play 100 Free Physics Puzzles Online</title>
   <link rel="canonical" href="https://willowinworlds.com/games/nature-seed.html">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" href="../assets/responsive/willowinworld-logo-64.webp" type="image/webp" sizes="64x64">
@@ -107,23 +107,24 @@
 </script>
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="WillowinWorlds Devlog RSS" href="../rss.xml">
-  <link rel="preload" href="../assets/Nature%20Seeds/Galvnie_3_0-site.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="../assets/Nature%20Seeds/Galvnie_3_0-site.webp" as="image" type="image/webp" media="(width > 760px)" fetchpriority="high">
   <link rel="preload" href="../assets/responsive/nature-seed-icon-192.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="../css/base.css?v=20261204-3">
-  <link rel="stylesheet" href="../css/nature-scene.css?v=20261113-1">
-  <link rel="stylesheet" href="../css/game-shell.css?v=20261204-2">
-  <link rel="stylesheet" href="../css/nature-page.css?v=20261114-4">
+  <link rel="stylesheet" href="../css/base.css?v=20261217-3">
+  <link rel="stylesheet" href="../css/nature-scene.css?v=20261217-1">
+  <link rel="stylesheet" href="../css/game-shell.css?v=20261217-3">
+  <link rel="stylesheet" href="../css/nature-page.css?v=20261217-3">
   <link rel="stylesheet" href="../css/game-content.css?v=20261114-4">
   <link rel="stylesheet" href="../css/site-sections.css?v=20261115-1">
   <link rel="stylesheet" href="../css/keyframes.css">
   <link rel="stylesheet" href="../css/responsive-desktop.css">
   <link rel="stylesheet" href="../css/responsive-tablet.css?v=20261113-1">
-  <link rel="stylesheet" href="../css/responsive-mobile.css?v=20261204-2">
+  <link rel="stylesheet" href="../css/responsive-mobile.css?v=20261217-3">
   <link rel="stylesheet" href="../css/responsive-preferences.css">
   <link rel="stylesheet" href="../motion.css">
   <link rel="preload" href="../assets/fonts/commissioner-400-latin-f59a8fc89f.woff2" as="font" type="font/woff2" crossorigin data-font-preload>
   <link rel="stylesheet" href="../css/fonts.css?v=20261204-3">
   <link rel="stylesheet" href="../css/typography.css?v=20261204-3">
+  <link rel="stylesheet" href="../css/nature-levels.css?v=20261217-2">
 </head>
 <body class="game-detail-page game-theme-nature nature-seed-page" data-theme="dark">
   <script src="../theme-init.js?v=20261113-2"></script>
@@ -147,7 +148,7 @@
       </svg>
     </button>
           <!-- locale-switcher:start -->
-  <nav class="language-switcher" aria-label="Language"><details><summary aria-label="Choose language"><span aria-hidden="true">EN</span></summary><div class="language-options"><a href="nature-seed.html" lang="en" hreflang="en" aria-current="page"><span class="language-option-label" dir="auto">English</span><span class="language-option-code" aria-hidden="true">en</span></a><a href="../ar/games/nature-seed.html" lang="ar" hreflang="ar"><span class="language-option-label" dir="auto">العربية</span><span class="language-option-code" aria-hidden="true">ar</span></a><a href="../hy/games/nature-seed.html" lang="hy" hreflang="hy"><span class="language-option-label" dir="auto">Հայերեն</span><span class="language-option-code" aria-hidden="true">hy</span></a><a href="../bn/games/nature-seed.html" lang="bn" hreflang="bn"><span class="language-option-label" dir="auto">বাংলা</span><span class="language-option-code" aria-hidden="true">bn</span></a><a href="../bg/games/nature-seed.html" lang="bg" hreflang="bg"><span class="language-option-label" dir="auto">Български</span><span class="language-option-code" aria-hidden="true">bg</span></a><a href="../zh-hans/games/nature-seed.html" lang="zh-Hans" hreflang="zh-Hans"><span class="language-option-label" dir="auto">简体中文</span><span class="language-option-code" aria-hidden="true">zh-Hans</span></a><a href="../zh-hant/games/nature-seed.html" lang="zh-Hant" hreflang="zh-Hant"><span class="language-option-label" dir="auto">繁體中文</span><span class="language-option-code" aria-hidden="true">zh-Hant</span></a><a href="../cs/games/nature-seed.html" lang="cs" hreflang="cs"><span class="language-option-label" dir="auto">Čeština</span><span class="language-option-code" aria-hidden="true">cs</span></a><a href="../da/games/nature-seed.html" lang="da" hreflang="da"><span class="language-option-label" dir="auto">Dansk</span><span class="language-option-code" aria-hidden="true">da</span></a><a href="../nl/games/nature-seed.html" lang="nl" hreflang="nl"><span class="language-option-label" dir="auto">Nederlands</span><span class="language-option-code" aria-hidden="true">nl</span></a><a href="../fil/games/nature-seed.html" lang="fil" hreflang="tl"><span class="language-option-label" dir="auto">Filipino</span><span class="language-option-code" aria-hidden="true">tl</span></a><a href="../fi/games/nature-seed.html" lang="fi" hreflang="fi"><span class="language-option-label" dir="auto">Suomi</span><span class="language-option-code" aria-hidden="true">fi</span></a><a href="../fr/games/nature-seed.html" lang="fr" hreflang="fr"><span class="language-option-label" dir="auto">Français</span><span class="language-option-code" aria-hidden="true">fr</span></a><a href="../de/games/nature-seed.html" lang="de" hreflang="de"><span class="language-option-label" dir="auto">Deutsch</span><span class="language-option-code" aria-hidden="true">de</span></a><a href="../el/games/nature-seed.html" lang="el" hreflang="el"><span class="language-option-label" dir="auto">Ελληνικά</span><span class="language-option-code" aria-hidden="true">el</span></a><a href="../he/games/nature-seed.html" lang="he" hreflang="he"><span class="language-option-label" dir="auto">עברית</span><span class="language-option-code" aria-hidden="true">he</span></a><a href="../hi/games/nature-seed.html" lang="hi" hreflang="hi"><span class="language-option-label" dir="auto">हिन्दी</span><span class="language-option-code" aria-hidden="true">hi</span></a><a href="../hu/games/nature-seed.html" lang="hu" hreflang="hu"><span class="language-option-label" dir="auto">Magyar</span><span class="language-option-code" aria-hidden="true">hu</span></a><a href="../id/games/nature-seed.html" lang="id" hreflang="id"><span class="language-option-label" dir="auto">Bahasa Indonesia</span><span class="language-option-code" aria-hidden="true">id</span></a><a href="../it/games/nature-seed.html" lang="it" hreflang="it"><span class="language-option-label" dir="auto">Italiano</span><span class="language-option-code" aria-hidden="true">it</span></a><a href="../ja/games/nature-seed.html" lang="ja" hreflang="ja"><span class="language-option-label" dir="auto">日本語</span><span class="language-option-code" aria-hidden="true">ja</span></a><a href="../ko/games/nature-seed.html" lang="ko" hreflang="ko"><span class="language-option-label" dir="auto">한국어</span><span class="language-option-code" aria-hidden="true">ko</span></a><a href="../ms/games/nature-seed.html" lang="ms" hreflang="ms"><span class="language-option-label" dir="auto">Bahasa Melayu</span><span class="language-option-code" aria-hidden="true">ms</span></a><a href="../no/games/nature-seed.html" lang="no" hreflang="no"><span class="language-option-label" dir="auto">Norsk</span><span class="language-option-code" aria-hidden="true">no</span></a><a href="../fa/games/nature-seed.html" lang="fa" hreflang="fa"><span class="language-option-label" dir="auto">فارسی</span><span class="language-option-code" aria-hidden="true">fa</span></a><a href="../pl/games/nature-seed.html" lang="pl" hreflang="pl"><span class="language-option-label" dir="auto">Polski</span><span class="language-option-code" aria-hidden="true">pl</span></a><a href="../pt/games/nature-seed.html" lang="pt-BR" hreflang="pt-BR"><span class="language-option-label" dir="auto">Português (Brasil)</span><span class="language-option-code" aria-hidden="true">pt-BR</span></a><a href="../pt-pt/games/nature-seed.html" lang="pt-PT" hreflang="pt-PT"><span class="language-option-label" dir="auto">Português (Portugal)</span><span class="language-option-code" aria-hidden="true">pt-PT</span></a><a href="../kk/games/nature-seed.html" lang="kk" hreflang="kk"><span class="language-option-label" dir="auto">Қазақша</span><span class="language-option-code" aria-hidden="true">kk</span></a><a href="../ro/games/nature-seed.html" lang="ro" hreflang="ro"><span class="language-option-label" dir="auto">Română</span><span class="language-option-code" aria-hidden="true">ro</span></a><a href="../ru/games/nature-seed.html" lang="ru" hreflang="ru"><span class="language-option-label" dir="auto">Русский</span><span class="language-option-code" aria-hidden="true">ru</span></a><a href="../es/games/nature-seed.html" lang="es-ES" hreflang="es-ES"><span class="language-option-label" dir="auto">Español (España)</span><span class="language-option-code" aria-hidden="true">es-ES</span></a><a href="../es-419/games/nature-seed.html" lang="es-419" hreflang="es"><span class="language-option-label" dir="auto">Español (Latinoamérica)</span><span class="language-option-code" aria-hidden="true">es</span></a><a href="../sw/games/nature-seed.html" lang="sw" hreflang="sw"><span class="language-option-label" dir="auto">Kiswahili</span><span class="language-option-code" aria-hidden="true">sw</span></a><a href="../sv/games/nature-seed.html" lang="sv" hreflang="sv"><span class="language-option-label" dir="auto">Svenska</span><span class="language-option-code" aria-hidden="true">sv</span></a><a href="../tt/games/nature-seed.html" lang="tt" hreflang="tt"><span class="language-option-label" dir="auto">Татарча</span><span class="language-option-code" aria-hidden="true">tt</span></a><a href="../th/games/nature-seed.html" lang="th" hreflang="th"><span class="language-option-label" dir="auto">ไทย</span><span class="language-option-code" aria-hidden="true">th</span></a><a href="../tr/games/nature-seed.html" lang="tr" hreflang="tr"><span class="language-option-label" dir="auto">Türkçe</span><span class="language-option-code" aria-hidden="true">tr</span></a><a href="../uk/games/nature-seed.html" lang="uk" hreflang="uk"><span class="language-option-label" dir="auto">Українська</span><span class="language-option-code" aria-hidden="true">uk</span></a><a href="../ur/games/nature-seed.html" lang="ur" hreflang="ur"><span class="language-option-label" dir="auto">اردو</span><span class="language-option-code" aria-hidden="true">ur</span></a><a href="../uz/games/nature-seed.html" lang="uz" hreflang="uz"><span class="language-option-label" dir="auto">O‘zbekcha</span><span class="language-option-code" aria-hidden="true">uz</span></a><a href="../vi/games/nature-seed.html" lang="vi" hreflang="vi"><span class="language-option-label" dir="auto">Tiếng Việt</span><span class="language-option-code" aria-hidden="true">vi</span></a></div></details></nav>
+  <nav class="language-switcher" aria-label="Language"><details><summary aria-label="EN — Choose language"><span aria-hidden="true">EN</span></summary><div class="language-options"><a href="nature-seed.html" lang="en" hreflang="en" aria-current="page"><span class="language-option-label" dir="auto">English</span><span class="language-option-code" aria-hidden="true">en</span></a><a href="../ar/games/nature-seed.html" lang="ar" hreflang="ar"><span class="language-option-label" dir="auto">العربية</span><span class="language-option-code" aria-hidden="true">ar</span></a><a href="../hy/games/nature-seed.html" lang="hy" hreflang="hy"><span class="language-option-label" dir="auto">Հայերեն</span><span class="language-option-code" aria-hidden="true">hy</span></a><a href="../bn/games/nature-seed.html" lang="bn" hreflang="bn"><span class="language-option-label" dir="auto">বাংলা</span><span class="language-option-code" aria-hidden="true">bn</span></a><a href="../bg/games/nature-seed.html" lang="bg" hreflang="bg"><span class="language-option-label" dir="auto">Български</span><span class="language-option-code" aria-hidden="true">bg</span></a><a href="../zh-hans/games/nature-seed.html" lang="zh-Hans" hreflang="zh-Hans"><span class="language-option-label" dir="auto">简体中文</span><span class="language-option-code" aria-hidden="true">zh-Hans</span></a><a href="../zh-hant/games/nature-seed.html" lang="zh-Hant" hreflang="zh-Hant"><span class="language-option-label" dir="auto">繁體中文</span><span class="language-option-code" aria-hidden="true">zh-Hant</span></a><a href="../cs/games/nature-seed.html" lang="cs" hreflang="cs"><span class="language-option-label" dir="auto">Čeština</span><span class="language-option-code" aria-hidden="true">cs</span></a><a href="../da/games/nature-seed.html" lang="da" hreflang="da"><span class="language-option-label" dir="auto">Dansk</span><span class="language-option-code" aria-hidden="true">da</span></a><a href="../nl/games/nature-seed.html" lang="nl" hreflang="nl"><span class="language-option-label" dir="auto">Nederlands</span><span class="language-option-code" aria-hidden="true">nl</span></a><a href="../fil/games/nature-seed.html" lang="fil" hreflang="tl"><span class="language-option-label" dir="auto">Filipino</span><span class="language-option-code" aria-hidden="true">tl</span></a><a href="../fi/games/nature-seed.html" lang="fi" hreflang="fi"><span class="language-option-label" dir="auto">Suomi</span><span class="language-option-code" aria-hidden="true">fi</span></a><a href="../fr/games/nature-seed.html" lang="fr" hreflang="fr"><span class="language-option-label" dir="auto">Français</span><span class="language-option-code" aria-hidden="true">fr</span></a><a href="../de/games/nature-seed.html" lang="de" hreflang="de"><span class="language-option-label" dir="auto">Deutsch</span><span class="language-option-code" aria-hidden="true">de</span></a><a href="../el/games/nature-seed.html" lang="el" hreflang="el"><span class="language-option-label" dir="auto">Ελληνικά</span><span class="language-option-code" aria-hidden="true">el</span></a><a href="../he/games/nature-seed.html" lang="he" hreflang="he"><span class="language-option-label" dir="auto">עברית</span><span class="language-option-code" aria-hidden="true">he</span></a><a href="../hi/games/nature-seed.html" lang="hi" hreflang="hi"><span class="language-option-label" dir="auto">हिन्दी</span><span class="language-option-code" aria-hidden="true">hi</span></a><a href="../hu/games/nature-seed.html" lang="hu" hreflang="hu"><span class="language-option-label" dir="auto">Magyar</span><span class="language-option-code" aria-hidden="true">hu</span></a><a href="../id/games/nature-seed.html" lang="id" hreflang="id"><span class="language-option-label" dir="auto">Bahasa Indonesia</span><span class="language-option-code" aria-hidden="true">id</span></a><a href="../it/games/nature-seed.html" lang="it" hreflang="it"><span class="language-option-label" dir="auto">Italiano</span><span class="language-option-code" aria-hidden="true">it</span></a><a href="../ja/games/nature-seed.html" lang="ja" hreflang="ja"><span class="language-option-label" dir="auto">日本語</span><span class="language-option-code" aria-hidden="true">ja</span></a><a href="../ko/games/nature-seed.html" lang="ko" hreflang="ko"><span class="language-option-label" dir="auto">한국어</span><span class="language-option-code" aria-hidden="true">ko</span></a><a href="../ms/games/nature-seed.html" lang="ms" hreflang="ms"><span class="language-option-label" dir="auto">Bahasa Melayu</span><span class="language-option-code" aria-hidden="true">ms</span></a><a href="../no/games/nature-seed.html" lang="no" hreflang="no"><span class="language-option-label" dir="auto">Norsk</span><span class="language-option-code" aria-hidden="true">no</span></a><a href="../fa/games/nature-seed.html" lang="fa" hreflang="fa"><span class="language-option-label" dir="auto">فارسی</span><span class="language-option-code" aria-hidden="true">fa</span></a><a href="../pl/games/nature-seed.html" lang="pl" hreflang="pl"><span class="language-option-label" dir="auto">Polski</span><span class="language-option-code" aria-hidden="true">pl</span></a><a href="../pt/games/nature-seed.html" lang="pt-BR" hreflang="pt-BR"><span class="language-option-label" dir="auto">Português (Brasil)</span><span class="language-option-code" aria-hidden="true">pt-BR</span></a><a href="../pt-pt/games/nature-seed.html" lang="pt-PT" hreflang="pt-PT"><span class="language-option-label" dir="auto">Português (Portugal)</span><span class="language-option-code" aria-hidden="true">pt-PT</span></a><a href="../kk/games/nature-seed.html" lang="kk" hreflang="kk"><span class="language-option-label" dir="auto">Қазақша</span><span class="language-option-code" aria-hidden="true">kk</span></a><a href="../ro/games/nature-seed.html" lang="ro" hreflang="ro"><span class="language-option-label" dir="auto">Română</span><span class="language-option-code" aria-hidden="true">ro</span></a><a href="../ru/games/nature-seed.html" lang="ru" hreflang="ru"><span class="language-option-label" dir="auto">Русский</span><span class="language-option-code" aria-hidden="true">ru</span></a><a href="../es/games/nature-seed.html" lang="es-ES" hreflang="es-ES"><span class="language-option-label" dir="auto">Español (España)</span><span class="language-option-code" aria-hidden="true">es-ES</span></a><a href="../es-419/games/nature-seed.html" lang="es-419" hreflang="es"><span class="language-option-label" dir="auto">Español (Latinoamérica)</span><span class="language-option-code" aria-hidden="true">es</span></a><a href="../sw/games/nature-seed.html" lang="sw" hreflang="sw"><span class="language-option-label" dir="auto">Kiswahili</span><span class="language-option-code" aria-hidden="true">sw</span></a><a href="../sv/games/nature-seed.html" lang="sv" hreflang="sv"><span class="language-option-label" dir="auto">Svenska</span><span class="language-option-code" aria-hidden="true">sv</span></a><a href="../tt/games/nature-seed.html" lang="tt" hreflang="tt"><span class="language-option-label" dir="auto">Татарча</span><span class="language-option-code" aria-hidden="true">tt</span></a><a href="../th/games/nature-seed.html" lang="th" hreflang="th"><span class="language-option-label" dir="auto">ไทย</span><span class="language-option-code" aria-hidden="true">th</span></a><a href="../tr/games/nature-seed.html" lang="tr" hreflang="tr"><span class="language-option-label" dir="auto">Türkçe</span><span class="language-option-code" aria-hidden="true">tr</span></a><a href="../uk/games/nature-seed.html" lang="uk" hreflang="uk"><span class="language-option-label" dir="auto">Українська</span><span class="language-option-code" aria-hidden="true">uk</span></a><a href="../ur/games/nature-seed.html" lang="ur" hreflang="ur"><span class="language-option-label" dir="auto">اردو</span><span class="language-option-code" aria-hidden="true">ur</span></a><a href="../uz/games/nature-seed.html" lang="uz" hreflang="uz"><span class="language-option-label" dir="auto">O‘zbekcha</span><span class="language-option-code" aria-hidden="true">uz</span></a><a href="../vi/games/nature-seed.html" lang="vi" hreflang="vi"><span class="language-option-label" dir="auto">Tiếng Việt</span><span class="language-option-code" aria-hidden="true">vi</span></a></div></details></nav>
   <!-- locale-switcher:end -->
   </header>
   <main class="game-page game-detail-shell nature-seed-shell" id="game-main">
@@ -178,19 +179,6 @@
       <div class="nature-hero-bg ambient-only" aria-hidden="true">
         <div class="nature-stage nature-stage-backdrop">
           <img class="nature-level nature-level-sketch" src="../assets/Nature%20Seeds/Galvnie_3_0-site.webp" width="1440" height="810" alt="" loading="lazy" decoding="async">
-          <picture>
-            <source type="image/avif" srcset="../assets/responsive/nature-seed-hero-720.avif 720w, ../assets/responsive/nature-seed-hero-1376.avif 1376w" sizes="(max-width: 760px) 94vw, 58vw">
-            <img class="nature-level nature-level-painted" src="../assets/responsive/nature-seed-hero-1376.webp" srcset="../assets/responsive/nature-seed-hero-720.webp 720w, ../assets/responsive/nature-seed-hero-1376.webp 1376w" sizes="(max-width: 760px) 94vw, 58vw" width="1376" height="768" alt="" loading="lazy" decoding="async">
-          </picture>
-          <svg class="nature-route" viewBox="0 0 640 560" fill="none" aria-hidden="true">
-            <path d="M36 176C132 182 146 252 236 253C324 254 325 185 410 188C496 190 493 318 596 320" />
-            <path d="M72 356C166 352 181 426 279 425C374 424 389 366 546 382" />
-          </svg>
-          <span class="nature-water-drop is-first"></span>
-          <span class="nature-water-drop is-second"></span>
-          <span class="nature-water-drop is-third"></span>
-          <span class="nature-bloom"></span>
-          <img loading="lazy" class="nature-growth" src="../assets/Nature%20Seeds/Galvnie_tree.webp" width="669" height="373" alt="" decoding="async">
           <img loading="lazy" class="nature-companion nature-companion-water" src="../assets/Nature%20Seeds/Galvnie1.webp" width="500" height="500" alt="" decoding="async">
           <img loading="lazy" class="nature-companion nature-companion-seed" src="../assets/Nature%20Seeds/Galvnie2.webp" width="500" height="500" alt="" decoding="async">
         </div>
@@ -212,6 +200,7 @@
       <div class="container nature-hero-layout">
         <div class="nature-hero-copy">
           <h1 id="natureHeroTitle"><span class="eyebrow game-hero-name">Nature Seed</span> <span class="game-hero-tagline">Draw a path. Bring them together.</span></h1>
+          <p class="game-hero-status">Released 18 September 2026</p>
           <p class="hero-copy">A free draw-to-solve physics puzzle you can play in your browser. Draw a line with limited ink and it becomes a ramp, bridge or catch point that carries Water Drop to Seed. Each solved level restores a watercolor forest scene.</p>
           <p class="nature-hero-note">Released 18 September 2026 with 100 levels, line-efficiency stars and saved progress. It is free on itch.io, Game Jolt and indiexpo; the iOS and Android version is the target and is not in the app stores yet.</p>
           <div class="hero-actions">
@@ -235,19 +224,13 @@
           <div class="nature-device-frame">
             <div class="nature-stage nature-stage-showcase" aria-hidden="true">
               <img loading="lazy" class="nature-level nature-level-sketch" src="../assets/Nature%20Seeds/Galvnie_1_0-site.webp" width="1440" height="810" alt="" decoding="async">
-              <img loading="lazy" class="nature-level nature-level-painted" src="../assets/Nature%20Seeds/Galvnie_1_1-site.webp" width="1280" height="714" alt="" decoding="async">
-              <svg class="nature-route" viewBox="0 0 640 360" fill="none" aria-hidden="true">
-                <path d="M34 110C115 111 128 174 219 174C306 174 309 116 387 116C480 116 476 240 592 240" />
-                <path d="M84 248C173 244 178 308 291 308C378 308 413 270 546 276" />
-              </svg>
-              <span class="nature-water-drop is-first"></span>
-              <span class="nature-water-drop is-second"></span>
-              <span class="nature-bloom"></span>
-              <img loading="lazy" class="nature-growth" src="../assets/Nature%20Seeds/Galvnie_tree.webp" width="669" height="373" alt="" decoding="async">
               <img loading="lazy" class="nature-companion nature-companion-water" src="../assets/Nature%20Seeds/Galvnie1.webp" width="500" height="500" alt="" decoding="async">
               <img loading="lazy" class="nature-companion nature-companion-seed" src="../assets/Nature%20Seeds/Galvnie2.webp" width="500" height="500" alt="" decoding="async">
             </div>
-            <img loading="lazy" class="nature-showcase-icon" src="../assets/Nature%20Seeds/Icon-site.webp" width="640" height="640" alt="Nature Seed game icon with water and seed characters" decoding="async">
+            <span class="nature-showcase-icon nature-icon-pair">
+              <img loading="lazy" src="../assets/Nature%20Seeds/Icon-site.webp" srcset="../assets/responsive/nature-seed-icon-192.webp 192w, ../assets/Nature%20Seeds/Icon-site.webp 512w" sizes="(max-width: 760px) 78px, 138px" width="512" height="512" alt="Nature Seed game icon with water and seed characters" decoding="async">
+              <img loading="lazy" src="../assets/Nature%20Seeds/Icon2-site.webp" srcset="../assets/responsive/nature-seed-icon-alt-192.webp 192w, ../assets/Nature%20Seeds/Icon2-site.webp 512w" sizes="(max-width: 760px) 78px, 138px" width="512" height="512" alt="" decoding="async">
+            </span>
             <span class="nature-preview-title">
               <small>Draw-to-Solve Physics Puzzle</small>
               <strong>Nature Seed</strong>
@@ -263,6 +246,230 @@
     </section>
 
     <div class="container game-page-grid nature-seed-content">
+      <details class="level-gallery" id="levels">
+        <summary>
+          <img src="../assets/responsive/nature-seed-icon-192.webp" width="56" height="56" alt="">
+          <span><strong>Nature Seed levels 1–100</strong>Screenshots of every starting layout.</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="level-browser">
+          <div class="level-viewer" hidden>
+            <a class="level-original" href="../assets/nature-seed-levels/level-001.jpg" target="_blank" rel="noopener">
+              <template>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-001.jpg" width="1600" height="900" alt="Level 1" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-002.jpg" width="1600" height="900" alt="Level 2" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-003.jpg" width="1600" height="900" alt="Level 3" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-004.jpg" width="1600" height="900" alt="Level 4" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-005.jpg" width="1600" height="900" alt="Level 5" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-006.jpg" width="1600" height="900" alt="Level 6" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-007.jpg" width="1600" height="900" alt="Level 7" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-008.jpg" width="1600" height="900" alt="Level 8" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-009.jpg" width="1600" height="900" alt="Level 9" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-010.jpg" width="1600" height="900" alt="Level 10" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-011.jpg" width="1600" height="900" alt="Level 11" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-012.jpg" width="1600" height="900" alt="Level 12" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-013.jpg" width="1600" height="900" alt="Level 13" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-014.jpg" width="1600" height="900" alt="Level 14" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-015.jpg" width="1600" height="900" alt="Level 15" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-016.jpg" width="1600" height="900" alt="Level 16" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-017.jpg" width="1600" height="900" alt="Level 17" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-018.jpg" width="1600" height="900" alt="Level 18" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-019.jpg" width="1600" height="900" alt="Level 19" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-020.jpg" width="1600" height="900" alt="Level 20" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-021.jpg" width="1600" height="900" alt="Level 21" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-022.jpg" width="1600" height="900" alt="Level 22" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-023.jpg" width="1600" height="900" alt="Level 23" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-024.jpg" width="1600" height="900" alt="Level 24" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-025.jpg" width="1600" height="900" alt="Level 25" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-026.jpg" width="1600" height="900" alt="Level 26" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-027.jpg" width="1600" height="900" alt="Level 27" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-028.jpg" width="1600" height="900" alt="Level 28" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-029.jpg" width="1600" height="900" alt="Level 29" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-030.jpg" width="1600" height="900" alt="Level 30" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-031.jpg" width="1600" height="900" alt="Level 31" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-032.jpg" width="1600" height="900" alt="Level 32" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-033.jpg" width="1600" height="900" alt="Level 33" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-034.jpg" width="1600" height="900" alt="Level 34" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-035.jpg" width="1600" height="900" alt="Level 35" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-036.jpg" width="1600" height="900" alt="Level 36" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-037.jpg" width="1600" height="900" alt="Level 37" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-038.jpg" width="1600" height="900" alt="Level 38" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-039.jpg" width="1600" height="900" alt="Level 39" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-040.jpg" width="1600" height="900" alt="Level 40" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-041.jpg" width="1600" height="900" alt="Level 41" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-042.jpg" width="1600" height="900" alt="Level 42" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-043.jpg" width="1600" height="900" alt="Level 43" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-044.jpg" width="1600" height="900" alt="Level 44" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-045.jpg" width="1600" height="900" alt="Level 45" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-046.jpg" width="1600" height="900" alt="Level 46" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-047.jpg" width="1600" height="900" alt="Level 47" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-048.jpg" width="1600" height="900" alt="Level 48" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-049.jpg" width="1600" height="900" alt="Level 49" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-050.jpg" width="1600" height="900" alt="Level 50" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-051.jpg" width="1600" height="900" alt="Level 51" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-052.jpg" width="1600" height="900" alt="Level 52" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-053.jpg" width="1600" height="900" alt="Level 53" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-054.jpg" width="1600" height="900" alt="Level 54" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-055.jpg" width="1600" height="900" alt="Level 55" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-056.jpg" width="1600" height="900" alt="Level 56" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-057.jpg" width="1600" height="900" alt="Level 57" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-058.jpg" width="1600" height="900" alt="Level 58" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-059.jpg" width="1600" height="900" alt="Level 59" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-060.jpg" width="1600" height="900" alt="Level 60" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-061.jpg" width="1600" height="900" alt="Level 61" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-062.jpg" width="1600" height="900" alt="Level 62" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-063.jpg" width="1600" height="900" alt="Level 63" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-064.jpg" width="1600" height="900" alt="Level 64" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-065.jpg" width="1600" height="900" alt="Level 65" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-066.jpg" width="1600" height="900" alt="Level 66" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-067.jpg" width="1600" height="900" alt="Level 67" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-068.jpg" width="1600" height="900" alt="Level 68" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-069.jpg" width="1600" height="900" alt="Level 69" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-070.jpg" width="1600" height="900" alt="Level 70" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-071.jpg" width="1600" height="900" alt="Level 71" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-072.jpg" width="1600" height="900" alt="Level 72" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-073.jpg" width="1600" height="900" alt="Level 73" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-074.jpg" width="1600" height="900" alt="Level 74" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-075.jpg" width="1600" height="900" alt="Level 75" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-076.jpg" width="1600" height="900" alt="Level 76" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-077.jpg" width="1600" height="900" alt="Level 77" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-078.jpg" width="1600" height="900" alt="Level 78" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-079.jpg" width="1600" height="900" alt="Level 79" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-080.jpg" width="1600" height="900" alt="Level 80" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-081.jpg" width="1600" height="900" alt="Level 81" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-082.jpg" width="1600" height="900" alt="Level 82" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-083.jpg" width="1600" height="900" alt="Level 83" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-084.jpg" width="1600" height="900" alt="Level 84" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-085.jpg" width="1600" height="900" alt="Level 85" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-086.jpg" width="1600" height="900" alt="Level 86" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-087.jpg" width="1600" height="900" alt="Level 87" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-088.jpg" width="1600" height="900" alt="Level 88" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-089.jpg" width="1600" height="900" alt="Level 89" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-090.jpg" width="1600" height="900" alt="Level 90" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-091.jpg" width="1600" height="900" alt="Level 91" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-092.jpg" width="1600" height="900" alt="Level 92" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-093.jpg" width="1600" height="900" alt="Level 93" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-094.jpg" width="1600" height="900" alt="Level 94" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-095.jpg" width="1600" height="900" alt="Level 95" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-096.jpg" width="1600" height="900" alt="Level 96" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-097.jpg" width="1600" height="900" alt="Level 97" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-098.jpg" width="1600" height="900" alt="Level 98" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-099.jpg" width="1600" height="900" alt="Level 99" hidden>
+                <img loading="lazy" src="../assets/nature-seed-levels/level-100.jpg" width="1600" height="900" alt="Level 100" hidden>
+              </template>
+            </a>
+            <button type="button" class="level-retry" hidden>Screenshot unavailable. Try again.</button>
+            <div class="level-controls">
+              <button type="button" data-previous aria-label="Previous level">←</button>
+              <strong aria-live="polite" aria-atomic="true"></strong>
+              <button type="button" data-next aria-label="Next level">→</button>
+              <a class="level-full" href="../assets/nature-seed-levels/level-001.jpg" target="_blank" rel="noopener">Full size ↗</a>
+            </div>
+          </div>
+          <nav class="level-picker" aria-label="Level screenshots">
+            <a href="../assets/nature-seed-levels/level-001.jpg" aria-label="Level 1">1</a>
+            <a href="../assets/nature-seed-levels/level-002.jpg" aria-label="Level 2">2</a>
+            <a href="../assets/nature-seed-levels/level-003.jpg" aria-label="Level 3">3</a>
+            <a href="../assets/nature-seed-levels/level-004.jpg" aria-label="Level 4">4</a>
+            <a href="../assets/nature-seed-levels/level-005.jpg" aria-label="Level 5">5</a>
+            <a href="../assets/nature-seed-levels/level-006.jpg" aria-label="Level 6">6</a>
+            <a href="../assets/nature-seed-levels/level-007.jpg" aria-label="Level 7">7</a>
+            <a href="../assets/nature-seed-levels/level-008.jpg" aria-label="Level 8">8</a>
+            <a href="../assets/nature-seed-levels/level-009.jpg" aria-label="Level 9">9</a>
+            <a href="../assets/nature-seed-levels/level-010.jpg" aria-label="Level 10">10</a>
+            <a href="../assets/nature-seed-levels/level-011.jpg" aria-label="Level 11">11</a>
+            <a href="../assets/nature-seed-levels/level-012.jpg" aria-label="Level 12">12</a>
+            <a href="../assets/nature-seed-levels/level-013.jpg" aria-label="Level 13">13</a>
+            <a href="../assets/nature-seed-levels/level-014.jpg" aria-label="Level 14">14</a>
+            <a href="../assets/nature-seed-levels/level-015.jpg" aria-label="Level 15">15</a>
+            <a href="../assets/nature-seed-levels/level-016.jpg" aria-label="Level 16">16</a>
+            <a href="../assets/nature-seed-levels/level-017.jpg" aria-label="Level 17">17</a>
+            <a href="../assets/nature-seed-levels/level-018.jpg" aria-label="Level 18">18</a>
+            <a href="../assets/nature-seed-levels/level-019.jpg" aria-label="Level 19">19</a>
+            <a href="../assets/nature-seed-levels/level-020.jpg" aria-label="Level 20">20</a>
+            <a href="../assets/nature-seed-levels/level-021.jpg" aria-label="Level 21">21</a>
+            <a href="../assets/nature-seed-levels/level-022.jpg" aria-label="Level 22">22</a>
+            <a href="../assets/nature-seed-levels/level-023.jpg" aria-label="Level 23">23</a>
+            <a href="../assets/nature-seed-levels/level-024.jpg" aria-label="Level 24">24</a>
+            <a href="../assets/nature-seed-levels/level-025.jpg" aria-label="Level 25">25</a>
+            <a href="../assets/nature-seed-levels/level-026.jpg" aria-label="Level 26">26</a>
+            <a href="../assets/nature-seed-levels/level-027.jpg" aria-label="Level 27">27</a>
+            <a href="../assets/nature-seed-levels/level-028.jpg" aria-label="Level 28">28</a>
+            <a href="../assets/nature-seed-levels/level-029.jpg" aria-label="Level 29">29</a>
+            <a href="../assets/nature-seed-levels/level-030.jpg" aria-label="Level 30">30</a>
+            <a href="../assets/nature-seed-levels/level-031.jpg" aria-label="Level 31">31</a>
+            <a href="../assets/nature-seed-levels/level-032.jpg" aria-label="Level 32">32</a>
+            <a href="../assets/nature-seed-levels/level-033.jpg" aria-label="Level 33">33</a>
+            <a href="../assets/nature-seed-levels/level-034.jpg" aria-label="Level 34">34</a>
+            <a href="../assets/nature-seed-levels/level-035.jpg" aria-label="Level 35">35</a>
+            <a href="../assets/nature-seed-levels/level-036.jpg" aria-label="Level 36">36</a>
+            <a href="../assets/nature-seed-levels/level-037.jpg" aria-label="Level 37">37</a>
+            <a href="../assets/nature-seed-levels/level-038.jpg" aria-label="Level 38">38</a>
+            <a href="../assets/nature-seed-levels/level-039.jpg" aria-label="Level 39">39</a>
+            <a href="../assets/nature-seed-levels/level-040.jpg" aria-label="Level 40">40</a>
+            <a href="../assets/nature-seed-levels/level-041.jpg" aria-label="Level 41">41</a>
+            <a href="../assets/nature-seed-levels/level-042.jpg" aria-label="Level 42">42</a>
+            <a href="../assets/nature-seed-levels/level-043.jpg" aria-label="Level 43">43</a>
+            <a href="../assets/nature-seed-levels/level-044.jpg" aria-label="Level 44">44</a>
+            <a href="../assets/nature-seed-levels/level-045.jpg" aria-label="Level 45">45</a>
+            <a href="../assets/nature-seed-levels/level-046.jpg" aria-label="Level 46">46</a>
+            <a href="../assets/nature-seed-levels/level-047.jpg" aria-label="Level 47">47</a>
+            <a href="../assets/nature-seed-levels/level-048.jpg" aria-label="Level 48">48</a>
+            <a href="../assets/nature-seed-levels/level-049.jpg" aria-label="Level 49">49</a>
+            <a href="../assets/nature-seed-levels/level-050.jpg" aria-label="Level 50">50</a>
+            <a href="../assets/nature-seed-levels/level-051.jpg" aria-label="Level 51">51</a>
+            <a href="../assets/nature-seed-levels/level-052.jpg" aria-label="Level 52">52</a>
+            <a href="../assets/nature-seed-levels/level-053.jpg" aria-label="Level 53">53</a>
+            <a href="../assets/nature-seed-levels/level-054.jpg" aria-label="Level 54">54</a>
+            <a href="../assets/nature-seed-levels/level-055.jpg" aria-label="Level 55">55</a>
+            <a href="../assets/nature-seed-levels/level-056.jpg" aria-label="Level 56">56</a>
+            <a href="../assets/nature-seed-levels/level-057.jpg" aria-label="Level 57">57</a>
+            <a href="../assets/nature-seed-levels/level-058.jpg" aria-label="Level 58">58</a>
+            <a href="../assets/nature-seed-levels/level-059.jpg" aria-label="Level 59">59</a>
+            <a href="../assets/nature-seed-levels/level-060.jpg" aria-label="Level 60">60</a>
+            <a href="../assets/nature-seed-levels/level-061.jpg" aria-label="Level 61">61</a>
+            <a href="../assets/nature-seed-levels/level-062.jpg" aria-label="Level 62">62</a>
+            <a href="../assets/nature-seed-levels/level-063.jpg" aria-label="Level 63">63</a>
+            <a href="../assets/nature-seed-levels/level-064.jpg" aria-label="Level 64">64</a>
+            <a href="../assets/nature-seed-levels/level-065.jpg" aria-label="Level 65">65</a>
+            <a href="../assets/nature-seed-levels/level-066.jpg" aria-label="Level 66">66</a>
+            <a href="../assets/nature-seed-levels/level-067.jpg" aria-label="Level 67">67</a>
+            <a href="../assets/nature-seed-levels/level-068.jpg" aria-label="Level 68">68</a>
+            <a href="../assets/nature-seed-levels/level-069.jpg" aria-label="Level 69">69</a>
+            <a href="../assets/nature-seed-levels/level-070.jpg" aria-label="Level 70">70</a>
+            <a href="../assets/nature-seed-levels/level-071.jpg" aria-label="Level 71">71</a>
+            <a href="../assets/nature-seed-levels/level-072.jpg" aria-label="Level 72">72</a>
+            <a href="../assets/nature-seed-levels/level-073.jpg" aria-label="Level 73">73</a>
+            <a href="../assets/nature-seed-levels/level-074.jpg" aria-label="Level 74">74</a>
+            <a href="../assets/nature-seed-levels/level-075.jpg" aria-label="Level 75">75</a>
+            <a href="../assets/nature-seed-levels/level-076.jpg" aria-label="Level 76">76</a>
+            <a href="../assets/nature-seed-levels/level-077.jpg" aria-label="Level 77">77</a>
+            <a href="../assets/nature-seed-levels/level-078.jpg" aria-label="Level 78">78</a>
+            <a href="../assets/nature-seed-levels/level-079.jpg" aria-label="Level 79">79</a>
+            <a href="../assets/nature-seed-levels/level-080.jpg" aria-label="Level 80">80</a>
+            <a href="../assets/nature-seed-levels/level-081.jpg" aria-label="Level 81">81</a>
+            <a href="../assets/nature-seed-levels/level-082.jpg" aria-label="Level 82">82</a>
+            <a href="../assets/nature-seed-levels/level-083.jpg" aria-label="Level 83">83</a>
+            <a href="../assets/nature-seed-levels/level-084.jpg" aria-label="Level 84">84</a>
+            <a href="../assets/nature-seed-levels/level-085.jpg" aria-label="Level 85">85</a>
+            <a href="../assets/nature-seed-levels/level-086.jpg" aria-label="Level 86">86</a>
+            <a href="../assets/nature-seed-levels/level-087.jpg" aria-label="Level 87">87</a>
+            <a href="../assets/nature-seed-levels/level-088.jpg" aria-label="Level 88">88</a>
+            <a href="../assets/nature-seed-levels/level-089.jpg" aria-label="Level 89">89</a>
+            <a href="../assets/nature-seed-levels/level-090.jpg" aria-label="Level 90">90</a>
+            <a href="../assets/nature-seed-levels/level-091.jpg" aria-label="Level 91">91</a>
+            <a href="../assets/nature-seed-levels/level-092.jpg" aria-label="Level 92">92</a>
+            <a href="../assets/nature-seed-levels/level-093.jpg" aria-label="Level 93">93</a>
+            <a href="../assets/nature-seed-levels/level-094.jpg" aria-label="Level 94">94</a>
+            <a href="../assets/nature-seed-levels/level-095.jpg" aria-label="Level 95">95</a>
+            <a href="../assets/nature-seed-levels/level-096.jpg" aria-label="Level 96">96</a>
+            <a href="../assets/nature-seed-levels/level-097.jpg" aria-label="Level 97">97</a>
+            <a href="../assets/nature-seed-levels/level-098.jpg" aria-label="Level 98">98</a>
+            <a href="../assets/nature-seed-levels/level-099.jpg" aria-label="Level 99">99</a>
+            <a href="../assets/nature-seed-levels/level-100.jpg" aria-label="Level 100">100</a>
+          </nav>
+        </div>
+      </details>
       <section class="game-proof-section" aria-labelledby="natureProofTitle">
         <div class="game-proof-layout">
           <div class="proof-copy">
@@ -272,16 +479,10 @@
             <span class="proof-status"><b>Release status</b> Released 18 September 2026</span>
           </div>
           <div class="proof-visual">
-            <div class="nature-proof-frames" aria-label="Nature Seed sketch and restored level comparison">
-              <figure class="nature-proof-frame">
-                <img src="../assets/previews/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-01.webp" srcset="../assets/previews/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-01.webp 360w, ../assets/downloads/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-01.webp 1600w" sizes="(max-width: 560px) 44vw, 28vw" width="1600" height="900" alt="Nature Seed level shown as a quiet pencil sketch before the puzzle is solved" loading="lazy" decoding="async">
-                <figcaption><strong>Read the sketch</strong><span>Before the solve</span></figcaption>
-              </figure>
-              <figure class="nature-proof-frame">
-                <img src="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-01.webp" srcset="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-01.webp 360w, ../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-01.webp 1280w" sizes="(max-width: 560px) 44vw, 28vw" width="1280" height="714" alt="The same Nature Seed scene restored with watercolor trees and characters after the solve" loading="lazy" decoding="async">
-                <figcaption><strong>Earn the bloom</strong><span>After the solve</span></figcaption>
-              </figure>
-            </div>
+            <figure class="nature-proof-frame">
+              <img src="../assets/previews/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-01.webp" srcset="../assets/previews/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-01.webp 360w, ../assets/downloads/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-01.webp 1600w" sizes="(max-width: 760px) 90vw, 50vw" width="1600" height="900" alt="A pencil sketch of the forest before the first stroke" loading="lazy" decoding="async">
+              <figcaption><strong>Forest sketch</strong><a href="#levels">See levels 1–100 ↑</a></figcaption>
+            </figure>
           </div>
         </div>
         <div class="proof-facts" aria-label="Verified Nature Seed build facts">
@@ -358,7 +559,7 @@
         <p class="asset-kit-copy">WebP previews for press coverage, publisher review and store page references. Full-resolution source files are available on request.</p>
         <h3 class="asset-group-title">Brand and characters</h3>
         <div class="asset-list">
-          <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-draw-to-solve-water-physics-puzzle-game-icon.webp" download><img src="../assets/previews/nature-seed/nature-seed-draw-to-solve-water-physics-puzzle-game-icon.webp" srcset="../assets/previews/nature-seed/nature-seed-draw-to-solve-water-physics-puzzle-game-icon.webp 360w, ../assets/downloads/nature-seed/nature-seed-draw-to-solve-water-physics-puzzle-game-icon.webp 1024w" sizes="(max-width: 760px) 34vw, 76px" width="1024" height="1024" alt="Nature Seed draw-to-solve line physics puzzle game icon" loading="lazy" decoding="async"><strong>Game icon</strong><span>Square game icon.</span></a>
+          <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-draw-to-solve-water-physics-puzzle-game-icon.webp" download><img src="../assets/previews/nature-seed/nature-seed-draw-to-solve-water-physics-puzzle-game-icon.webp" srcset="../assets/previews/nature-seed/nature-seed-draw-to-solve-water-physics-puzzle-game-icon.webp 360w, ../assets/downloads/nature-seed/nature-seed-draw-to-solve-water-physics-puzzle-game-icon.webp 512w" sizes="(max-width: 760px) 34vw, 76px" width="512" height="512" alt="Nature Seed draw-to-solve line physics puzzle game icon" loading="lazy" decoding="async"><strong>Game icon</strong><span>Square game icon.</span></a>
           <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-water-drop-character.webp" download><img src="../assets/previews/nature-seed/nature-seed-water-drop-character.webp" srcset="../assets/previews/nature-seed/nature-seed-water-drop-character.webp 360w, ../assets/downloads/nature-seed/nature-seed-water-drop-character.webp 500w" sizes="(max-width: 760px) 34vw, 76px" width="500" height="500" alt="Nature Seed water drop character for a mobile physics puzzle game" loading="lazy" decoding="async"><strong>Water Drop</strong><span>The blue character who has to reach Seed.</span></a>
           <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-seed-character.webp" download><img src="../assets/previews/nature-seed/nature-seed-seed-character.webp" srcset="../assets/previews/nature-seed/nature-seed-seed-character.webp 360w, ../assets/downloads/nature-seed/nature-seed-seed-character.webp 500w" sizes="(max-width: 760px) 34vw, 76px" width="500" height="500" alt="Nature Seed seed character for a cozy puzzle game" loading="lazy" decoding="async"><strong>Seed character</strong><span>The green character Water Drop is trying to reach.</span></a>
           <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-nature-restoration-tree-growth.webp" download><img src="../assets/previews/nature-seed/nature-seed-nature-restoration-tree-growth.webp" srcset="../assets/previews/nature-seed/nature-seed-nature-restoration-tree-growth.webp 360w, ../assets/downloads/nature-seed/nature-seed-nature-restoration-tree-growth.webp 669w" sizes="(max-width: 760px) 34vw, 76px" width="669" height="373" alt="Nature Seed tree growth restoration asset" loading="lazy" decoding="async"><strong>Tree growth</strong><span>The tree that grows after a solve.</span></a>
@@ -377,19 +578,6 @@
           <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-08.webp" download><img src="../assets/previews/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-08.webp" srcset="../assets/previews/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-08.webp 360w, ../assets/downloads/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-08.webp 1600w" sizes="(max-width: 760px) 34vw, 76px" width="1600" height="900" alt="Nature Seed draw-to-solve water physics sketch level 08" loading="lazy" decoding="async"><strong>Sketch level 08</strong><span>Sketch before the solve.</span></a>
           <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-09.webp" download><img src="../assets/previews/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-09.webp" srcset="../assets/previews/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-09.webp 360w, ../assets/downloads/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-09.webp 1600w" sizes="(max-width: 760px) 34vw, 76px" width="1600" height="900" alt="Nature Seed draw-to-solve water physics sketch level 09" loading="lazy" decoding="async"><strong>Sketch level 09</strong><span>Sketch before the solve.</span></a>
           <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-10.webp" download><img src="../assets/previews/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-10.webp" srcset="../assets/previews/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-10.webp 360w, ../assets/downloads/nature-seed/nature-seed-draw-to-solve-water-physics-sketch-level-10.webp 1600w" sizes="(max-width: 760px) 34vw, 76px" width="1600" height="900" alt="Nature Seed draw-to-solve water physics sketch level 10" loading="lazy" decoding="async"><strong>Sketch level 10</strong><span>Sketch before the solve.</span></a>
-        </div>
-        <h3 class="asset-group-title">Restored puzzle scenes</h3>
-        <div class="asset-list">
-          <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-01.webp" download><img src="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-01.webp" srcset="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-01.webp 360w, ../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-01.webp 1280w" sizes="(max-width: 760px) 34vw, 76px" width="1280" height="714" alt="Nature Seed nature restoration puzzle restored level 01" loading="lazy" decoding="async"><strong>Restored level 01</strong><span>Restored after the solve.</span></a>
-          <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-02.webp" download><img src="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-02.webp" srcset="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-02.webp 360w, ../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-02.webp 1600w" sizes="(max-width: 760px) 34vw, 76px" width="1600" height="900" alt="Nature Seed nature restoration puzzle restored level 02" loading="lazy" decoding="async"><strong>Restored level 02</strong><span>Restored after the solve.</span></a>
-          <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-03.webp" download><img src="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-03.webp" srcset="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-03.webp 360w, ../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-03.webp 1376w" sizes="(max-width: 760px) 34vw, 76px" width="1376" height="768" alt="Nature Seed nature restoration puzzle restored level 03" loading="lazy" decoding="async"><strong>Restored level 03</strong><span>Restored after the solve.</span></a>
-          <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-04.webp" download><img src="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-04.webp" srcset="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-04.webp 360w, ../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-04.webp 1600w" sizes="(max-width: 760px) 34vw, 76px" width="1600" height="900" alt="Nature Seed nature restoration puzzle restored level 04" loading="lazy" decoding="async"><strong>Restored level 04</strong><span>Restored after the solve.</span></a>
-          <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-05.webp" download><img src="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-05.webp" srcset="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-05.webp 360w, ../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-05.webp 1600w" sizes="(max-width: 760px) 34vw, 76px" width="1600" height="893" alt="Nature Seed nature restoration puzzle restored level 05" loading="lazy" decoding="async"><strong>Restored level 05</strong><span>Restored after the solve.</span></a>
-          <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-06.webp" download><img src="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-06.webp" srcset="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-06.webp 360w, ../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-06.webp 1600w" sizes="(max-width: 760px) 34vw, 76px" width="1600" height="893" alt="Nature Seed nature restoration puzzle restored level 06" loading="lazy" decoding="async"><strong>Restored level 06</strong><span>Restored after the solve.</span></a>
-          <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-07.webp" download><img src="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-07.webp" srcset="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-07.webp 360w, ../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-07.webp 1376w" sizes="(max-width: 760px) 34vw, 76px" width="1376" height="768" alt="Nature Seed nature restoration puzzle restored level 07" loading="lazy" decoding="async"><strong>Restored level 07</strong><span>Restored after the solve.</span></a>
-          <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-08.webp" download><img src="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-08.webp" srcset="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-08.webp 360w, ../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-08.webp 1376w" sizes="(max-width: 760px) 34vw, 76px" width="1376" height="768" alt="Nature Seed nature restoration puzzle restored level 08" loading="lazy" decoding="async"><strong>Restored level 08</strong><span>Restored after the solve.</span></a>
-          <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-09.webp" download><img src="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-09.webp" srcset="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-09.webp 360w, ../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-09.webp 1600w" sizes="(max-width: 760px) 34vw, 76px" width="1600" height="893" alt="Nature Seed nature restoration puzzle restored level 09" loading="lazy" decoding="async"><strong>Restored level 09</strong><span>Restored after the solve.</span></a>
-          <a class="asset-link" href="../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-10.webp" download><img src="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-10.webp" srcset="../assets/previews/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-10.webp 360w, ../assets/downloads/nature-seed/nature-seed-nature-restoration-puzzle-restored-level-10.webp 1376w" sizes="(max-width: 760px) 34vw, 76px" width="1376" height="768" alt="Nature Seed nature restoration puzzle restored level 10" loading="lazy" decoding="async"><strong>Restored level 10</strong><span>Restored after the solve.</span></a>
         </div>
       </section>
       <section class="soft-card game-page-section nature-root-section">
@@ -474,6 +662,7 @@
         <a href="../#games">All games</a>
         <a href="../#in-development">In development</a>
         <a href="../press-kit.html">Press kit</a>
+        <a href="../support.html">Player support</a>
         <a href="../privacy.html">Privacy</a>
         <a href="../legal.html">Legal</a>
         <a href="mailto:willowinworlds@gmail.com?subject=Nature%20Seed">Contact</a>
@@ -484,10 +673,11 @@
       </div>
       <div class="share-block">
         <p class="social-title">Share</p>
-        <nav class="share-links" aria-label="Share" data-share-links><!-- share-links:start --><ul class="social-list share-list" role="list"><li><a class="social-link share-link" href="https://x.com/intent/post?url=https%3A%2F%2Fwillowinworlds.com%2Fgames%2Fnature-seed.html&amp;text=Nature%20Seed%20%7C%20Free%20Draw-to-Solve%20Puzzle%20Game%20in%20Your%20Browser" rel="nofollow">X</a></li><li><a class="social-link share-link" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwillowinworlds.com%2Fgames%2Fnature-seed.html&amp;title=Nature%20Seed%20%7C%20Free%20Draw-to-Solve%20Puzzle%20Game%20in%20Your%20Browser" rel="nofollow">Reddit</a></li><li><a class="social-link share-link" href="https://t.me/share/url?url=https%3A%2F%2Fwillowinworlds.com%2Fgames%2Fnature-seed.html&amp;text=Nature%20Seed%20%7C%20Free%20Draw-to-Solve%20Puzzle%20Game%20in%20Your%20Browser" rel="nofollow">Telegram</a></li><li><a class="social-link share-link" href="https://vk.com/share.php?url=https%3A%2F%2Fwillowinworlds.com%2Fgames%2Fnature-seed.html" rel="nofollow">VK</a></li><li><a class="social-link share-link" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwillowinworlds.com%2Fgames%2Fnature-seed.html" rel="nofollow">Facebook</a></li><li><button class="social-link share-link share-copy" type="button" data-share-copy>Copy link</button></li></ul><span class="visually-hidden" role="status" data-share-status></span><!-- share-links:end --></nav>
+        <nav class="share-links" aria-label="Share" data-share-links><!-- share-links:start --><ul class="social-list share-list" role="list"><li><a class="social-link share-link" href="https://x.com/intent/post?url=https%3A%2F%2Fwillowinworlds.com%2Fgames%2Fnature-seed.html&amp;text=Nature%20Seed%20%7C%20Play%20100%20Free%20Physics%20Puzzles%20Online" rel="nofollow">X</a></li><li><a class="social-link share-link" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwillowinworlds.com%2Fgames%2Fnature-seed.html&amp;title=Nature%20Seed%20%7C%20Play%20100%20Free%20Physics%20Puzzles%20Online" rel="nofollow">Reddit</a></li><li><a class="social-link share-link" href="https://t.me/share/url?url=https%3A%2F%2Fwillowinworlds.com%2Fgames%2Fnature-seed.html&amp;text=Nature%20Seed%20%7C%20Play%20100%20Free%20Physics%20Puzzles%20Online" rel="nofollow">Telegram</a></li><li><a class="social-link share-link" href="https://vk.com/share.php?url=https%3A%2F%2Fwillowinworlds.com%2Fgames%2Fnature-seed.html" rel="nofollow">VK</a></li><li><a class="social-link share-link" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwillowinworlds.com%2Fgames%2Fnature-seed.html" rel="nofollow">Facebook</a></li><li><button class="social-link share-link share-copy" type="button" data-share-copy>Copy link</button></li></ul><span class="visually-hidden" role="status" data-share-status></span><!-- share-links:end --></nav>
       </div>
     </div>
   </footer>
-  <script src="../game-theme.js?v=20261204-1"></script>
+  <script src="../game-theme.js?v=20261217-3"></script>
+  <script src="../nature-levels.js?v=20261217-2"></script>
 </body>
 </html>

@@ -93,7 +93,6 @@ body.upcoming-game-page .game-detail-brand small {
 
 body.upcoming-game-page .game-detail-nav {
   flex: 0 1 auto;
-  flex-wrap: nowrap;
   order: 2;
   padding-bottom: 0;
 }
@@ -141,7 +140,7 @@ body.upcoming-game-page .game-theme-toggle:hover {
   }
 }
 
-/* Phones: keep the brand and controls compact above the scrollable navigation. */
+/* Phones: keep the brand and controls compact above the wrapping navigation. */
 @media (max-width: 480px) {
   body.upcoming-game-page .game-detail-topbar {
     flex-wrap: nowrap;

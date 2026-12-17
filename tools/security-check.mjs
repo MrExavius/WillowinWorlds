@@ -20,6 +20,7 @@ const cssFileNames = [
   "css/game-shell.css",
   "css/game-content.css",
   "css/nature-page.css",
+  "css/nature-levels.css",
   "css/candy-page.css",
   "css/paint-page.css",
   "css/ball-page.css",
@@ -32,6 +33,7 @@ const cssFileNames = [
   "css/responsive-mobile.css",
   "css/responsive-preferences.css",
   "css/home-polish-2026.css",
+  "css/play-now.css",
   "css/home-lab.css",
   "css/upcoming-game.css",
   "css/upcoming-alien-flying.css",
@@ -85,6 +87,7 @@ const files = {
   motionCss: await readFile(new URL("../site/motion.css", import.meta.url), "utf8"),
   lostStarsCss: await readFile(new URL("../site/404.css", import.meta.url), "utf8"),
   js: await readFile(new URL("../site/scripts.js", import.meta.url), "utf8"),
+  natureLevelsJs: await readFile(new URL("../site/nature-levels.js", import.meta.url), "utf8"),
   gameThemeJs: await readFile(new URL("../site/game-theme.js", import.meta.url), "utf8"),
   appRegistryJs: await readFile(new URL("../site/app-registry.js", import.meta.url), "utf8"),
   trustCenterJs: await readFile(new URL("../site/trust-center.js", import.meta.url), "utf8"),
@@ -220,7 +223,7 @@ for (const [name, html] of Object.entries(htmlPages)) {
     }
   }
 }
-for (const [name, js] of Object.entries({ "scripts.js": files.js, "game-theme.js": files.gameThemeJs, "app-registry.js": files.appRegistryJs, "trust-center.js": files.trustCenterJs, "theme-init.js": files.themeInitJs, "404.js": files.lostStarsJs })) {
+for (const [name, js] of Object.entries({ "scripts.js": files.js, "game-theme.js": files.gameThemeJs, "nature-levels.js": files.natureLevelsJs, "app-registry.js": files.appRegistryJs, "trust-center.js": files.trustCenterJs, "theme-init.js": files.themeInitJs, "404.js": files.lostStarsJs })) {
   forbidMatch(name, js, /\b(?:innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval|Function)\b/);
   forbidMatch(name, js, /\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\b/);
   forbidMatch(name, js, /\b(?:api[_-]?key|private[_-]?key|secret[_-]?key|bearer\s+[a-z0-9._-]+)\b/i);

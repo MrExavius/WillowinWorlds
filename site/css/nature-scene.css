@@ -245,6 +245,27 @@
   animation: natureIconFloat 7s ease-in-out infinite;
 }
 
+.nature-icon-pair {
+  overflow: hidden;
+}
+
+.nature-icon-pair img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.nature-icon-pair img + img {
+  opacity: 0;
+  transition: opacity .24s var(--ease);
+}
+
+.hero-panel:is(:hover, :focus-visible) .nature-icon-pair img + img,
+.nature-device-frame:hover .nature-icon-pair img + img {
+  opacity: 1;
+}
+
 .nature-preview-title {
   position: absolute;
   top: 24px;

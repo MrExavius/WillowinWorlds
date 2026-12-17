@@ -763,16 +763,6 @@
     sectionMap.forEach((_, section) => observer.observe(section));
   }
 
-  function initActiveHubNavScroll() {
-    const nav = document.querySelector(".trust-hub-nav");
-    const active = nav?.querySelector('a[aria-current="page"]');
-    if (!nav || !active) return;
-    if (nav.scrollWidth > nav.clientWidth) {
-      const offset = active.getBoundingClientRect().left - nav.getBoundingClientRect().left;
-      nav.scrollBy({ left: offset - (nav.clientWidth - active.offsetWidth) / 2, behavior: "instant" });
-    }
-  }
-
   initDates();
   initAppBar();
   initTabs();
@@ -780,5 +770,4 @@
   initFilterControls();
   initLocalStorageControls();
   initTocHighlight();
-  initActiveHubNavScroll();
 })();

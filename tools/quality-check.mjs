@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 const commands = [
   ["node", ["--check", "site/scripts.js"]],
   ["node", ["--check", "site/game-theme.js"]],
+  ["node", ["--check", "site/nature-levels.js"]],
   ["node", ["--check", "site/app-registry.js"]],
   ["node", ["--check", "site/trust-center.js"]],
   ["node", ["--check", "site/404.js"]],

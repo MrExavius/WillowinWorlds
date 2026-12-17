@@ -1,0 +1,186 @@
+/* Keep the game page on the starting sketch, including ambient layers. */
+.nature-hero-bg::before, .nature-bg-wash { display: none; }
+.nature-stage-showcase .nature-level-sketch { opacity: 0.94; }
+.nature-device-frame {
+  --nature-ink: #14382e;
+  --nature-paper: rgba(252, 246, 229, 0.92);
+}
+.nature-stage-showcase .nature-companion { animation: none; left: 8%; }
+.nature-stage-showcase .nature-companion-seed { left: auto; right: 8%; }
+.proof-visual > .nature-proof-frame:last-child { transform: none; }
+
+/* Nature Seed gallery. The closed disclosure has no screenshot request. */
+.level-gallery {
+  grid-column: 1 / -1;
+  --gutter: clamp(12px, 2vw, 24px);
+  border: 1px solid var(--ns-ink-1);
+  border-radius: 32px 10px;
+  box-shadow: var(--ns-card-shadow);
+  background:
+    radial-gradient(ellipse 50% 160px at 0 0, color-mix(in srgb, var(--ns-leaf-glow) 18%, transparent), transparent),
+    var(--ns-paper-2);
+}
+
+.level-gallery summary {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.5vw, 18px);
+  padding: var(--gutter);
+  list-style: none;
+  border-radius: inherit;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: var(--type-sm);
+  line-height: 1.45;
+}
+
+.level-gallery summary::-webkit-details-marker { display: none; }
+.level-gallery summary img { border-radius: 30%; }
+.level-gallery summary strong {
+  display: block;
+  color: var(--text);
+  font-size: var(--type-xl);
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.level-gallery summary svg {
+  margin-inline-start: auto;
+  flex: none;
+  color: var(--ns-leaf);
+}
+
+.level-gallery[open] summary svg { transform: rotate(180deg); }
+.level-gallery summary:hover strong, .proof-visual a { color: var(--ns-leaf); }
+
+.level-browser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 35%;
+  align-items: center;
+  gap: var(--gutter);
+  padding: 0 var(--gutter) var(--gutter);
+}
+
+.level-viewer { position: relative; }
+.level-original {
+  display: block;
+  color: var(--ns-water);
+  cursor: zoom-in;
+}
+
+.level-original img[hidden] { display: none; }
+
+.level-original img:not([hidden]) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.level-full {
+  margin-inline-start: auto;
+  color: var(--ns-water);
+  font-size: var(--type-sm);
+  font-weight: 700;
+  padding-block: 10px;
+}
+
+.level-retry {
+  color: var(--text);
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.level-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.level-controls strong { min-width: 8em; text-align: center; }
+[dir="rtl"] .level-controls button { transform: scaleX(-1); }
+.level-picker {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: 480px;
+  justify-self: center;
+}
+
+.level-viewer[hidden] + .level-picker { grid-column: 1 / -1; }
+.level-controls button,
+.level-picker a {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-strong);
+  color: var(--text);
+  font-size: var(--type-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-height: 34px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.level-controls button {
+  width: 48px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.35rem;
+}
+
+.level-controls button:disabled { opacity: 0.4; cursor: default; }
+.level-controls button:enabled:hover, .level-picker a:hover {
+  border-color: var(--ns-leaf);
+  background: var(--surface-soft);
+}
+
+.level-picker a[aria-current] {
+  color: var(--bg);
+  background: var(--ns-leaf);
+  border-color: var(--ns-leaf);
+  border-radius: 14px 4px;
+}
+
+.level-gallery :focus-visible { outline: 3px solid var(--ns-water); outline-offset: 2px; }
+
+/* The sticky game header wraps to a second row at this breakpoint. */
+@media (max-width: 1040px) {
+  .level-gallery { scroll-margin-top: 44px; }
+}
+
+@media (max-width: 980px) {
+  .level-browser { grid-template-columns: minmax(0, 1fr); }
+  .level-picker { max-width: 600px; }
+  .level-picker a { min-height: 38px; }
+}
+
+@media (max-width: 480px) {
+  .level-gallery summary img { width: 38px; height: 38px; }
+  .level-gallery summary strong { font-size: 1.1rem; }
+  .level-gallery summary { font-size: 0.8rem; }
+  .level-controls { font-size: 0.8rem; gap: 5px; }
+  .level-controls button { width: 40px; }
+  .level-controls strong { min-width: 7em; }
+  .level-full { font-size: 0.78rem; }
+  .level-picker { gap: 2px; }
+  .level-picker a { font-size: 0.78rem; min-height: 34px; border-radius: 6px; }
+}
+
+@media (max-width: 360px) {
+  .level-gallery summary img { display: none; }
+  .level-picker a:last-child { font-size: 0.7rem; }
+}

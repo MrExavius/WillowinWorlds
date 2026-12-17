@@ -1,0 +1,46 @@
+.hero .hero-copy,
+.hero .hero-worlds span {
+  color: color-mix(in srgb, var(--text) 70%, var(--muted));
+}
+
+.hero .hero-worlds a {
+  background-color: var(--surface);
+}
+
+.hero-actions .hero-play::before {
+  content: "";
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: center / contain no-repeat url("../assets/responsive/nature-seed-icon-192.webp");
+}
+
+.hero-actions .hero-play:is(:hover, :focus-visible)::before {
+  background-image: url("../assets/responsive/nature-seed-icon-alt-192.webp");
+}
+
+/* Keep the game name readable through both stages of the animation. */
+.hero-panel .nature-preview-title strong {
+  text-shadow: 0 0 14px #fff8df, 0 0 4px #fff8df;
+}
+
+/* Keep the animated route and growth, without blurring each moving layer. */
+.hero-panel :is(.nature-route, .nature-bloom, .nature-growth, .nature-companion) {
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-panel .nature-level-painted {
+    animation: none;
+    opacity: 1;
+  }
+
+  .hero-panel .nature-companion {
+    animation: none;
+    bottom: 23%;
+  }
+
+  .hero-panel .nature-companion-water { left: 16%; }
+  .hero-panel .nature-companion-seed { left: 60%; }
+}

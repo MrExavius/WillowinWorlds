@@ -47,6 +47,9 @@ const pages = Object.freeze([
 ]);
 
 const errors = [];
+const pageLinks = new Map(pages
+  .filter(page => page.indexable !== false)
+  .map(page => [page.canonical, new Set()]));
 const titles = new Map();
 const descriptions = new Map();
 const latestDevlogs = await loadLatestDevlogs();
@@ -145,13 +148,52 @@ for (const page of pages) {
   const canonicalTags = (html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi) || []);
   const h1Count = (html.match(/<h1\b/gi) || []).length;
 
+  if (isIndexable && !page.englishOnly) {
+    const summary = html.match(/<nav class="language-switcher[^"]*"[^>]*>\s*<details>\s*(<summary\b[^>]*>)/)?.[1] || "";
+    if (!attr(summary, "aria-label").startsWith(page.locale.shortLabel)) {
+      fail(page.file, "language control name must include the visible language code");
+    }
+  }
+
+  if (page.sourceFile === "games/nature-seed.html") {
+    const gallery = html.match(/<details\b([^>]*\bid="levels"[^>]*)>([\s\S]*?)<\/details>/);
+    const content = gallery?.[2] || "";
+    const links = [...content.matchAll(/<a\b[^>]*href="([^"]*nature-seed-levels\/[^"]+)"[^>]*>(\d+)<\/a>/g)];
+    const images = content.match(/<img\b[^>]*nature-seed-levels\/[^>]+>/g) || [];
+    if (!gallery || /\bopen\b/.test(gallery[1]) || images.length !== 100 || links.length !== 100) {
+      fail(page.file, "expected a collapsed gallery with 100 images and 100 links");
+    } else {
+      const viewerLinks = content.match(/<a\b[^>]*class="level-(?:original|full)"[^>]*>/g) || [];
+      if (viewerLinks.length !== 2 || viewerLinks.some(tag => attr(tag, "href") !== links[0][1])) {
+        fail(page.file, "both gallery viewer links must default to the first level");
+      }
+      images.forEach((tag, i) => {
+        const [anchor, href, number] = links[i];
+        const expected = `/assets/nature-seed-levels/level-${String(i + 1).padStart(3, "0")}.jpg`;
+        if (new URL(href, page.canonical).pathname !== expected || number !== String(i + 1)
+            || attr(tag, "src") !== href || attr(tag, "loading") !== "lazy"
+            || !attr(tag, "alt") || attr(tag, "alt") !== attr(anchor, "aria-label")) {
+          fail(page.file, `check level ${i + 1} image, label and link`);
+        }
+      });
+    }
+    if (/restored-level-|nature-level-painted/.test(html)) fail(page.file, "remove completed level artwork");
+  }
+  const links = pageLinks.get(page.canonical);
+  if (links && /lost[ -]?stars?\b/i.test(html)) fail(page.file, "keep the hidden 404 game off public pages");
   for (const anchor of html.match(/<a\b[^>]*>/gi) || []) {
     const href = attr(anchor, "href");
-    if (!/index\.html(?:[?#]|$)/i.test(href)) continue;
-    const target = new URL(href, `${siteOrigin}/${page.file}`);
-    if (target.origin === siteOrigin && target.pathname.endsWith("/index.html")) {
+    if (!href || !links) continue;
+    const target = new URL(href, page.canonical);
+    if (target.origin !== siteOrigin) continue;
+    if (target.pathname.endsWith("/index.html")) {
       fail(page.file, `home link must use its canonical directory URL: ${href}`);
     }
+    if (target.pathname === "/404.html") fail(page.file, "do not link players to the error page");
+    const destination = siteOrigin + target.pathname;
+    if (!pageLinks.has(destination) || attr(anchor, "hreflang")) continue;
+    if (target.search) fail(page.file, `use a canonical link before a player selects a filter: ${href}`);
+    links.add(destination);
   }
 
   if (attr(html.match(/<html\b[^>]*>/i)?.[0] || "", "lang") !== page.locale.htmlLang) {
@@ -256,15 +298,53 @@ for (const page of pages) {
   }
 }
 
+// A language switcher must not hide an orphan in the local navigation.
+for (const locale of locales) {
+  const home = pageUrl(locale, localizedPages[0]);
+  const localPages = pages.filter(page => page.locale === locale && page.indexable !== false);
+  const localUrls = new Set(localPages.map(page => page.canonical));
+  const reachable = new Set([home]);
+  for (const url of reachable) {
+    for (const link of pageLinks.get(url)) {
+      if (localUrls.has(link)) reachable.add(link);
+    }
+  }
+  for (const page of localPages) {
+    if (!reachable.has(page.canonical)) fail(page.file, `unreachable from ${home}`);
+  }
+}
+
 const sitemap = await readFile(join(siteRoot, "sitemap.xml"), "utf8");
+const blocks = new Map([...sitemap.matchAll(/<url>[\s\S]*?<\/url>/g)].map(([block]) => [
+  block.match(/<loc>([^<]+)<\/loc>/)?.[1], block
+]));
 const sitemapLocs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+const canonicals = new Set(pages.filter(page => page.indexable !== false).map(page => page.canonical));
+for (const loc of sitemapLocs) {
+  if (!canonicals.delete(loc)) fail("sitemap.xml", `duplicate or non-canonical URL: ${loc}`);
+}
+for (const missing of canonicals) fail("sitemap.xml", `missing ${missing}`);
 if (!/xmlns:xhtml=["']http:\/\/www\.w3\.org\/1999\/xhtml["']/.test(sitemap)) {
   fail("sitemap.xml", "missing XHTML namespace for multilingual alternates");
 }
 for (const page of pages.filter(page => page.indexable !== false)) {
-  if (!sitemapLocs.includes(page.canonical)) fail("sitemap.xml", `missing ${page.canonical}`);
-  const block = (sitemap.match(/<url>[\s\S]*?<\/url>/g) || [])
-    .find(candidate => candidate.includes(`<loc>${page.canonical}</loc>`));
+  const block = blocks.get(page.canonical) || "";
+  const images = [...block.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(match => match[1]);
+  if (images.length !== new Set(images).size || images.length > 1000) fail(page.file, "check sitemap image count and duplicates");
+  for (const url of images) {
+    if (!url.startsWith(`${siteOrigin}/assets/`) || !existsSync(join(siteRoot, decodeURIComponent(new URL(url).pathname)))) {
+      fail(page.file, `missing or external sitemap image ${url}`);
+    }
+  }
+  if (page.locale === sourceLocale && (page.game || page.file === "press-kit.html") && !images.length) {
+    fail(page.file, "missing sitemap images");
+  }
+  if (page.file === "games/nature-seed.html") {
+    for (let number = 1; number <= 100; number++) {
+      const file = `level-${String(number).padStart(3, "0")}.jpg`;
+      if (!images.includes(`${siteOrigin}/assets/nature-seed-levels/${file}`)) fail(page.file, `missing ${file} in sitemap`);
+    }
+  }
   const alternateTags = block?.match(/<xhtml:link\b[^>]*\/>/g) || [];
   if (page.englishOnly) {
     if (alternateTags.length) fail("sitemap.xml", `${page.canonical} is English-only and must not declare multilingual hreflang alternates`);
@@ -284,7 +364,7 @@ for (const page of pages.filter(page => page.indexable !== false)) {
 }
 if (sitemapLocs.some(loc => loc.endsWith("/404.html"))) fail("sitemap.xml", "must not include 404.html");
 for (const page of pages.filter(page => page.upcoming)) {
-  const block = (sitemap.match(/<url>[\s\S]*?<\/url>/g) || []).find(candidate => candidate.includes(`<loc>${page.canonical}</loc>`));
+  const block = blocks.get(page.canonical);
   if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(block || "")) fail("sitemap.xml", `${page.canonical} needs a YYYY-MM-DD lastmod`);
 }
 
@@ -320,9 +400,10 @@ for (const locale of locales) {
 
 for (const update of latestByFile.values()) {
   const loc = update.canonical.replace(/#devlog$/, "");
-  const block = (sitemap.match(/<url>[\s\S]*?<\/url>/g) || []).find(candidate => candidate.includes(`<loc>${loc}</loc>`));
+  const block = blocks.get(loc);
   const lastmod = block?.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
-  if (lastmod !== update.published) fail("sitemap.xml", `${loc} lastmod must match its newest devlog`);
+  const modified = update.pageUpdated > update.published ? update.pageUpdated : update.published;
+  if (lastmod !== modified) fail("sitemap.xml", `${loc} lastmod must match its latest page or devlog change`);
 }
 
 const llms = await readFile(join(siteRoot, "llms.txt"), "utf8");

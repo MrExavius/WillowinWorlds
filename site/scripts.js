@@ -1329,7 +1329,10 @@
       state.rafId = null;
       return;
     }
-    const frameInterval = targetFrameInterval();
+    // Slow only the idle backdrop. Pointer effects and play retain their normal cadence.
+    const idle = !state.playMode && !state.lowMotion
+      && (!state.pointer.active || now - state.pointer.lastMove > 1500);
+    const frameInterval = idle ? 1000 / 21 : targetFrameInterval();
     if (frameInterval && state.lastDraw && now - state.lastDraw < frameInterval) {
       state.rafId = requestAnimationFrame(render);
       return;
@@ -1338,8 +1341,9 @@
     const dt = Math.min(48, now - state.lastFrame);
     state.lastFrame = now;
     state.time = now;
-    state.fpsScore = state.fpsScore * 0.94 + (1000 / Math.max(16, dt)) * 0.06;
-    if (!state.lowMotion && state.fpsScore < 28 && now > 4500) {
+    // Intentionally skipped frames must not trigger the slow-device fallback.
+    if (!idle) state.fpsScore = state.fpsScore * 0.94 + (1000 / Math.max(16, dt)) * 0.06;
+    if (!idle && !state.lowMotion && state.fpsScore < 28 && now > 4500) {
       state.lowMotion = true;
       state.quality = "Low";
       body.classList.add("low-motion");
@@ -1947,18 +1951,20 @@
   }
 
   function initGameAnimationVisibility() {
-    const gameCards = document.querySelectorAll(".game-card, .lab-card, .hero-panel");
+    const gameCards = document.querySelectorAll(".game-card .game-cover, .lab-card, .hero-panel");
     if (!gameCards.length || !("IntersectionObserver" in window)) return;
 
     gameCards.forEach(card => {
       if (!card.classList.contains("hero-panel")) card.classList.add("is-animation-paused");
     });
 
+    const threshold = 0.25;
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        entry.target.classList.toggle("is-animation-paused", !entry.isIntersecting);
+        const paused = !entry.isIntersecting || entry.intersectionRatio < threshold;
+        entry.target.classList.toggle("is-animation-paused", paused);
       });
-    }, { rootMargin: "260px 0px", threshold: 0.01 });
+    }, { threshold });
 
     gameCards.forEach(card => observer.observe(card));
   }

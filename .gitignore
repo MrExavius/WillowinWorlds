@@ -26,6 +26,10 @@ __pycache__/
 # Generated local quality reports
 reports/
 
+# Private Search Console exports, sometimes saved in the project root.
+/willowinworlds.com-*.xlsx
+/willowinworlds.com-*.zip
+
 # Local test and browser-automation artifacts
 output/
 .playwright-cli/

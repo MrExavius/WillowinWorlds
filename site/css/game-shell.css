@@ -277,17 +277,21 @@
     grid-template-areas: "brand motion theme language" "nav nav nav nav";
   }
 
-  .game-detail-topbar .game-detail-nav {
+  header.game-detail-topbar .game-detail-nav {
     grid-column: 1 / -1;
     order: 3;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     min-width: 0;
-    overflow-x: auto;
+    gap: 6px;
     padding-bottom: 2px;
   }
 
   .game-detail-topbar .game-detail-nav a {
-    flex-shrink: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    justify-content: center;
+    text-align: center;
   }
 }
 

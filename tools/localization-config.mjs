@@ -1,6 +1,6 @@
 export const siteOrigin = "https://willowinworlds.com";
 export const contactEmail = "willowinworlds@gmail.com";
-export const localizationLastModified = "2026-12-04";
+export const localizationLastModified = "2026-12-17";
 
 export const locales = Object.freeze([
   Object.freeze({
@@ -510,6 +510,9 @@ export const trustPages = Object.freeze([
 ]);
 
 export const englishOnlyPages = Object.freeze([]);
+
+// English editorial updates can ship independently of a translated release or devlog.
+export const homeUpdated = "2026-12-17";
 
 export const localizedPages = Object.freeze([
   Object.freeze({ file: "index.html", path: "", kind: "home", priority: "1.0", changefreq: "weekly" }),

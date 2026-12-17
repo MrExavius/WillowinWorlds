@@ -220,6 +220,7 @@ body.nature-seed-page::after {
 }
 
 .nature-page-backdrop {
+  --nature-paper-art: url("../assets/Nature Seeds/Galvnie_3_0-site.webp");
   position: fixed;
   inset: 74px 0 0;
   z-index: 0;
@@ -243,7 +244,7 @@ body.nature-seed-page::after {
     radial-gradient(ellipse at 32% 48%, rgba(135, 211, 179, 0.38), transparent 33%),
     radial-gradient(ellipse at 72% 18%, rgba(246, 218, 126, 0.28), transparent 26%),
     linear-gradient(112deg, rgba(255, 251, 217, 0.78), transparent 30%),
-    url("../assets/Nature Seeds/Galvnie_3_0-site.webp") center 44% / cover no-repeat,
+    var(--nature-paper-art) center 44% / cover no-repeat,
     linear-gradient(180deg, rgba(255, 254, 242, 0.92) 0%, #d2f7ff 38%, #9be9f5 64%, #dff8cf 100%);
 }
 
@@ -268,7 +269,7 @@ body.nature-seed-page::after {
     radial-gradient(ellipse at 32% 48%, rgba(92, 207, 132, 0.15), transparent 33%),
     radial-gradient(ellipse at 72% 18%, rgba(246, 218, 126, 0.14), transparent 26%),
     linear-gradient(112deg, rgba(7, 22, 45, 0.82), transparent 40%),
-    url("../assets/Nature Seeds/Galvnie_3_0-site.webp") center 44% / cover no-repeat,
+    var(--nature-paper-art) center 44% / cover no-repeat,
     linear-gradient(180deg, #07162d 0%, #0a2744 54%, #061225 100%);
 }
 
@@ -1251,6 +1252,11 @@ body.nature-seed-page::after {
 }
 
 @media (max-width: 760px) {
+  /* Keep the paper grain, leaves and river without a second full-size sketch. */
+  .nature-page-backdrop {
+    --nature-paper-art: none;
+  }
+
   .nature-bg-rain,
   .nature-bg-ink {
     display: none;

@@ -1,12 +1,13 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { contactEmail, labIntro, labPages, pageUrl, siteOrigin, socialProfilesFor, sourceLocale } from "./localization-config.mjs";
+import { contactEmail, homeUpdated, labIntro, labPages, pageUrl, siteOrigin, socialProfilesFor, sourceLocale } from "./localization-config.mjs";
 
 const siteRoot = fileURLToPath(new URL("../site/", import.meta.url));
 
 export const gameDevlogSources = Object.freeze([
   Object.freeze({
     id: "nature-seed",
+    pageUpdated: "2026-12-17",
     name: "Nature Seed",
     file: "games/nature-seed.html",
     href: "games/nature-seed.html#devlog",
@@ -191,10 +192,10 @@ function replaceSitemapLastmod(xml, loc, date) {
 
 export function injectSitemapDevlogDates(xml, updates) {
   const newest = [...updates].sort((left, right) => right.timestamp - left.timestamp)[0];
-  let next = replaceSitemapLastmod(xml, `${siteOrigin}/`, newest.published);
+  let next = replaceSitemapLastmod(xml, `${siteOrigin}/`, newest.published > homeUpdated ? newest.published : homeUpdated);
   for (const update of updates) {
     const gameUrl = update.canonical.replace(/#devlog$/, "");
-    next = replaceSitemapLastmod(next, gameUrl, update.published);
+    next = replaceSitemapLastmod(next, gameUrl, update.pageUpdated > update.published ? update.pageUpdated : update.published);
   }
   return next;
 }

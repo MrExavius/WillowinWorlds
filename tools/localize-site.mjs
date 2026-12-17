@@ -623,6 +623,9 @@ function collectStructuredStrings(value, parentKey, result) {
   }
 }
 
+// The gallery uses the same numbered label for its picker and screenshot.
+const numberedLevel = /^Level ([0-9]+)$/;
+
 function collectStrings(html) {
   const result = new Set();
   let visible = html.replace(/<script\b[^>]*>([\s\S]*?)<\/script>/gi, (script, content) => {
@@ -660,7 +663,7 @@ function collectStrings(html) {
         });
       }
       if (translatableAttributes.has(name.toLowerCase()) && shouldTranslate(value)) {
-        result.add(normalizedText(value));
+        result.add(numberedLevel.test(value) ? "Level {n}" : normalizedText(value));
       }
     }
   }
@@ -1006,6 +1009,11 @@ function translateHtml(html, locale, translations) {
         return `${name}=${quote}${localizeMailto(value, translations)}${quote}`;
       }
       if (!translatableAttributes.has(name.toLowerCase())) return match;
+      const level = value.match(numberedLevel);
+      if (level) {
+        const label = translations["Level {n}"].replace("{n}", level[1]);
+        return `${name}=${quote}${encodeHtml(label, true)}${quote}`;
+      }
       return `${name}=${quote}${translateValue(value, translations, true)}${quote}`;
     });
   });
@@ -1028,7 +1036,7 @@ function renderLanguageSwitcher(locale, page, translations = {}, standalone = fa
   const navigationLabel = translations.Language || "Language";
   const chooseLabel = translations["Choose language"] || "Choose language";
   const className = standalone ? "language-switcher language-switcher--standalone" : "language-switcher";
-  return `${switcherStart}\n  <nav class="${className}" aria-label="${encodeHtml(navigationLabel, true)}"><details><summary aria-label="${encodeHtml(chooseLabel, true)}"><span aria-hidden="true">${locale.shortLabel}</span></summary><div class="language-options">${links}</div></details></nav>\n  ${switcherEnd}`;
+  return `${switcherStart}\n  <nav class="${className}" aria-label="${encodeHtml(navigationLabel, true)}"><details><summary aria-label="${locale.shortLabel} — ${encodeHtml(chooseLabel, true)}"><span aria-hidden="true">${locale.shortLabel}</span></summary><div class="language-options">${links}</div></details></nav>\n  ${switcherEnd}`;
 }
 
 function renderSocialLinks(html, locale) {
@@ -1113,6 +1121,7 @@ function rewriteSharedResourceUrls(html, page) {
     "motion.css",
     "scripts.js",
     "game-theme.js",
+    "nature-levels.js",
     "app-registry.js",
     "trust-center.js",
     "favicon.ico",
@@ -1181,10 +1190,28 @@ function renderSitemapAlternates(page) {
     .join("\n");
 }
 
-function renderLocalizedSitemap(existing) {
+// The same media files serve every language. List them once on the source URL
+// alongside the links to every localized version of the page.
+function renderSitemapImages(html, canonical) {
+  const urls = new Set();
+  for (const [, path] of html.matchAll(/\bhref="([^"]*assets\/(?:downloads|nature-seed-levels)\/[^"]+\.(?:webp|jpg|png))"/g)) {
+    urls.add(new URL(path, canonical).href);
+  }
+  for (const [tag, path] of html.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"[^>]*>/g)) {
+    if (!/\balt="[^"]+"/.test(tag) || path.includes("/previews/")) continue;
+    urls.add(new URL(path, canonical).href);
+  }
+  for (const [, url] of html.matchAll(/"image":\s*"(https:\/\/[^"]+\/assets\/upcoming\/[^"]+\/hero-1280\.webp)"/g)) {
+    urls.add(url);
+  }
+  return [...urls].map(url => `    <image:image><image:loc>${encodeHtml(url, true)}</image:loc></image:image>\n`).join("");
+}
+
+function renderLocalizedSitemap(existing, pageSources) {
   let clean = existing
     .replace(new RegExp(`\\s*${sitemapStart}[\\s\\S]*?${sitemapEnd}`, "g"), "")
-    .replace(/\s*<xhtml:link\b[^>]*\/>/g, "");
+    .replace(/\s*<xhtml:link\b[^>]*\/>/g, "")
+    .replace(/\s*<image:image>[\s\S]*?<\/image:image>/g, "");
 
   if (!/xmlns:xhtml=/.test(clean)) {
     clean = clean.replace(/(<urlset\b[^>]*)(>)/, `$1\n        xmlns:xhtml="http://www.w3.org/1999/xhtml"$2`);
@@ -1198,7 +1225,12 @@ function renderLocalizedSitemap(existing) {
     if (!block) throw new Error(`sitemap.xml: missing English canonical block for ${canonical}`);
     const lastmodMatch = block.match(/<lastmod>([^<]+)<\/lastmod>/);
     if (lastmodMatch) pageLastmods.set(page.file, lastmodMatch[1].trim());
-    const enriched = block.replace(/(<loc>[^<]+<\/loc>)/, `$1\n${renderSitemapAlternates(page)}`);
+    const images = isGamePage(page) || page.kind === "home" || page.file === "press-kit.html"
+      ? renderSitemapImages(pageSources.get(page.file), canonical)
+      : "";
+    const enriched = block
+      .replace(/(<loc>[^<]+<\/loc>)/, `$1\n${renderSitemapAlternates(page)}`)
+      .replace("  </url>", `${images}  </url>`);
     clean = clean.replace(block, enriched);
   }
 
@@ -1516,7 +1548,7 @@ async function main() {
   await writeIfChanged(join(siteRoot, "languages.json"), renderLanguageIndex());
 
   const sitemapPath = join(siteRoot, "sitemap.xml");
-  await writeIfChanged(sitemapPath, renderLocalizedSitemap(await readFile(sitemapPath, "utf8")));
+  await writeIfChanged(sitemapPath, renderLocalizedSitemap(await readFile(sitemapPath, "utf8"), pageSources));
 
   console.log(`Localization ${checkOnly ? "check passed" : "generated"}: ${translatedLocales.length} locales × ${localizedPages.length} pages; ${requiredStrings.size} source strings.`);
 }

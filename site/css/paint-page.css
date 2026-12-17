@@ -87,7 +87,17 @@ body.paint-blasters-page[data-theme="dark"] {
 }
 
 .paint-blasters-page::before {
-  opacity: 0;
+  display: none;
+}
+
+/* Wide screens share the same artwork for the backdrop and preview. */
+@supports (background-image: image-set(url("") type("image/avif"))) {
+  .paint-blasters-page {
+    --game-scene-image: image-set(
+      url("../assets/responsive/paint-blasters-hero-760.avif") type("image/avif"),
+      url("../assets/Paint Blasters/site/back.webp") type("image/webp")
+    );
+  }
 }
 
 .game-detail-page .paint-blasters-shell {
@@ -110,7 +120,7 @@ body.paint-blasters-page[data-theme="dark"] {
 }
 
 .paint-blasters-shell::before {
-  background: url("../assets/Paint Blasters/site/back.webp") center top / max(100vw, 1440px) auto repeat-y;
+  background: var(--game-scene-image) center top / max(100vw, 1440px) auto repeat-y;
   filter: sepia(0.22) saturate(1.18) brightness(1.12) contrast(1.04);
 }
 
@@ -126,6 +136,25 @@ body.paint-blasters-page[data-theme="dark"] {
 .paint-blasters-page[data-theme="dark"] .paint-blasters-shell::after {
   background: linear-gradient(180deg, rgba(10, 30, 70, 0.3), rgba(40, 12, 60, 0.2) 50%, rgba(5, 20, 50, 0.3));
   mix-blend-mode: multiply;
+}
+
+@media (max-width: 760px) {
+  /* Narrow screens keep the brass frame and animated factory around the panels. */
+  .paint-blasters-page .paint-blasters-shell::before {
+    background:
+      linear-gradient(90deg, var(--pm-cu)) left / 10px 100% no-repeat,
+      linear-gradient(90deg, var(--pm-cu)) right / 10px 100% no-repeat,
+      radial-gradient(ellipse at 50% 0%, #8d5527, transparent 65%) top / 100% 540px repeat-y,
+      #231a1a;
+  }
+
+  .paint-blasters-page[data-theme] .paint-blasters-shell::before {
+    filter: none;
+  }
+
+  .paint-blasters-shell::after {
+    display: none;
+  }
 }
 
 .paint-page-backdrop {

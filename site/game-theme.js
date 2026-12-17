@@ -348,14 +348,17 @@
     smoothing: 0.1
   });
   function initCardVisibility() {
-    const cards = document.querySelectorAll(".game-card");
+    const cards = document.querySelectorAll('.game-card .game-cover, aside[class*="-hero-showcase"], .ug-hero figure, .bb-hero-waves, .vs-hero-pull');
     if (!cards.length || !("IntersectionObserver" in window)) return;
     cards.forEach(card => card.classList.add("is-animation-paused"));
+    // Start a scene as a unit, once more than its outer edge is visible.
+    const threshold = 0.25;
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        entry.target.classList.toggle("is-animation-paused", !entry.isIntersecting);
+        const paused = !entry.isIntersecting || entry.intersectionRatio < threshold;
+        entry.target.classList.toggle("is-animation-paused", paused);
       });
-    }, { rootMargin: "240px 0px", threshold: 0.01 });
+    }, { threshold });
     cards.forEach(card => observer.observe(card));
   }
 

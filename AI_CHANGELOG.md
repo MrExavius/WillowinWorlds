@@ -1,5 +1,52 @@
 # AI Change Log
 
+## 2026-12-17 — Improve mobile game pages, support navigation and offscreen animation
+
+- Applied the same animation visibility rules and idle canvas timing to all 42 languages. Kept the desktop game backgrounds, simplified the two mobile backdrops and reused the compact Paint Blasters preview. Restored per-image aspect handling and added short mobile statuses for four games.
+- Updated keyboard access for the Candy Shop gallery, Paint Blasters recipe labels and the language picker. Added native disclosure navigation on the nine support and policy pages, including a no-script path. Added initial targets for both Nature Seed viewer links. Regenerated translations from unchanged dictionary values and added regression checks to tools/seo-check.mjs. No new dependencies.
+- PASS — localization, minification, project quality checks, local sitemap checks, 18 axe runs and sampled Playwright checks. Across three local mobile Lighthouse runs per game, median LCP fell from about 4.06 s to 1.51 s as the LCP element changed from the background to the heading. Initial content appeared at about 1.5 s both times. See reports/local-improvements-2026-12-17.md for measurements, sampling and limits. Lighthouse still reports a CSP error when fetching robots.txt. The independent local HTTP check passed. No deployment or live indexing test.
+- Rollback by restoring this pass's English templates, CSS, shared scripts, localization generator, source hashes and SEO checks together. Keep the previous Nature Seed icon and level assets. Regenerate the translations, rebuild dist and rerun the project checks.
+
+## 2026-12-17 — Refresh the Nature Seed icon and hover state
+
+- Updated the main and alternate icon assets, thumbnail sizes, Press Kit download and responsive markup. The base source is Nature Seed's 512×512 Google Play artwork. The hover illustration keeps the brush and characters and adds a wink, smiles and glints. The lossless WebP download matches the source pixels. Existing asset URLs remain valid.
+- Updated the home spotlight, play button, portfolio cards, Press Kit and game showcase. The paired images share the existing floating container. The home link and card links also respond to keyboard focus. Regenerated all 41 translations without changing any dictionary values. No new dependencies.
+- PASS — localization, minified build, project quality checks and Playwright icon tests in both site and dist. Each run covered four placements at 1366, 1024 and 390 px using English, Russian and Arabic pages. See the local audit in reports/local-audit-2026-12-17.md for separate findings. No deployment or game project edits.
+- To roll back, restore the previous six WebP assets and the corresponding icon markup, styles and template hashes as one change. Keep the earlier gallery and translated content, then regenerate and check the site.
+
+## 2026-12-17 — Make game pages and level images discoverable in all 42 languages
+
+- Switched the 41 translations to the current English templates, including player support, optimized images and the collapsed Nature Seed gallery. Retired the separate translated artwork template and the public link to the hidden game. Localized the new descriptions, controls, level labels and loading error. Added the Japanese spelling of Paint Blasters to its introduction and description.
+- Kept direct links to every level without JavaScript. On browsers with native lazy loading, the rendered gallery exposes all 100 images while the closed gallery makes no image requests in the tested browser. Added retry and right-to-left keyboard navigation.
+- Generated image sitemap entries from the source pages, including 100 starting layouts among 250 distinct files. Added checks for image paths, localized level links, canonical URLs and reachability of each page from its own language home. Excluded private Search Console workbook and ZIP exports in the project root from Git. No new dependencies.
+- PASS — `node tools/localize-site.mjs`, `node tools/build-minified.mjs` and `node tools/quality-check.mjs`. Playwright checked the production build at 320 px in 42 languages, decoded all 100 screenshots and tested the retry and no-script paths. Another 66 browser checks covered 33 pages at 360 and 1366 px. Public HTTP checks confirmed the declared canonical on 21 search variants and their 21 targets.
+- The release remains local. Google-selected canonicals, indexing changes, physical devices and native-speaker review remain unverified. To roll back, restore the preceding English-only templates, translation adapter, dictionaries, gallery, sitemap and validation tools together, then regenerate the localized pages.
+
+## 2026-12-17 — English Nature Seed level gallery
+
+- Added 100 full-frame 1600×900 starting screenshots captured with the gameplay HUD in an isolated copy of Nature Seed. The English game page opens with the gallery collapsed and loads one selected screenshot at a time. Home and Support link to the gallery. The English page and its sitemap entry no longer show completed levels.
+- Kept the original illustration blocks for translations in `tools/nature-seed-localized.html`. The English page modification date is independent of the game release date. Added the gallery to the build, link, SEO and security checks. No new dependencies.
+- PASS — `node tools/quality-check.mjs`, isolated regeneration with all 1,025 translated pages and 41 dictionaries unchanged, and `node tools/build-minified.mjs`. Playwright decoded all 100 images in the build, checked the gallery at six widths from 320 to 1280 px, and verified both entry links, keyboard controls, the no-script fallback and zero screenshot requests while closed.
+- The images are tied to the captured level layouts. Recapture affected levels when the game changes. Live deployment and real phones were not tested.
+- To roll back, remove the gallery assets, script and stylesheet. Revert the corresponding English game, home, support, sitemap, translation template and tooling edits together, keeping the earlier English performance and navigation changes.
+
+## 2026-12-17 — Reduce English page rendering and transfer costs
+
+- English pages only, local changes. Paint Blasters shares one preloaded AVIF between its page background and preview, with a WebP fallback. Paint Blasters and Press Kit reuse smaller existing images. Original press downloads are unchanged.
+- The home page limits idle canvas updates and removes costly blur effects in its game preview. The home, game and press scripts pause animated previews below 25% visibility. Manual pause and reduced motion still take precedence.
+- Extended the translation source adapter in `tools/localize-site.mjs` for English image attributes. No new packages or services. Regeneration in an isolated copy left all 1,025 translated pages unchanged.
+- PASS — `node tools/quality-check.mjs`, isolated `node tools/localize-site.mjs` and `node tools/build-minified.mjs`, and Playwright checks of preview visibility on 14 routes at two viewport sizes. Local mobile Lighthouse median LCP for Paint Blasters fell from 4.66 s to 4.20 s. It remains slow. No deployment, field metrics or device battery tests.
+- Rollback by reverting only the rendering and asset edits in the home, game and press scripts, HTML and styles, together with the image-attribute change in the localization adapter. Keep the earlier English navigation and indexing changes.
+
+## 2026-12-17 — English navigation and indexing checks
+
+- The English home page links directly to the four flagship games, support and updates. The main actions are Play Nature Seed free and Follow WillowinWorlds. Support links preserve selected game filters. Purchase Help opens the general tab by fragment.
+- Kept Lost Stars hidden on the original noindex 404 page. Removed its public page, promotion, metadata and sitemap entry. The English SEO check rejects mentions on indexable pages and direct links to the error page. Other languages keep their original footer links.
+- Added `site/css/play-now.css` for English home page contrast and reduced motion. Updated the localization generator, sitemap dates and build, CSS and SEO checks. No new dependency, translation service, hosting change or deployment.
+- PASS — `node tools/quality-check.mjs` checked 1,051 HTML documents including the error page. Clean regeneration and `node tools/build-minified.mjs` passed. All 1,025 translated HTML files and 41 dictionaries matched byte for byte. Playwright with Brave checked the English home at 390 and 1,365 px, absence of the public game route, 404 noindex and keyboard launch of the hidden game.
+- All 25 deployed English sitemap URLs returned HTTP 200 with self-canonicals before editing. URL-level Search Console examples were unavailable. Google indexing after deployment and real devices remain unverified.
+- To roll back, undo these English HTML, sitemap and tooling changes together, remove the new stylesheet and rerun localization and quality checks.
+
 ## 2026-12-04 — Add AdMob app-ads.txt and correct the Nature Seed privacy and deletion pages
 
 - Scope: Nature Seed Google Play release copy on branch `35`. Local changes only: no push, deployment, pull request or external account change. The `app-ads.txt` line already exists in commit `3f5fb89`; the other edits below are partly in commit `d329857`.
