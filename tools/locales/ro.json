@@ -1,6 +1,6 @@
 {
   "locale": "ro",
-  "sourceHash": "61a9cb83505c47708a7392ad971c84c0abd821239da7177b92767b827eb0b220",
+  "sourceHash": "1c1cd3b5cb4170a28aadccb6672b8d9ce7c50348b160f172ed59c452b245e40b",
   "translations": {
     "— I understand that deleting this game's account link and cloud save is permanent and cannot be undone.": "— Înțeleg că ștergerea asocierii contului și a salvării în cloud pentru acest joc este permanentă și ireversibilă.",
     ", with 100 levels, line-efficiency stars, watercolor forest restoration and saved progress.": ", cu 100 de niveluri, stele pentru eficiența liniilor, refacerea pădurii în acuarelă și progres salvat.",
@@ -1450,7 +1450,6 @@
     "Level-based arcade puzzles": "Puzzle-uri arcade pe niveluri",
     "Level-based; one test level so far": "Pe niveluri; deocamdată un singur nivel de test",
     "Level-selection production background.": "Fundal de producție pentru selecția nivelului.",
-    "Levels 1–100": "Nivelurile 1–100",
     "Levels 201-210 inside the 1-1000 route": "Nivelurile 201-210 în cadrul traseului 1-1000",
     "Levels are short and you draw by touch, which suits quick sessions on a phone.": "Nivelurile sunt scurte, iar desenați prin atingere, ceea ce se potrivește sesiunilor rapide pe telefon.",
     "Levels are short, so replaying one to land a better hit is quick.": "Nivelurile sunt scurte, așa că rejucarea unuia pentru o lovitură mai bună merge repede.",

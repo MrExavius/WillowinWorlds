@@ -1,6 +1,6 @@
 {
   "locale": "es",
-  "sourceHash": "61a9cb83505c47708a7392ad971c84c0abd821239da7177b92767b827eb0b220",
+  "sourceHash": "1c1cd3b5cb4170a28aadccb6672b8d9ce7c50348b160f172ed59c452b245e40b",
   "translations": {
     "— I understand that deleting this game's account link and cloud save is permanent and cannot be undone.": "— Entiendo que eliminar la vinculación de la cuenta y el guardado en la nube de este juego es permanente y no se puede deshacer.",
     ", with 100 levels, line-efficiency stars, watercolor forest restoration and saved progress.": ", con 100 niveles, estrellas por eficiencia de trazado, restauración del bosque en acuarela y progreso guardado.",
@@ -1450,7 +1450,6 @@
     "Level-based arcade puzzles": "Puzles arcade basados en niveles",
     "Level-based; one test level so far": "Por niveles; de momento hay un nivel de prueba",
     "Level-selection production background.": "Fondo de producción de la selección de niveles.",
-    "Levels 1–100": "Niveles 1–100",
     "Levels 201-210 inside the 1-1000 route": "Niveles 201-210 dentro de la ruta 1-1000",
     "Levels are short and you draw by touch, which suits quick sessions on a phone.": "Los niveles son cortos y se dibuja con el dedo, lo que va bien para sesiones rápidas en el móvil.",
     "Levels are short, so replaying one to land a better hit is quick.": "Los niveles son cortos, así que repetir uno para lograr un mejor impacto es rápido.",
