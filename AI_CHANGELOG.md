@@ -1,5 +1,13 @@
 # AI Change Log
 
+## 2026-12-27 — Explore every world in BlastBlast! and Vacuum Shot
+
+- Updated the two game pages in 42 languages. Each now has a separate 30-world gallery in Unity catalog order and a 12-month development retrospective. January 2026 is the confirmed start. Intermediate months are editorial estimates. Only the December build carries a publication date for the site tools.
+- Added six-world ranges with an all-worlds option, independent viewer navigation and direct links without JavaScript. Reused two existing captures and replaced their duplicate gameplay slots with a picnic and a sticker album. The sitemap lists the full images. The backgrounds use the original Pressureworks, Canyon Foundry, Garden and Stars artwork.
+- The initial font check found missing glyphs. Rebuilt the four affected local CJK subsets. Scoped the new gallery and month checks to the two source paths after the first check encountered the standalone 404 page.
+- Passed `node tools/quality-check.mjs` (1,051 pages), the isolated minified build and checks against both Unity catalogs. Playwright checked 84 variants for overflow at 320 px, opened all 60 full-size worlds and exercised the viewer in seven languages, including touch emulation in Russian and Arabic. Both galleries also worked without JavaScript.
+- No Unity, dependency or deployment changes. Physical phones and native review of every translation remain untested. Revert this website commit and regenerate localized pages to roll back.
+
 ## 2026-12-27 — Update BlastBlast! and Vacuum Shot for the current Android test builds
 
 - Replaced prototype scenes with seven Unity captures per game. Added a zoomable, swipeable gallery, updated controls, boss tips and dated development notes based on both games' Git history. No public release date was announced.

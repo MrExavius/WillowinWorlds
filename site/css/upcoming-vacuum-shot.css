@@ -11,21 +11,6 @@ body[data-game="vacuum-shot"] .ug-hero {
   isolation: isolate;
 }
 
-/* Soft watercolour blobs behind the stage. */
-body[data-game="vacuum-shot"] .ug-hero::before {
-  content: "";
-  position: absolute;
-  inset: -8% -10% -4% 30%;
-  z-index: -1;
-  background:
-    radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--ug-accent-2) 20%, transparent) 0 10rem, transparent 10.1rem),
-    radial-gradient(circle at 78% 72%, color-mix(in srgb, var(--ug-accent) 18%, transparent) 0 8rem, transparent 8.1rem),
-    radial-gradient(circle at 92% 14%, color-mix(in srgb, var(--ug-accent-2) 18%, transparent) 0 5rem, transparent 5.1rem);
-  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 55% 50%, #000 40%, transparent 78%);
-  mask-image: radial-gradient(ellipse 75% 75% at 55% 50%, #000 40%, transparent 78%);
-  pointer-events: none;
-}
-
 body[data-game="vacuum-shot"] .ug-hero-copy h1 {
   font-family: var(--vs-serif);
   font-weight: 700;
@@ -353,8 +338,7 @@ body[data-game="vacuum-shot"] .social-link:hover {
 }
 
 /* ---------- Page-wide world ---------- */
-/* A fixed pastel garden behind everything: sky, drifting clouds, the garden band and lawn from the capture, props bobbing in the margins and petals falling.
-   Sections keep their cards (slightly see-through), so the garden shows in the margins, the gaps and faintly behind the cards. */
+/* Garden by day, Stars at night. Keep the original sky, hills and landmarks separate. */
 body[data-game="vacuum-shot"] .game-detail-shell {
   position: relative;
   isolation: isolate;
@@ -402,12 +386,35 @@ body[data-game="vacuum-shot"] .game-detail-shell::before {
   position: absolute;
 }
 
-body[data-game="vacuum-shot"][data-theme="dark"] .vs-page-backdrop {
-  background: linear-gradient(180deg, #2a221f, #33282a 55%, #2b2620);
+body[data-game="vacuum-shot"][data-theme="dark"] {
+  --ug-bg: #1a1a36;
+  --ug-bg-2: #17162e;
+  --ug-card: #272646;
+  --ug-card-2: #33315a;
+  --ug-soft: #35335c;
+  --ug-line: #5c597e;
+  --ug-muted: #e0d9f4;
+  --ug-ink: #fff7ed;
+  --ug-accent: #ffc6a5;
+  --ug-accent-2: #9fe6de;
+  --ug-focus: #ffdb8b;
+  --vs-sky: url("../assets/upcoming/vacuum-shot/stars-sky.webp");
+  --vs-hills: url("../assets/upcoming/vacuum-shot/stars-far.webp");
+  --vs-field: url("../assets/upcoming/vacuum-shot/stars-mid.webp");
+  --vs-house: url("../assets/upcoming/vacuum-shot/stars-mark1.webp");
+  --vs-rocket: url("../assets/upcoming/vacuum-shot/stars-mark3.webp");
 }
 
-body[data-game="vacuum-shot"][data-theme="light"] .vs-page-backdrop {
-  background: linear-gradient(180deg, #fdf3dd, #f1eed3 52%, #e3edc9);
+body[data-game="vacuum-shot"][data-theme="light"] {
+  --vs-sky: url("../assets/upcoming/vacuum-shot/garden-sky.webp");
+  --vs-hills: url("../assets/upcoming/vacuum-shot/garden-far.webp");
+  --vs-field: url("../assets/upcoming/vacuum-shot/garden-mid.webp");
+  --vs-house: url("../assets/upcoming/vacuum-shot/garden-mark1.webp");
+  --vs-rocket: url("../assets/upcoming/vacuum-shot/garden-mark3.webp");
+}
+
+.vs-page-backdrop {
+  background: var(--vs-sky) right 28% / max(100%, 110vh) 115% no-repeat, var(--ug-bg);
 }
 
 .vs-bg-clouds {
@@ -429,75 +436,28 @@ body[data-game="vacuum-shot"][data-theme="dark"] .vs-bg-clouds {
   opacity: 0.18;
 }
 
+/* Keep the horizon and the feet of the sprites aligned on tall phones and wide displays. */
 .vs-bg-garden {
-  bottom: 18vw;
-  left: 0;
-  z-index: 2;
-  width: 100%;
-  height: 43vw;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 34%);
-  mask-image: linear-gradient(180deg, transparent, #000 34%);
-}
-
-.vs-bg-garden img {
-  position: absolute;
-  top: 0;
-  left: -5vw;
-  display: block;
-  width: 110vw;
-  height: auto;
-  max-width: none;
-}
-
-/* The lawn strip: the capture's grass texture along the bottom edge. */
-.vs-bg-lawn {
-  bottom: 0;
-  left: 0;
-  z-index: 3;
-  width: 100%;
-  height: 22.2vw;
-  background:
-    linear-gradient(180deg, rgba(140, 193, 110, 0.7), transparent 40%),
-    url("../assets/upcoming/vacuum-shot/hero-1280.webp") -77.8vw -77.8vw / 177.8vw auto no-repeat,
-    #c6da78;
-}
-
-/* Veil: dense on the left where the hero text sits, lighter over the garden on the right. */
-.vs-page-backdrop::before,
-.vs-page-backdrop::after {
-  content: "";
-  position: absolute;
   inset: 0;
-  pointer-events: none;
+  z-index: 2;
+  background: var(--vs-hills) center bottom / max(100%, 180vh) 64% no-repeat;
+}
+
+.vs-bg-lawn {
+  inset: 0;
+  z-index: 3;
+  background:
+    var(--vs-house) left 1vw bottom 16vh / auto 18vh no-repeat,
+    var(--vs-rocket) right 1vw bottom 16vh / auto 23vh no-repeat,
+    var(--vs-field) center bottom / max(100%, 160vh) 44% no-repeat;
 }
 
 .vs-page-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   z-index: 4;
-}
-
-.vs-page-backdrop::after {
-  z-index: 8;
-}
-
-body[data-game="vacuum-shot"][data-theme="dark"] .vs-page-backdrop::before {
-  background:
-    linear-gradient(90deg, rgba(34, 30, 26, 0.74) 0, rgba(34, 30, 26, 0.58) 50%, rgba(34, 30, 26, 0.42) 100%),
-    radial-gradient(ellipse 70% 50% at 20% 0, rgba(214, 157, 131, 0.14), transparent 70%);
-}
-
-body[data-game="vacuum-shot"][data-theme="dark"] .vs-page-backdrop::after {
-  background: linear-gradient(180deg, transparent 60%, rgba(22, 20, 17, 0.7));
-}
-
-body[data-game="vacuum-shot"][data-theme="light"] .vs-page-backdrop::before {
-  background:
-    linear-gradient(90deg, rgba(250, 240, 218, 0.76) 0, rgba(250, 240, 218, 0.56) 50%, rgba(250, 240, 218, 0.34) 100%),
-    radial-gradient(ellipse 70% 50% at 20% 0, rgba(255, 255, 255, 0.5), transparent 70%);
-}
-
-body[data-game="vacuum-shot"][data-theme="light"] .vs-page-backdrop::after {
-  background: linear-gradient(180deg, transparent 70%, rgba(250, 240, 218, 0.5));
+  background: linear-gradient(180deg, transparent 54%, color-mix(in srgb, var(--ug-bg) 24%, transparent));
 }
 
 /* The wisps and the dust sit in a lane: full strength beside the content, a low floor behind it, so streaks passing behind a translucent card never lower the contrast of its text. */
@@ -541,6 +501,7 @@ body[data-game="vacuum-shot"][data-theme="light"] .vs-page-backdrop::after {
    ends of the spiral and keeps the pull off the hero text. The pull lives in the hero and scrolls away with it, so it never passes behind the
    text cards below (bright props behind a translucent card would cost its small text its contrast). */
 .vs-hero-pull {
+  opacity: .35;
   --cx: calc(50% + min(1180px, 100vw - 40px) * 0.272);
   --cy: 50%;
   --gl: calc(50% - min(590px, 50% - 20px));
@@ -726,24 +687,30 @@ body[data-game="vacuum-shot"] .ug-hero-copy::before,
 body[data-game="vacuum-shot"] .lab-related-inner::before {
   content: "";
   position: absolute;
-  inset: -56px -96px;
   z-index: -1;
   pointer-events: none;
   background: var(--vs-scrim);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 96px, #000 calc(100% - 96px), transparent), linear-gradient(180deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 96px, #000 calc(100% - 96px), transparent), linear-gradient(180deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+}
+
+body[data-game="vacuum-shot"] .ug-hero-copy::before {
+  inset: -160px -12% -96px;
+  background: radial-gradient(ellipse 58% 83% at 28% 45%, var(--vs-scrim) 30%, transparent 87%);
+}
+
+body[data-game="vacuum-shot"] .ug-hero-copy:dir(rtl)::before {
+  transform: scaleX(-1);
 }
 
 body[data-game="vacuum-shot"] .lab-related-inner::before {
   inset: -48px -80px;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent), linear-gradient(180deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent), linear-gradient(180deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
 }
 
 body[data-game="vacuum-shot"][data-theme="dark"] {
-  --vs-scrim: rgba(34, 30, 26, 0.84);
+  --vs-scrim: rgba(26, 26, 54, 0.95);
   --vs-arm-1: rgba(250, 240, 218, 0.8);
   --vs-arm-2: rgba(134, 214, 202, 0.85);
   --vs-arm-3: rgba(240, 160, 130, 0.85);
@@ -752,7 +719,7 @@ body[data-game="vacuum-shot"][data-theme="dark"] {
 }
 
 body[data-game="vacuum-shot"][data-theme="light"] {
-  --vs-scrim: rgba(250, 240, 218, 0.88);
+  --vs-scrim: rgba(255, 250, 230, 0.94);
   --vs-arm-1: rgba(255, 255, 255, 1);
   --vs-arm-2: rgba(37, 104, 95, 0.75);
   --vs-arm-3: rgba(180, 73, 26, 0.7);
@@ -779,14 +746,7 @@ body[data-game="vacuum-shot"] .soft-card {
     mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent 0 7vmax, #000 14vmax, #000 52vmax, transparent 78vmax), linear-gradient(180deg, #000 calc(100% - 90px), transparent);
   }
 
-  /* Text spans the full width: an even, denser veil. */
-  body[data-game="vacuum-shot"][data-theme="dark"] .vs-page-backdrop::before {
-    background: linear-gradient(180deg, rgba(34, 30, 26, 0.82), rgba(34, 30, 26, 0.76));
-  }
-
-  body[data-game="vacuum-shot"][data-theme="light"] .vs-page-backdrop::before {
-    background: linear-gradient(180deg, rgba(250, 240, 218, 0.84), rgba(250, 240, 218, 0.76));
-  }
+  body[data-game="vacuum-shot"] .ug-hero-copy::before { display: none; }
 }
 
 @media (max-width: 760px) {

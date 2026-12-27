@@ -362,11 +362,33 @@
     cards.forEach(card => observer.observe(card));
   }
 
+  function initWorldRanges() {
+    const ranges = document.querySelector(".world-ranges");
+    if (!ranges) return;
+
+    const buttons = ranges.querySelectorAll("button");
+    const worlds = document.querySelectorAll("#worldGrid figure");
+    function select(button) {
+      const first = Number(button.dataset.start);
+      buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      worlds.forEach((world, i) => {
+        world.hidden = Boolean(first) && (i + 1 < first || i + 1 >= first + 6);
+      });
+    }
+
+    buttons.forEach(button => button.addEventListener("click", () => select(button)));
+    select(buttons[0]);
+    ranges.hidden = false;
+  }
+
   function initCaptureViewer() {
     const viewer = document.querySelector(".capture-viewer");
     if (!viewer?.showModal) return;
 
-    const links = Array.from(document.querySelectorAll("a.capture-link"));
+    const captures = Array.from(document.querySelectorAll("a.capture-link"));
+    const worlds = captures.filter(link => link.closest("#worldGrid"));
+    const gameplay = captures.filter(link => !link.closest("#worldGrid"));
+    let links;
     const image = viewer.querySelector("img");
     const title = viewer.querySelector(".capture-toolbar div span");
     const counter = viewer.querySelector("b");
@@ -382,12 +404,13 @@
       image.src = link.href;
     }
 
-    links.forEach((link, index) => {
+    captures.forEach(link => {
       link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
         event.preventDefault();
-        show(index);
+        links = worlds.includes(link) ? worlds : gameplay;
+        show(links.indexOf(link));
         viewer.showModal();
       });
     });
@@ -416,6 +439,7 @@
     });
   }
 
+  initWorldRanges();
   initCaptureViewer();
   initCardVisibility();
   initGameFilters();

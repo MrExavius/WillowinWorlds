@@ -156,6 +156,20 @@ for (const page of pages) {
     }
   }
 
+  if (["games/blastblast.html", "games/vacuum-shot.html"].includes(page.sourceFile)) {
+    const grid = html.match(/<section\b[^>]*\bid="worlds"[^>]*>([\s\S]*?)<\/section>/)?.[1] || "";
+    const shots = [...grid.matchAll(/<a class="capture-link" href="([^"]+)">\s*(<img\b[^>]*>)/g)];
+    if (shots.length !== 30 || new Set(shots.map(shot => shot[1])).size !== 30 ||
+        new Set(shots.map(shot => attr(shot[2], "src"))).size !== 30 ||
+        shots.some(([, , image]) => !attr(image, "alt") || attr(image, "loading") !== "lazy")) {
+      fail(page.file, "expected 30 distinct world captures with labelled, lazy-loaded previews");
+    }
+    const log = html.match(/<section\b[^>]*\bid="devlog"[^>]*>([\s\S]*?)<\/section>/)?.[1] || "";
+    const months = [...log.matchAll(/<time datetime="2026-(\d\d)(?:-\d\d)?">[^<]+<\/time>/g)];
+    if (months.length !== 12 || months.some(([, month], index) => Number(month) !== index + 1)) {
+      fail(page.file, "expected the 2026 development timeline in calendar order");
+    }
+  }
   if (page.sourceFile === "games/nature-seed.html") {
     const gallery = html.match(/<details\b([^>]*\bid="levels"[^>]*)>([\s\S]*?)<\/details>/);
     const content = gallery?.[2] || "";

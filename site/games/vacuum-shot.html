@@ -7,7 +7,7 @@
   <meta name="description" content="Ride a living vacuum with Mira the rabbit. Catch objects in midair and fire them to change course across 30 worlds.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="max-image-preview:large">
-  <meta name="theme-color" content="#221E1A" id="metaThemeColor" data-theme-dark="#221E1A" data-theme-light="#FAF0DA">
+  <meta name="theme-color" content="#1A1A36" id="metaThemeColor" data-theme-dark="#1A1A36" data-theme-light="#FAF0DA">
   <meta property="og:title" content="Vacuum Shot: endless recoil-flight arcade in development">
   <meta property="og:description" content="Ride a living vacuum with Mira the rabbit. Catch objects in midair and fire them to change course across 30 worlds.">
   <meta property="og:image" content="https://willowinworlds.com/assets/og/vacuum-shot-og-v3.jpg">
@@ -98,11 +98,11 @@
   <link rel="stylesheet" href="../css/responsive-preferences.css">
   <link rel="stylesheet" href="../motion.css">
   <link rel="stylesheet" href="../css/upcoming-game.css?v=20261217-3">
-  <link rel="stylesheet" href="../css/upcoming-vacuum-shot.css?v=20261227-1">
+  <link rel="stylesheet" href="../css/upcoming-vacuum-shot.css?v=20261227-2">
   <link rel="preload" href="../assets/fonts/commissioner-400-latin-f59a8fc89f.woff2" as="font" type="font/woff2" crossorigin data-font-preload>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261227-1">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261227-2">
   <link rel="stylesheet" href="../css/typography.css?v=20261204-3">
-  <link rel="stylesheet" href="../css/flight-gallery.css?v=20261227-1">
+  <link rel="stylesheet" href="../css/flight-gallery.css?v=20261227-2">
   <link rel="stylesheet" href="../css/game-avatars.css?v=20261227-1">
 </head>
 <body class="game-detail-page upcoming-game-page" data-theme="dark" data-game="vacuum-shot">
@@ -134,7 +134,7 @@
   <main class="game-page game-detail-shell" id="main-content">
     <div class="vs-page-backdrop ambient-only" aria-hidden="true">
       <div class="vs-bg-clouds"></div>
-      <div class="vs-bg-garden"><img src="../assets/upcoming/vacuum-shot/hero-1280.webp" width="1280" height="720" alt="" decoding="async"></div>
+      <div class="vs-bg-garden"></div>
       <div class="vs-bg-lawn"></div>
       <div class="vs-bg-lane"><div class="vs-bg-wisps"></div></div>
       <div class="vs-bg-dust"></div>
@@ -168,6 +168,7 @@
           <p class="ug-status-note">Android test build. No public release date yet.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#gallery">Screenshots</a>
+            <a class="btn btn-ghost" href="#worlds">30 worlds</a>
             <a class="btn btn-ghost" href="#how-it-plays">How Vacuum Shot plays</a>
           </div>
         </div>
@@ -187,10 +188,10 @@
             <figcaption><b dir="ltr">02</b> Aiming the first shot</figcaption>
           </figure>
           <figure class="ug-shot">
-            <a class="capture-link" href="../assets/upcoming/vacuum-shot/laundry.webp">
-              <img src="../assets/upcoming/vacuum-shot/laundry-small.webp" width="560" height="315" alt="A flight through the laundry" loading="lazy" decoding="async">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/picnic.webp">
+              <img src="../assets/upcoming/vacuum-shot/picnic-small.webp" width="560" height="315" alt="Picnic" loading="lazy" decoding="async">
             </a>
-            <figcaption><b dir="ltr">03</b> A flight through the laundry</figcaption>
+            <figcaption><b dir="ltr">03</b> Picnic</figcaption>
           </figure>
           <figure class="ug-shot">
             <a class="capture-link" href="../assets/upcoming/vacuum-shot/balloon.webp">
@@ -211,10 +212,204 @@
             <figcaption><b dir="ltr">06</b> Pair collection</figcaption>
           </figure>
           <figure class="ug-shot">
-            <a class="capture-link" href="../assets/upcoming/vacuum-shot/dreams.webp">
-              <img src="../assets/upcoming/vacuum-shot/dreams-small.webp" width="560" height="315" alt="Dream world" loading="lazy" decoding="async">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/stickers.webp">
+              <img src="../assets/upcoming/vacuum-shot/stickers-small.webp" width="560" height="315" alt="Sticker album" loading="lazy" decoding="async">
             </a>
-            <figcaption><b dir="ltr">07</b> Dream world</figcaption>
+            <figcaption><b dir="ltr">07</b> Sticker album</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="soft-card game-page-section" id="worlds" aria-labelledby="worldsTitle">
+        <div class="eyebrow">Screenshots</div>
+        <h2 id="worldsTitle">30 worlds</h2>
+        <div class="world-ranges" role="group" aria-labelledby="worldsTitle" hidden>
+          <button type="button" dir="ltr" data-start="1" aria-controls="worldGrid">01 – 06</button>
+          <button type="button" dir="ltr" data-start="7" aria-controls="worldGrid">07 – 12</button>
+          <button type="button" dir="ltr" data-start="13" aria-controls="worldGrid">13 – 18</button>
+          <button type="button" dir="ltr" data-start="19" aria-controls="worldGrid">19 – 24</button>
+          <button type="button" dir="ltr" data-start="25" aria-controls="worldGrid">25 – 30</button>
+          <button type="button" aria-controls="worldGrid">All</button>
+        </div>
+        <div class="capture-grid" id="worldGrid">
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/01-garden.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/01-garden-thumb.webp" width="480" height="270" alt="Garden" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">01</b> Garden</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/02-sweets.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/02-sweets-thumb.webp" width="480" height="270" alt="Sweets" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">02</b> Sweets</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/03-rain.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/03-rain-thumb.webp" width="480" height="270" alt="Rain" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">03</b> Rain</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/04-mushrooms.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/04-mushrooms-thumb.webp" width="480" height="270" alt="Mushrooms" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">04</b> Mushrooms</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/05-honey.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/05-honey-thumb.webp" width="480" height="270" alt="Honey" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">05</b> Honey</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/laundry.webp">
+              <img src="../assets/upcoming/vacuum-shot/laundry-small.webp" width="560" height="315" alt="Laundry" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">06</b> Laundry</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/07-autumn.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/07-autumn-thumb.webp" width="480" height="270" alt="Autumn" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">07</b> Autumn</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/08-seaside.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/08-seaside-thumb.webp" width="480" height="270" alt="Seaside" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">08</b> Seaside</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/09-toyroom.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/09-toyroom-thumb.webp" width="480" height="270" alt="Toy room" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">09</b> Toy room</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/10-music.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/10-music-thumb.webp" width="480" height="270" alt="Music" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">10</b> Music</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/11-snow.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/11-snow-thumb.webp" width="480" height="270" alt="Snow" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">11</b> Snow</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/12-bath.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/12-bath-thumb.webp" width="480" height="270" alt="Bath" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">12</b> Bath</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/13-bakery.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/13-bakery-thumb.webp" width="480" height="270" alt="Bakery" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">13</b> Bakery</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/14-farm.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/14-farm-thumb.webp" width="480" height="270" alt="Farm" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">14</b> Farm</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/15-jungle.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/15-jungle-thumb.webp" width="480" height="270" alt="Jungle" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">15</b> Jungle</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/16-aquarium.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/16-aquarium-thumb.webp" width="480" height="270" alt="Aquarium" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">16</b> Aquarium</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/17-sewing.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/17-sewing-thumb.webp" width="480" height="270" alt="Sewing" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">17</b> Sewing</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/18-carnival.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/18-carnival-thumb.webp" width="480" height="270" alt="Carnival" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">18</b> Carnival</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/19-camp.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/19-camp-thumb.webp" width="480" height="270" alt="Camp" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">19</b> Camp</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/20-clockwork.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/20-clockwork-thumb.webp" width="480" height="270" alt="Clockwork" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">20</b> Clockwork</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/21-library.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/21-library-thumb.webp" width="480" height="270" alt="Library" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">21</b> Library</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/22-greenhouse.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/22-greenhouse-thumb.webp" width="480" height="270" alt="Greenhouse" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">22</b> Greenhouse</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/23-paint.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/23-paint-thumb.webp" width="480" height="270" alt="Paint World" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">23</b> Paint World</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/24-lanterns.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/24-lanterns-thumb.webp" width="480" height="270" alt="Lanterns" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">24</b> Lanterns</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/25-stars.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/25-stars-thumb.webp" width="480" height="270" alt="Stars" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">25</b> Stars</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/26-jewels.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/26-jewels-thumb.webp" width="480" height="270" alt="Jewels" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">26</b> Jewels</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/27-market.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/27-market-thumb.webp" width="480" height="270" alt="Market" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">27</b> Market</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/28-tea.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/28-tea-thumb.webp" width="480" height="270" alt="Tea" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">28</b> Tea</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/worlds/29-gifts.webp">
+              <img src="../assets/upcoming/vacuum-shot/worlds/29-gifts-thumb.webp" width="480" height="270" alt="Gifts" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">29</b> Gifts</figcaption>
+          </figure>
+          <figure class="ug-shot">
+            <a class="capture-link" href="../assets/upcoming/vacuum-shot/dreams.webp">
+              <img src="../assets/upcoming/vacuum-shot/dreams-small.webp" width="560" height="315" alt="Dreams" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b dir="ltr">30</b> Dreams</figcaption>
           </figure>
         </div>
       </section>
@@ -248,14 +443,71 @@
         </dl>
       </section>
       <section class="soft-card game-page-section game-page-updates" id="devlog" aria-labelledby="nextTitle">
-        <div class="eyebrow" id="next">Devlog</div>
+        <div class="eyebrow" id="next">Devlog <b dir="ltr">2026</b></div>
         <h2 id="nextTitle">What changed and when</h2>
-        <ul class="update-list">
-          <li data-devlog-entry data-published="2026-12-27"><time datetime="2026-12-27" dir="ltr">2026-12-27</time><strong>Sound effects</strong><p>Listen for the difference between a soft landing and a hard one. Each vacuum has its own voice.</p></li>
-          <li data-devlog-entry data-published="2026-12-26"><time datetime="2026-12-26" dir="ltr">2026-12-26</time><strong>Boss Fights</strong><p>Four new bosses joined the route, including a knitted dragon at 30,000 m.</p></li>
-          <li data-devlog-entry data-published="2026-12-25"><time datetime="2026-12-25" dir="ltr">2026-12-25</time><strong>30 worlds</strong><p>The route now crosses 30 worlds. Look for burrows and picnic stops along the way.</p></li>
-          <li data-devlog-entry data-published="2026-12-24"><time datetime="2026-12-24" dir="ltr">2026-12-24</time><strong>Mira and her vacuum</strong><p>Mira and her living vacuum took their first flight together.</p></li>
-        </ul>
+        <p class="ug-lede">Development began in January 2026. The months shown for each stage are approximate.</p>
+        <ol class="update-list flight-year">
+          <li>
+            <time datetime="2026-01">January</time>
+            <strong>Original concept</strong>
+            <p>The first sketch was a picnic with a twist. What if a rabbit could fly by firing things out of a vacuum?</p>
+          </li>
+          <li>
+            <time datetime="2026-02">February</time>
+            <strong>Vacuum a prop</strong>
+            <p>We started with everyday objects. A stray sock on the grass could become the fuel for your next jump.</p>
+          </li>
+          <li>
+            <time datetime="2026-03">March</time>
+            <strong>Aim</strong>
+            <p>A dotted arc made aiming easier to read. Point forward or pull back as if you were using a slingshot.</p>
+          </li>
+          <li>
+            <time datetime="2026-04">April</time>
+            <strong>Mira and her vacuum</strong>
+            <p>We gave the vacuum a personality. Watch its face as it sucks something in and kicks back on release.</p>
+          </li>
+          <li>
+            <time datetime="2026-05">May</time>
+            <strong>Tap controls</strong>
+            <p>A second way to play took shape. Tap once to start suction, line up your shot and tap again to fire.</p>
+          </li>
+          <li>
+            <time datetime="2026-06">June</time>
+            <strong>Picnic</strong>
+            <p>Burrows and picnic stops broke up the flight. Keep an eye on the ground as you sail past.</p>
+          </li>
+          <li>
+            <time datetime="2026-07">July</time>
+            <strong>Hot-air balloon</strong>
+            <p>We started pairing objects. Mix steam with lift and a hot-air balloon carries you above the grass.</p>
+          </li>
+          <li>
+            <time datetime="2026-08">August</time>
+            <strong>Pair collection</strong>
+            <p>Two dashes together make lightning. The album keeps track of all 10 combinations, including the ones you still need.</p>
+          </li>
+          <li>
+            <time datetime="2026-09">September</time>
+            <strong>Boss action</strong>
+            <p>The Laundry King fights with socks. When he runs out of breath, grab a layer with the hose and pull.</p>
+          </li>
+          <li>
+            <time datetime="2026-10">October</time>
+            <strong>30 living vacuums</strong>
+            <p>The collection grew to 30 living vacuums. Take a favourite from the garden to the lanterns and on into dreams.</p>
+          </li>
+          <li>
+            <time datetime="2026-11">November</time>
+            <strong>Boss Fights</strong>
+            <p>Four more bosses joined the route. At 30,000 m, look for a loose thread on the knitted dragon.</p>
+          </li>
+          <li data-devlog-entry data-published="2026-12-27">
+            <time datetime="2026-12-27">December</time>
+            <strong>Sound effects</strong>
+            <p>Mira can now fly through 30 worlds. Each vacuum has its own voice, and you can hear how gently she lands.</p>
+          </li>
+        </ol>
       </section>
       <section class="soft-card game-page-section" id="faq" aria-labelledby="faqTitle">
         <div class="eyebrow">Questions and answers</div>
@@ -321,6 +573,6 @@
     </div>
     <img alt="" width="1600" height="900">
   </dialog>
-  <script src="../game-theme.js?v=20261227-1"></script>
+  <script src="../game-theme.js?v=20261227-2"></script>
 </body>
 </html>

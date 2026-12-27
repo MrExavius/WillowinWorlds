@@ -1194,12 +1194,17 @@ function renderSitemapAlternates(page) {
 // alongside the links to every localized version of the page.
 function renderSitemapImages(html, canonical) {
   const urls = new Set();
+  // Index the full game captures once, in place of their smaller previews.
+  const fullCaptures = new Map();
+  for (const [, full, preview] of html.matchAll(/<a class="capture-link" href="([^"]+)">\s*<img src="([^"]+)"/g)) {
+    fullCaptures.set(preview, full);
+  }
   for (const [, path] of html.matchAll(/\bhref="([^"]*assets\/(?:downloads|nature-seed-levels)\/[^"]+\.(?:webp|jpg|png))"/g)) {
     urls.add(new URL(path, canonical).href);
   }
   for (const [tag, path] of html.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"[^>]*>/g)) {
     if (!/\balt="[^"]+"/.test(tag) || path.includes("/previews/")) continue;
-    urls.add(new URL(path, canonical).href);
+    urls.add(new URL(fullCaptures.get(path) || path, canonical).href);
   }
   for (const [, url] of html.matchAll(/"image":\s*"(https:\/\/[^"]+\/assets\/upcoming\/[^"]+\/hero-1280\.webp)"/g)) {
     urls.add(url);

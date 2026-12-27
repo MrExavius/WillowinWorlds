@@ -714,13 +714,43 @@
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/menu-small.webp</image:loc></image:image>
-    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/flight-small.webp</image:loc></image:image>
-    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/aurora-small.webp</image:loc></image:image>
-    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/twins-small.webp</image:loc></image:image>
-    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/blaze-small.webp</image:loc></image:image>
-    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/workshop-small.webp</image:loc></image:image>
-    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/trophies-small.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/menu.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/flight.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/aurora.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/twins.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/blaze.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/workshop.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/trophies.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/01-pressureworks.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/02-reservoir.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/03-saltworks-flats.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/04-copper-terraces.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/05-windmill-ridge.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/06-hoodoo-garden.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/07-solar-mirror-field.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/08-dune-lighthouse.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/09-freight-lock.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/10-tailrace.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/11-geyser-fields.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/12-rail-viaduct.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/13-crater-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/14-ship-graveyard.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/15-arch-ruins.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/16-derrick-valley.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/17-glass-dome-colony.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/18-zeppelin-docks.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/19-radio-bowl.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/20-observatory-peak.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/21-canyon-foundry.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/22-floodgate-delta.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/23-pipeline-chasm.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/24-monastery-mesa.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/25-moonrise-badlands.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/26-aurora-highlands.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/27-launch-gantry.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/28-storm-rods.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/29-sky-elevator.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/blastblast/worlds/30-beacon-summit.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://willowinworlds.com/games/vacuum-shot.html</loc>
@@ -770,13 +800,43 @@
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/menu-small.webp</image:loc></image:image>
-    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/aim-small.webp</image:loc></image:image>
-    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/laundry-small.webp</image:loc></image:image>
-    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/balloon-small.webp</image:loc></image:image>
-    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/lightning-small.webp</image:loc></image:image>
-    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/pairs-small.webp</image:loc></image:image>
-    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/dreams-small.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/menu.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/aim.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/picnic.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/balloon.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/lightning.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/pairs.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/stickers.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/01-garden.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/02-sweets.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/03-rain.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/04-mushrooms.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/05-honey.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/laundry.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/07-autumn.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/08-seaside.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/09-toyroom.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/10-music.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/11-snow.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/12-bath.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/13-bakery.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/14-farm.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/15-jungle.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/16-aquarium.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/17-sewing.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/18-carnival.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/19-camp.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/20-clockwork.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/21-library.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/22-greenhouse.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/23-paint.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/24-lanterns.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/25-stars.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/26-jewels.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/27-market.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/28-tea.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/worlds/29-gifts.webp</image:loc></image:image>
+    <image:image><image:loc>https://willowinworlds.com/assets/upcoming/vacuum-shot/dreams.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://willowinworlds.com/games/burger-stack.html</loc>

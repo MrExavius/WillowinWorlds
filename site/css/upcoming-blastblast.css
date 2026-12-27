@@ -376,7 +376,7 @@ body[data-game="blastblast"] .social-link:hover {
 }
 
 /* ---------- Page-wide world ---------- */
-/* The painted citadel from the captures sits fixed behind everything; hazards drift across it and speed lines run through it.
+/* The original Pressureworks and Canyon Foundry panoramas sit behind the route.
    Sections keep their cards (slightly see-through), so the world shows in the margins, the gaps and faintly behind the cards. */
 body[data-game="blastblast"] {
   --bb-streak: 255, 214, 150;
@@ -432,56 +432,26 @@ body[data-game="blastblast"] .game-detail-shell::before {
   position: absolute;
 }
 
-.bb-page-backdrop::before,
-.bb-page-backdrop::after {
+.bb-page-backdrop::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-/* Veil: dense on the left where the hero text sits, lighter over the art on the right. */
+/* Keep the canyon visible right up to the edge of the flight deck. */
 .bb-page-backdrop::before {
   z-index: 4;
-}
-
-.bb-page-backdrop::after {
-  z-index: 5;
-}
-
-body[data-game="blastblast"][data-theme="dark"] .bb-page-backdrop::before {
-  background:
-    linear-gradient(90deg, rgba(9, 19, 38, 0.68) 0, rgba(9, 19, 38, 0.46) 50%, rgba(9, 19, 38, 0.22) 100%),
-    radial-gradient(ellipse 60% 50% at 84% 12%, rgba(255, 141, 59, 0.24), transparent 70%);
-}
-
-body[data-game="blastblast"][data-theme="dark"] .bb-page-backdrop::after {
-  background: linear-gradient(180deg, transparent 52%, rgba(6, 13, 25, 0.72));
-}
-
-body[data-game="blastblast"][data-theme="light"] .bb-page-backdrop::before {
-  background:
-    linear-gradient(90deg, rgba(255, 241, 231, 0.74) 0, rgba(255, 241, 231, 0.5) 50%, rgba(255, 241, 231, 0.26) 100%),
-    radial-gradient(ellipse 60% 50% at 84% 12%, rgba(255, 141, 59, 0.2), transparent 70%);
-}
-
-body[data-game="blastblast"][data-theme="light"] .bb-page-backdrop::after {
-  background: linear-gradient(180deg, transparent 56%, rgba(255, 214, 180, 0.6));
+  background: linear-gradient(180deg, var(--ug-shadow), transparent 36%, var(--ug-shadow));
 }
 
 .bb-bg-far {
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
+  inset: 0 -14vw 0 0;
+  background: url("../assets/upcoming/blastblast/canyonfoundry.webp") 50% 62% / cover no-repeat;
 }
 
-.bb-bg-far img {
-  display: block;
-  width: 114vw;
-  max-width: none;
-  height: 100%;
-  object-fit: cover;
-  object-position: 30% 70%;
+body[data-theme="light"] .bb-bg-far {
+  background-image: url("../assets/upcoming/blastblast/pressureworks.webp");
 }
 
 /* Hazards drifting past: two identical halves side by side, so sliding by one half loops without a seam. */
@@ -492,7 +462,7 @@ body[data-game="blastblast"][data-theme="light"] .bb-page-backdrop::after {
   display: flex;
   width: 200vw;
   height: 100%;
-  opacity: 0.5;
+  opacity: 0.18;
   transform: translateX(-6vw);
 }
 
@@ -812,24 +782,30 @@ body[data-game="blastblast"] .ug-hero-copy::before,
 body[data-game="blastblast"] .lab-related-inner::before {
   content: "";
   position: absolute;
-  inset: -56px -96px;
   z-index: -1;
   pointer-events: none;
   background: var(--bb-scrim);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 96px, #000 calc(100% - 96px), transparent), linear-gradient(180deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 96px, #000 calc(100% - 96px), transparent), linear-gradient(180deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+}
+
+body[data-game="blastblast"] .ug-hero-copy::before {
+  inset: -160px -12% -96px;
+  background: radial-gradient(ellipse 58% 83% at 28% 45%, var(--bb-scrim) 30%, transparent 87%);
+}
+
+body[data-game="blastblast"] .ug-hero-copy:dir(rtl)::before {
+  transform: scaleX(-1);
 }
 
 body[data-game="blastblast"] .lab-related-inner::before {
   inset: -48px -80px;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent), linear-gradient(180deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent), linear-gradient(180deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
 }
 
 body[data-game="blastblast"][data-theme="dark"] {
-  --bb-scrim: rgba(9, 19, 38, 0.84);
+  --bb-scrim: rgba(9, 19, 38, 0.94);
   --bb-e0: #fff0c2;
   --bb-e1: rgba(255, 141, 59, 0.9);
   --bb-e2: rgba(255, 106, 40, 0.3);
@@ -845,7 +821,7 @@ body[data-game="blastblast"][data-theme="dark"] {
 }
 
 body[data-game="blastblast"][data-theme="light"] {
-  --bb-scrim: rgba(255, 241, 231, 0.88);
+  --bb-scrim: rgba(255, 241, 231, 0.95);
   --bb-e0: #ffd27a;
   --bb-e1: rgba(232, 80, 30, 0.9);
   --bb-e2: rgba(232, 100, 40, 0.26);
@@ -872,14 +848,7 @@ body[data-game="blastblast"] .soft-card {
     --cy: 66%;
   }
 
-  /* Text spans the full width: an even, denser veil. */
-  body[data-game="blastblast"][data-theme="dark"] .bb-page-backdrop::before {
-    background: linear-gradient(180deg, rgba(9, 19, 38, 0.82), rgba(9, 19, 38, 0.74));
-  }
-
-  body[data-game="blastblast"][data-theme="light"] .bb-page-backdrop::before {
-    background: linear-gradient(180deg, rgba(255, 241, 231, 0.84), rgba(255, 241, 231, 0.76));
-  }
+  body[data-game="blastblast"] .ug-hero-copy::before { display: none; }
 }
 
 @media (max-width: 760px) {
@@ -948,7 +917,7 @@ body[data-game="blastblast"] .lab-related-link:hover {
   .bb-hero-waves i:nth-child(3) { animation-delay: 1.1s; }
   .bb-hero-waves i:nth-child(4) { animation-delay: 1.65s; }
 
-  .bb-bg-far img {
+  .bb-bg-far {
     animation: bb-bg-pan 80s ease-in-out infinite alternate;
   }
 

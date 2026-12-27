@@ -70,8 +70,72 @@
   background: var(--ug-accent);
 }
 
-.game-page-updates .update-list {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+.world-ranges:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-block: 18px 22px;
+}
+
+.world-ranges button {
+  min-height: 44px;
+  padding: 6px 2px;
+  font: inherit;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: var(--ug-ink);
+  background: var(--ug-card-2);
+  border: 1px solid var(--ug-line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.world-ranges button:hover {
+  border-color: var(--ug-accent);
+}
+
+.world-ranges button[aria-pressed="true"] {
+  background: var(--ug-fill);
+  color: var(--ug-on-fill);
+  border-color: currentColor;
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 18%);
+}
+
+.capture-grid [hidden] {
+  display: none;
+}
+
+.game-page-updates .flight-year {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  margin-top: 24px;
+}
+
+.flight-year time {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.flight-year li {
+  overflow-wrap: anywhere;
+}
+
+body[data-game="blastblast"] .flight-year li {
+  border-inline-start: 3px solid var(--ug-fill);
+}
+
+body[data-game="vacuum-shot"] .flight-year li {
+  border-style: dashed;
+  border-radius: 24px 24px 24px 6px;
+}
+
+@media (max-width: 760px) {
+  .world-ranges:not([hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 420px) {
+  .world-ranges button { font-size: .875rem; }
 }
 
 .capture-viewer {
@@ -178,4 +242,28 @@ html:has(.capture-viewer[open]) {
   .game-detail-nav a[href="../"] { display: none; }
   .game-detail-nav a { flex: 1 1 40%; }
   .ug-hero-copy .ug-meta { margin-bottom: 12px; }
+}
+
+/* Leave a strip of the game landscape visible between the intro and the gallery. */
+.ug-hero {
+  padding-bottom: clamp(56px, 10vh, 120px);
+}
+
+@media (max-width: 920px) {
+  /* Tie the contrast layer to each text block, even when a translation wraps. */
+  .capture-heading,
+  .capture-intro {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .capture-heading::before,
+  .capture-intro::before {
+    content: "";
+    position: absolute;
+    inset: -36px -5vw;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(transparent, var(--bb-scrim, var(--vs-scrim)) 36px calc(100% - 36px), transparent);
+  }
 }
