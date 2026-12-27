@@ -1,5 +1,11 @@
 # AI Change Log
 
+## 2026-12-27 — Burger Stack and Sandwich Stack icons
+
+- Updated the 192 and 512 px WebP icons in `site/assets/upcoming`. The whale and sun match the new game icons. Existing URLs, localizations and page layouts are unchanged.
+- `node tools/quality-check.mjs` passed across 42 languages and `node tools/build-minified.mjs` copied all four files unchanged. Playwright decoded the images in 16 checks on the local homepage, press kit, both game pages and app-specific support pages at 360 and 1366 CSS pixels. Tab moved focus between the game cards. Physical devices were not tested.
+- Roll back by restoring the four previous WebP files. No dependency or deployment settings changed.
+
 ## 2026-12-27 — Explore every world in BlastBlast! and Vacuum Shot
 
 - Updated the two game pages in 42 languages. Each now has a separate 30-world gallery in Unity catalog order and a 12-month development retrospective. January 2026 is the confirmed start. Intermediate months are editorial estimates. Only the December build carries a publication date for the site tools.
