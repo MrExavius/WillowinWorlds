@@ -1,5 +1,19 @@
 # AI Change Log
 
+## 2026-12-27 — Inside Burger Stack and Sandwich Stack
+
+- Added character illustrations, title art, icons, social previews and separate galleries for each game's five gameplay captures and ten location backgrounds. The pages show the 20 ingredients, 166 recipes, 79 sound effects and the current mode lists (seven for Burger Stack and four for Sandwich Stack). Updated the related link on Stack Tower.
+- Both timelines now show 18 months of development, with dated milestones and the planned release order. No launch date has been announced. The gameplay images come from desktop test sessions.
+- Updated 41 translations. The first check found missing characters and short Chinese descriptions. Rebuilt the four affected local font subsets and expanded both descriptions. Localization, links, fonts, SEO and security passed on the final build. Verified all 84 page variants and 1,260 gallery links in the source and minified site.
+- Playwright checked the layout at 320 px in all languages and tested images, keyboard navigation, focus return and theme switching in 13 configurations up to 1366 px. Physical phones and native review of every translation remain untested.
+- To roll back, revert this site commit and regenerate the localized pages from the restored source at `37d8797`.
+
+## 2026-12-27 — Level backgrounds on the Stack icons
+
+- Each game has one composition in two WebP sizes (192 and 512 px). Burger Stack uses the diner from level 1, Sandwich Stack the rainbow from level 9. URLs, pixel dimensions, code and dependencies are unchanged.
+- `node tools/quality-check.mjs` and `node tools/build-minified.mjs` passed. The local build preserved all four files byte for byte. Playwright verified 16 image loads and dimensions at 360 and 1366 CSS pixels on the homepage, press kit, game and support pages, plus Tab navigation between cards. No physical device test.
+- To roll back, restore the four `site/assets/upcoming/{burger-stack,sandwich-stack}/icon-*.webp` files from `37d8797`.
+
 ## 2026-12-27 — Burger Stack and Sandwich Stack icons
 
 - Updated the 192 and 512 px WebP icons in `site/assets/upcoming`. The whale and sun match the new game icons. Existing URLs, localizations and page layouts are unchanged.

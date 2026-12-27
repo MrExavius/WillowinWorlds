@@ -1,0 +1,111 @@
+/* The Stack games use portrait captures and ship their own transparent title art. */
+body.upcoming-game-page[data-game] .ug-hero-layout {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  max-width: 1080px;
+  gap: clamp(26px, 4vw, 64px);
+}
+.game-detail-page .game-detail-shell { padding-top: 0; }
+.ug-hero { padding-block: clamp(22px, 3.5vw, 42px) 54px; }
+.ug-hero-copy h1 img {
+  display: block;
+  width: min(100%, clamp(205px, 30vh, 292px));
+  height: auto;
+  margin-block: 12px 18px;
+}
+.ug-hero-copy .ug-meta { margin: 0; }
+.ug-hero-copy :is(.bs-hero-stats, .ss-hero-stats) { margin-block: 15px; }
+.ug-hero-copy .hero-actions { margin-top: 16px; }
+.ug-hero-copy .hero-copy { margin-bottom: 12px; }
+.ug-hero-copy .ug-status-note { padding: 4px 12px; background: none; border: 0; }
+.ug-hero-copy :is(.bs-hero-stats, .ss-hero-stats) li { display: flex; align-items: center; gap: 8px; }
+.ug-hero-copy :is(.bs-hero-stats, .ss-hero-stats) span::first-letter { text-transform: uppercase; }
+.ug-hero-layout .capture-cover {
+  grid-area: auto;
+  justify-self: center;
+  width: min(100%, clamp(280px, 39vh, 356px));
+  border: 5px solid var(--ug-card);
+}
+.capture-cover figcaption { justify-content: start; }
+.capture-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#worldGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.capture-grid .ug-shot {
+  padding: 0;
+  transform: none;
+  min-width: 0;
+  overflow: hidden;
+}
+.capture-grid .ug-shot::before { content: none; }
+.capture-grid .ug-shot .capture-link img {
+  height: auto;
+  aspect-ratio: 9 / 16;
+  transform: none;
+}
+.capture-grid .capture-link { overflow: hidden; }
+.capture-grid figcaption { flex-wrap: wrap; gap: 4px 10px; }
+.capture-viewer { width: min(96vw, max(340px, (100dvh - 100px) * 9 / 16)); }
+.capture-viewer img {
+  aspect-ratio: 9 / 16;
+  max-height: calc(94dvh - 86px);
+}
+.stack-modes, .stack-pantry {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  gap: 12px;
+  margin: 22px 0;
+}
+.stack-modes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 124px), 1fr)); }
+.stack-modes li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 10px;
+  padding: 14px 6px;
+  color: var(--ug-ink);
+  background: var(--ug-card-2);
+  border: 1px solid var(--ug-line);
+  border-radius: 18px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.stack-modes img { width: 66px; height: 66px; object-fit: contain; }
+.stack-pantry {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  border-radius: 22px;
+  padding: clamp(14px, 2.5vw, 28px);
+  background: var(--ug-card-2);
+  border: 1px solid var(--ug-line);
+  margin-bottom: 0;
+}
+.stack-pantry img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+/* The current games have individual ingredient sprites instead of the old tray texture. */
+#features .ug-features h3::before, .ug-vote::after, .ug-vote h2::after { content: none; }
+body[data-game="burger-stack"] .ug-steps li::after {
+  background: url("../assets/upcoming/burger-stack/food/2.webp") center / contain no-repeat;
+  box-shadow: none;
+}
+body[data-game="burger-stack"] .ug-steps li:nth-child(2)::after { background-image: url("../assets/upcoming/burger-stack/food/3.webp"); }
+body[data-game="burger-stack"] .ug-steps li:nth-child(3)::after { background-image: url("../assets/upcoming/burger-stack/food/4.webp"); }
+body[data-game="sandwich-stack"] .ug-steps li:first-child::after {
+  background: url("../assets/upcoming/sandwich-stack/food/2.webp") center / contain no-repeat;
+  box-shadow: none;
+}
+@media (max-width: 920px) {
+  body.upcoming-game-page[data-game] .ug-hero-layout { grid-template-columns: minmax(0, 1fr); }
+  .ug-hero-copy h1 img { width: min(70vw, 228px); }
+  .stack-pantry { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .capture-grid, #worldGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ug-hero-layout .capture-cover { margin: 0; }
+}
+@media (max-width: 480px) {
+  .ug-hero-copy h1 img { margin-inline: auto; }
+  .ug-hero-copy .ug-meta { gap: 8px; }
+  .ug-hero-copy :is(.bs-hero-stats, .ss-hero-stats) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ug-hero-copy :is(.bs-hero-stats, .ss-hero-stats) li { flex-direction: column; padding: 10px 2px; justify-content: space-between; }
+  .ug-hero-copy :is(.bs-hero-stats, .ss-hero-stats) span { font-size: .8rem; text-align: center; overflow-wrap: anywhere; max-width: 100%; }
+  .stack-modes, .stack-pantry, .capture-grid { gap: 8px; }
+  .capture-grid figcaption { padding-inline-start: 8px; padding-inline-end: 41px; font-size: .8rem; }
+  .capture-link::after { width: 26px; height: 26px; inset-inline-end: 7px; font-size: 16px; }
+}
