@@ -89,7 +89,7 @@ function parsePublishedDate(value, game) {
   return timestamp;
 }
 
-function parseDevlogEntries(html, source) {
+export function parseDevlogEntries(html, source) {
   const section = html.match(/<section\b[^>]*\bid=["']devlog["'][^>]*>([\s\S]*?)<\/section>/i);
   if (!section) throw new Error(`${source.name}: missing #devlog section in ${source.file}`);
 

@@ -474,8 +474,8 @@ export const translatedLocales = Object.freeze(locales.slice(1));
 // then name). name, genre and status feed llms.txt and must match the "In development" cards on
 // index.html (seo-check.mjs verifies both); game names stay untranslated.
 export const labPages = Object.freeze([
-  ["blastblast", "BlastBlast!", "One-button physics runner", "Vertical slice"],
-  ["vacuum-shot", "Vacuum Shot", "Endless recoil-flight arcade", "Vertical slice"],
+  ["blastblast", "BlastBlast!", "One-button physics runner", "Active development"],
+  ["vacuum-shot", "Vacuum Shot", "Endless recoil-flight arcade", "Active development"],
   ["burger-stack", "Burger Stack", "Arcade stacking game", "Prototype"],
   ["sandwich-stack", "Sandwich Stack", "Arcade stacking game", "Prototype"],
   ["scooter-mechanic-simulator", "Scooter Mechanic Simulator", "Repair shop simulator", "Prototype"],

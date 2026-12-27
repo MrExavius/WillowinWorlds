@@ -4,6 +4,7 @@ import { extname, join, relative } from "node:path";
 import {
   gameDevlogSources,
   loadLatestDevlogs,
+  parseDevlogEntries,
   renderLlmsTxt,
   siteRoot
 } from "./devlog-data.mjs";
@@ -275,7 +276,11 @@ for (const page of pages) {
     if (game?.publisher?.["@id"] !== studioId) fail(page.file, "VideoGame publisher must reference #studio");
     if (game?.inLanguage !== page.locale.htmlLang) fail(page.file, `VideoGame inLanguage must be ${page.locale.htmlLang}`);
     if (page.upcoming) {
-      // No devlog and no AI profile yet: the page itself is the source of truth for name and status.
+      // Lab updates live on each game page, outside the flagship RSS feed.
+      if (html.includes('id="devlog"')) {
+        const [latest] = parseDevlogEntries(html, page.source);
+        if (game?.dateModified !== latest.published) fail(page.file, "dateModified must match the newest dated devlog");
+      }
       // The game name is never translated; the status is, so it is exact on the English page only.
       if (game?.name !== page.source.name) fail(page.file, `VideoGame name must be ${page.source.name}`);
       if (page.locale.code === sourceLocale.code && game?.creativeWorkStatus !== page.source.status) {

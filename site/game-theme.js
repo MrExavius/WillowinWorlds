@@ -362,6 +362,61 @@
     cards.forEach(card => observer.observe(card));
   }
 
+  function initCaptureViewer() {
+    const viewer = document.querySelector(".capture-viewer");
+    if (!viewer?.showModal) return;
+
+    const links = Array.from(document.querySelectorAll("a.capture-link"));
+    const image = viewer.querySelector("img");
+    const title = viewer.querySelector(".capture-toolbar div span");
+    const counter = viewer.querySelector("b");
+    const direction = root.dir === "rtl" ? -1 : 1;
+    let current = 0;
+    let startX;
+
+    function show(index) {
+      current = (index + links.length) % links.length;
+      const link = links[current];
+      title.textContent = link.querySelector("img").alt;
+      counter.textContent = (current + 1) + " / " + links.length;
+      image.src = link.href;
+    }
+
+    links.forEach((link, index) => {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        show(index);
+        viewer.showModal();
+      });
+    });
+
+    viewer.querySelectorAll("[data-step]").forEach(button => {
+      button.addEventListener("click", () => show(current + Number(button.dataset.step)));
+    });
+    viewer.querySelector("[data-close]").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", event => {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener("keydown", event => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      show(current + (event.key === "ArrowRight" ? direction : -direction));
+    });
+    image.addEventListener("pointerdown", event => {
+      if (event.pointerType === "touch") startX = event.isPrimary ? event.clientX : undefined;
+    });
+    image.addEventListener("pointercancel", () => { startX = undefined; });
+    image.addEventListener("pointerup", event => {
+      if (startX === undefined) return;
+      const dx = event.clientX - startX;
+      startX = undefined;
+      if (Math.abs(dx) > 48) show(current - Math.sign(dx) * direction);
+    });
+  }
+
+  initCaptureViewer();
   initCardVisibility();
   initGameFilters();
   initShareCopy();

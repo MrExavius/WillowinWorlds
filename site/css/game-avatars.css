@@ -1,0 +1,55 @@
+/* Two poses, as on the main game cards. Keep a static first frame for touch. */
+.game-avatar {
+  position: relative;
+  flex: none;
+}
+
+.game-detail-brand .game-avatar {
+  display: block;
+}
+
+.game-avatar img {
+  display: block;
+}
+
+.game-avatar .avatar-alt {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.animations-paused, .low-motion, .magic-off) .game-avatar img {
+    transition: transform .42s var(--ease), opacity .22s ease;
+  }
+
+  .game-avatar .avatar-alt {
+    transform: translateY(22%) rotate(-9deg) scale(.8);
+  }
+
+  .game-avatar:has([src*="/vacuum-shot/"]) .avatar-alt {
+    transform: translateY(-18%) rotate(12deg) scale(.78);
+  }
+
+  a:focus-visible .game-avatar img:first-child {
+    transform: translateY(12%) scale(.86);
+    opacity: 0;
+  }
+
+  a:focus-visible .game-avatar img.avatar-alt {
+    transform: none;
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    a:hover .game-avatar img:first-child {
+      transform: translateY(12%) scale(.86);
+      opacity: 0;
+    }
+
+    a:hover .game-avatar img.avatar-alt {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}

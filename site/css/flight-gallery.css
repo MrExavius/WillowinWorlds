@@ -1,0 +1,181 @@
+/* Each game supplies the palette. Keep the full landscape HUD visible at every size. */
+.capture-cover,
+.capture-grid .ug-shot {
+  position: relative;
+}
+
+.capture-cover figcaption,
+.capture-grid figcaption {
+  display: flex;
+  align-items: baseline;
+  padding-inline-end: 52px;
+  min-height: 48px;
+  gap: .7rem;
+  overflow-wrap: anywhere;
+}
+
+.capture-cover figcaption {
+  justify-content: space-between;
+}
+
+:is(.capture-cover, .capture-grid, .capture-viewer) b {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--ug-accent);
+}
+
+.capture-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.capture-grid .ug-shot {
+  margin: 0;
+}
+
+.capture-link {
+  display: block;
+  cursor: zoom-in;
+}
+
+.capture-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.capture-link::after {
+  content: "↗";
+  position: absolute;
+  inset-inline-end: 10px;
+  bottom: 8px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(8 14 29 / 82%);
+  color: white;
+  font: 700 20px/1 system-ui;
+}
+
+.capture-link:focus-visible {
+  outline: 4px solid var(--ug-accent);
+  outline-offset: -5px;
+}
+
+.capture-link:is(:hover, :focus-visible)::after {
+  color: var(--ug-card);
+  background: var(--ug-accent);
+}
+
+.game-page-updates .update-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.capture-viewer {
+  width: min(96vw, 1600px, (100dvh - 96px) * 16 / 9);
+  max-width: 96vw;
+  max-height: 96dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ug-line);
+  border-radius: 18px;
+  color: var(--ug-ink);
+  background: var(--ug-card);
+  overscroll-behavior: contain;
+}
+
+.capture-viewer::backdrop {
+  background: rgb(3 7 16 / 88%);
+}
+
+html:has(.capture-viewer[open]) {
+  overflow: hidden;
+}
+
+.capture-viewer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  touch-action: pan-y pinch-zoom;
+}
+
+.capture-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+}
+
+.capture-toolbar div {
+  flex: 1;
+  min-width: 0;
+  font-size: clamp(.85rem, 1.5vw, 1.1rem);
+  font-weight: 800;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.capture-toolbar b {
+  margin-inline-end: .8rem;
+}
+
+.capture-toolbar button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--ug-line);
+  background: var(--ug-card-2);
+  color: var(--ug-ink);
+  cursor: pointer;
+  font: 600 24px/1 system-ui;
+}
+
+.capture-toolbar button:is(:hover, :focus-visible) {
+  border-color: var(--ug-accent);
+  color: var(--ug-accent);
+}
+
+.capture-toolbar:dir(rtl) button span {
+  display: block;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 580px) {
+  .capture-toolbar b {
+    display: block;
+    margin: 0;
+  }
+}
+
+.ug-hero-layout {
+  row-gap: 0;
+}
+
+.capture-heading,
+.capture-intro {
+  min-width: 0;
+}
+
+@media (min-width: 921px) {
+  .capture-heading { align-self: end; }
+  .capture-intro { align-self: start; }
+  .capture-cover { grid-area: 1 / 2 / 3 / 3; }
+}
+
+@media (max-width: 920px) {
+  .capture-cover { margin-block: 6px 22px; }
+  .ug-hero-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 580px) {
+  /* The adjacent logo already links to the studio home. */
+  .game-detail-nav a[href="../"] { display: none; }
+  .game-detail-nav a { flex: 1 1 40%; }
+  .ug-hero-copy .ug-meta { margin-bottom: 12px; }
+}

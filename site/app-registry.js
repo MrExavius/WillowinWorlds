@@ -166,8 +166,8 @@
       deletionSummary: "No public Ball is God?! accounts exist yet. Use the Privacy Center to ask us to delete any beta or support emails.",
       betaSummary: "Ball is God?! is in active production; our early mobile tester interest list is open."
     }),
-    labEntry("blastblast", ["blastblast"], "BlastBlast!", "BlastBlast!", "One-button physics runner prototype in the WillowinWorlds lab.", "Lab · Vertical slice"),
-    labEntry("vacuumshot", ["vacuumshot", "vacuum_shot", "vacuum-shot"], "Vacuum Shot", "Vacuum Shot", "Endless recoil-flight arcade prototype in the WillowinWorlds lab.", "Lab · Vertical slice"),
+    labEntry("blastblast", ["blastblast"], "BlastBlast!", "BlastBlast!", "One-button physics runner prototype in the WillowinWorlds lab.", "Active development"),
+    labEntry("vacuumshot", ["vacuumshot", "vacuum_shot", "vacuum-shot"], "Vacuum Shot", "Vacuum Shot", "Endless recoil-flight arcade prototype in the WillowinWorlds lab.", "Active development"),
     labEntry("burgerstack", ["burgerstack", "burger_stack", "burger-stack"], "Burger Stack", "Burger Stack", "Arcade stacking game prototype in the WillowinWorlds lab.", "Lab · Prototype"),
     labEntry("sandwichstack", ["sandwichstack", "sandwich_stack", "sandwich-stack"], "Sandwich Stack", "Sandwich Stack", "Arcade stacking game prototype in the WillowinWorlds lab.", "Lab · Prototype"),
     labEntry("scootermechanicsimulator", ["scootermechanicsimulator", "scooter_mechanic_simulator", "scooter-mechanic-simulator"], "Scooter Mechanic Simulator", "Scooter Mechanic", "Repair shop simulator prototype in the WillowinWorlds lab.", "Lab · Prototype"),

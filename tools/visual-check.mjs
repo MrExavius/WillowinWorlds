@@ -15,6 +15,8 @@ const pages = [
   ["candy-shop", "games/candy-shop.html"],
   ["paint-blasters", "games/paint-blasters.html"],
   ["ball-is-god", "games/ball-is-god.html"],
+  ["blastblast", "games/blastblast.html"],
+  ["vacuum-shot", "games/vacuum-shot.html"],
   ["lost-stars-404", "404.html"],
   ["privacy", "privacy.html"],
   ["delete-account", "delete-account.html"],

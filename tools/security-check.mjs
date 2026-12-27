@@ -37,6 +37,8 @@ const cssFileNames = [
   "css/home-lab.css",
   "css/upcoming-game.css",
   "css/upcoming-alien-flying.css",
+  "css/game-avatars.css",
+  "css/flight-gallery.css",
   "css/upcoming-blastblast.css",
   "css/upcoming-burger-stack.css",
   "css/upcoming-lyamur.css",

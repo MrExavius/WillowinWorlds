@@ -1,5 +1,13 @@
 # AI Change Log
 
+## 2026-12-27 — Update BlastBlast! and Vacuum Shot for the current Android test builds
+
+- Replaced prototype scenes with seven Unity captures per game. Added a zoomable, swipeable gallery, updated controls, boss tips and dated development notes based on both games' Git history. No public release date was announced.
+- The game headers, studio homepage and press kit now swap each icon for a second pose on hover or keyboard focus. Reduced motion keeps a still image. Full-size captures also open without JavaScript.
+- Refreshed share images, lab status, translations, sitemap and four Asian font subsets from the existing local sources after coverage checks found missing glyphs. Added both games to the visual check and validated the latest lab devlog date against structured data. No new dependencies.
+- Passed localization, minified build and `node tools/quality-check.mjs` across 42 languages. Checked all 84 game page variants for linked images. Playwright on Chromium 159 covered keyboard, hover, swipe, reduced motion, both themes and widths from 320 to 1366 CSS pixels. No physical device or independent native-language review.
+- To roll back, revert this website change and regenerate localized pages. Game projects are unchanged.
+
 ## 2026-12-27 — Give BlastBlast! and Vacuum Shot titled icons
 
 - Replaced the four 192 px and 512 px WebP assets in site/assets/upcoming. The homepage, press kit, game pages and app registry retain their existing paths. Vacuum Shot uses the flat rabbit, leaf vacuum and dust-ball lettering from its game artwork.
