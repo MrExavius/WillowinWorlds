@@ -1,5 +1,11 @@
 # AI Change Log
 
+## 2026-12-27 — Give BlastBlast! and Vacuum Shot titled icons
+
+- Replaced the four 192 px and 512 px WebP assets in site/assets/upcoming. The homepage, press kit, game pages and app registry retain their existing paths. Vacuum Shot uses the flat rabbit, leaf vacuum and dust-ball lettering from its game artwork.
+- Local checks passed for localization, minification and tools/quality-check.mjs across 42 languages. Playwright decoded the icons on the homepage, press kit and both game pages at 360 and 1366 CSS pixels. Physical phones were not tested.
+- Revert this asset commit to restore all four earlier icons.
+
 ## 2026-12-17 — Improve mobile game pages, support navigation and offscreen animation
 
 - Applied the same animation visibility rules and idle canvas timing to all 42 languages. Kept the desktop game backgrounds, simplified the two mobile backdrops and reused the compact Paint Blasters preview. Restored per-image aspect handling and added short mobile statuses for four games.
